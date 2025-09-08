@@ -1,0 +1,99 @@
+\begin{thebibliography}{10}
+
+\bibitem{Olmsted1908}
+C.M Olmsted.
+\newblock {Sun-spot bands which appear in the spectrum of a calcium arc burning in the presence of hydrogen.}
+\newblock {\em Contributions from the Solar Observatory of the Carnegie Institution of Washington}, 21:1--4, 1908.
+
+\bibitem{Reid1997}
+I.~N. Reid, J.~E. Gizis, J.~G. Cohen, M.~A. Pahre, D.~W. Hogg, L.~Cowie, E.~Hu, and A.~Songaila.
+\newblock {Faint M-Dwarfs and the Structure of the Galactic Disk}.
+\newblock {\em Publications of the Astronomical Society of the Pacific}, 109(2):559, may 1997.
+
+\bibitem{Barbuy1993}
+B.~Barbuy, R.~P. Schiavon, J~Gregorio-hetem, P.D Singh, and C~Batalha.
+\newblock {Intensity of CaH Lines in cool dwarfs}.
+\newblock {\em Astronomy and Astrophysics, Supplement Series}, 101:409--413, 1993.
+
+\bibitem{Gharib-Nezhad2021}
+Ehsan Gharib-Nezhad, Aishwarya~R. Iyer, Michael~R. Line, Richard~S. Freedman, Mark~S. Marley, and Natasha~E. Batalha.
+\newblock {EXOPLINES: Molecular Absorption Cross-section Database for Brown Dwarf and Giant Exoplanet Atmospheres}.
+\newblock {\em The Astrophysical Journal Supplement Series}, 254(2):34, jun 2021.
+
+\bibitem{SHAYESTEH201346}
+Alireza Shayesteh, Ram~S. Ram, and Peter~F. Bernath.
+\newblock Fourier transform emission spectra of the a2Π→x2Σ+ and b2Σ+→x2Σ+ band systems of cah.
+\newblock {\em Journal of Molecular Spectroscopy}, 288:46--51, 2013.
+
+\bibitem{RAM201186}
+R.S. Ram, K.~Tereszchuk, I.E. Gordon, K.A. Walker, and P.F. Bernath.
+\newblock Fourier transform emission spectroscopy of the e2Π–x2Σ+ transition of cah and cad.
+\newblock {\em Journal of Molecular Spectroscopy}, 266(2):86--91, 2011.
+
+\bibitem{GDBell1979}
+G~D Bell, M~Herman, J~W~C Johns, and E~R Peck.
+\newblock The d2Σ+-x2Σ+ band system of cah.
+\newblock {\em Physica Scripta}, 20(5-6):609, nov 1979.
+
+\bibitem{Wallace1999AnAO}
+Lloyd Wallace, William~Charles Livingston, Peter~F. Bernath, and Ram~Samujh Ram.
+\newblock An atlas of the sunspot umbral spectrum in the red and infrared from 8900 to 15,050 cm(-1) (6642 to 11,230 [angstroms]), revised.
+\newblock 1999.
+
+\bibitem{SHAYESTEH2017345}
+Alireza Shayesteh, S.~Fatemeh Alavi, Moloud Rahman, and Ehsan Gharib-Nezhad.
+\newblock Ab initio transition dipole moments and potential energy curves for the low-lying electronic states of cah.
+\newblock {\em Chemical Physics Letters}, 667:345--350, 2017.
+
+\bibitem{bernath2016spectra}
+P.F. Bernath.
+\newblock {\em Spectra of Atoms and Molecules}.
+\newblock Oxford University Press, 2016.
+
+\bibitem{CiteDrive2022}
+国立科学博物館.
+\newblock {国立科学博物館～宇宙の質問箱～}.
+\newblock \url{https://www.kahaku.go.jp/exhibitions/vm/resource/tenmon/space/sun/sun03.html} (参照 2025-01-30).
+
+\bibitem{1976A&AS...24..111B}
+R.~{Boyer}, P.~{Sotirovski}, and J.~W. {Harvey}.
+\newblock {Table of solar diatomic molecular lines. II. Spectral range: 6600 - 7100 {\r{A}}.}
+\newblock {\em aaps}, 24:111--138, April 1976.
+
+\bibitem{quantumchemicalcalculation}
+馬場正昭.
+\newblock {\em 基礎 量子化学[新訂版]-物質の理解で広がる分子の世界-}.
+\newblock サイエンス社, 2023.
+
+\bibitem{1996ASPC...99..117G}
+N.~{Grevesse}, A.~{Noels}, and A.~J. {Sauval}.
+\newblock {Standard Abundances}.
+\newblock In Stephen~S. {Holt} and George {Sonneborn}, editors, {\em Cosmic Abundances}, volume~99 of {\em Astronomical Society of the Pacific Conference Series}, page 117, January 1996.
+
+\bibitem{1973BAICz..24..138G}
+V.~P. {Gaur}, M.~C. {Pande}, and B.~M. {Tripathi}.
+\newblock {Molecular Abundances in Sunspots}.
+\newblock {\em Bulletin of the Astronomical Institutes of Czechoslovakia}, 24:138, January 1973.
+
+\bibitem{DROUIN20101167}
+Brian~J. Drouin, Shanshan Yu, Charles~E. Miller, Holger~S.P. Müller, Frank Lewen, Sandra Brünken, and Hideta Habara.
+\newblock Terahertz spectroscopy of oxygen, o2, in its 3Σ−g and 1Δ electronic states: Thz spectroscopy of o2.
+\newblock {\em Journal of Quantitative Spectroscopy and Radiative Transfer}, 111(9):1167--1173, 2010.
+\newblock Special Issue Dedicated to Laurence S. Rothman on the Occasion of his 70th Birthday.
+
+\bibitem{article}
+Brian Drouin, Harshal Gupta, Shanshan Yu, Charles Miller, and Holger Müller.
+\newblock High resolution spectral analysis of oxygen. ii. rotational spectra of a(1)Δ(g) o2 isotopologues.
+\newblock {\em The Journal of chemical physics}, 137:024305, 07 2012.
+
+\bibitem{CiteDrive2022-1}
+株式会社エヌエフ回路設計ブロック.
+\newblock {雑音に埋もれた信号の測定}.
+\newblock \url{https://www.nfcorp.co.jp/techinfo/keisoku/noise/#2B1} (参照 2025-01-30).
+
+\bibitem{suzuki}
+鈴木諒人.
+\newblock 卒論.
+\newblock 2023.
+
+\end{thebibliography}

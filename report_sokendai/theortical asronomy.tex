@@ -1,0 +1,296 @@
+ \documentclass[a4paper,11pt]{ltjsarticle}
+ 
+ 
+ % 数式
+ \usepackage{amsmath,amsfonts}
+ \usepackage{bm}
+ % 画像
+ \usepackage{graphics}
+ \usepackage{graphicx}
+ \usepackage{here} %画像の表示位置調整用
+ \usepackage{type1cm}
+ 
+ %A4: 21.0 x 29.7cm
+ 
+ 
+ \begin{document}
+ 
+ \title{理論天文学概論　レポート}
+ \author{20254051 
+ 宇佐美昂成}
+ \date{2025年6月30日}
+ \maketitle
+ \section{B}
+ \subsection{(1)連星系や惑星系の重力場を記述すつロッシュ・ポテンシャルについてまとめよ。}
+ ロッシュ・ポテンシャルは連星系や惑星系において重力ポテンシャルと
+ 遠心力ポテンシャルの合成で表されるポテンシャルである。
+ 例えば、2つの恒星（以下では質点として扱う。）が円軌道で公転している連星系を考えると
+ （連星系とは2つの恒星が重力的に結合した恒星系（連星系）を形成しているものである。）
+ 2つの恒星の質量を$\mathrm{M_1, M_2}$、恒星間の距離を$\mathrm{a}$、
+回転角速度を$\mathrm{\Omega =\sqrt{\frac{G(M_1+M_2)}{a^3}}}$ とする。
+ここで連星に固定した回転座標系で恒星$M_1$を原点に考える。この時、任意の座標$\mathrm{r=(x,y,z)}$でのロッシュ・ポテンシャルは以下のように表される。
+\begin{equation}
+  \Phi(x,y,z)=-\frac{GM_1}{r_1}-\frac{GM_2}{r_2}-\frac{1}{2}\Omega^2[(x-x_G)^2+y^2]
+\end{equation}
+上式において、$\mathrm{r_1,r_2}$はそれぞれ恒星1,2からの位置で
+\begin{eqnarray}
+  r_1&=&\sqrt{x^2+y^2+z^2}\nonumber\\
+  r_2&=&\sqrt{(x-a)^2+y^2+z^2}\nonumber
+\end{eqnarray}
+と表せる。また
+$\mathrm{x_G}$は恒星間の重心座標であり、
+\begin{equation}
+  x_G=\frac{M_2 a}{M_1+M_2}\nonumber
+\end{equation}
+である。
+\\また、連星系の重心を中心とする回転座標系を考える場合、
+ロッシュポテンシャルは次のようになる。ここで（x,y,z）は重心座標系での任意の座標。
+各$r_1,r_2$も重心座標系における恒星1,2からの距離であり上でのものとは別である。
+\begin{equation}
+  \Phi(x,y,z)=-\frac{GM_1}{r_1}-\frac{GM_2}{r_2}-\frac{1}{2}\Omega^2[x^2+y^2]
+\end{equation}
+ここでの$\mathrm{r_1,r_2}$は$\rm{\alpha=\frac{M_1}{M_1+M_2},\beta=\frac{M_2}{M_1+M_2}}$とすると、それぞれ
+\begin{eqnarray}
+  r_1&=&\sqrt{(x+\beta a)^2+y^2+z^2}\nonumber\\
+  r_2&=&\sqrt{(x-\alpha a)^2+y^2+z^2}\nonumber
+\end{eqnarray}
+と表せる。
+このポテンシャルにおいてポテンシャル勾配が0となる点（$\rm{\nabla\Phi=0}$となる点。）をラグランジュ点という。
+その中でも
+特に第1ラグランジュ点、第2点ラグランジュ点を通るものをそれぞれ内部臨界ロッシュローブ、
+外部臨界ロッシュローブと呼ぶ。
+第1、第2ラグランジュ点は重心を中心とした回転座標系においてx軸上に位置する点であり、
+内部臨界ロッシュローブは2つの星がそれぞれ安定して形状を保っていられる
+限界、外部臨界ロッシュローブは連星系として形状を保っていられる限界である。
+例えば、質量移転型連星などでは伴星の外層ガスがこの第1ラグランジュ点（内側臨界ロッシュローブ）を越えるとそれらのガスが主星へ流れ込む。
+これは連星系においての赤色巨星への進化へと関連している。
+また第2ラグランジュ点（外側臨界ロッシュローブ）は物質が今回の系の場合であれば
+連星系から束縛されなくなる点である。一部の超巨大星では
+この境界を越えて物質を散逸し、環状構造を作ることもある。
+\subsection{(2)以下の降着円盤の面密度進化の式を連続の式、角運動量保存の式より導き、その解の性質について述べよ。}
+\begin{equation}
+  \frac{\partial \Sigma}{\partial t}=\frac{3}{r}\frac{\partial}{\partial r}\bigg[r^{1/2}\frac{\partial}{\partial r}(\nu\Sigma r^{1/2})\bigg]\end{equation}
+連続の方程式、角運動量保存の式は以下で与えられる。
+\begin{eqnarray}
+  \frac{\partial\Sigma}{\partial t}+\frac{1}{r}\frac{\partial}{\partial r}(r\Sigma v_r)&=&0\nonumber\\
+  \frac{\partial}{\partial t}(\Sigma J_{\rm{disk}})+\frac{1}{r}\frac{\partial}{\partial r}(r\Sigma J_{\rm{disk}}v_r)
+  &=&\frac{1}{2\pi r}\frac{\partial G}{\partial r}\nonumber
+\end{eqnarray}
+ここでdiskの角運動量$\rm{J_{disk}=r^2\Omega}$, 円周全体にはたらく角運動トルクを$\rm{G(r)=-3\pi r^2\Sigma\nu\Omega}$
+としている。
+角運動トルクを角運動量保存の式に代入し、連続の方程式を用いて変形すると、($\rm{\dot{M}=-2\pi rv_r\Sigma}$)
+\begin{eqnarray}
+  (左辺)&=&-\frac{\dot{M}}{2\pi r}\frac{\partial}{\partial r}(r^2\Omega)\nonumber\\
+  &=&-\frac{\dot{M}}{2\pi r}\frac{1}{2}r\Omega\nonumber\\
+  &=&\frac{1}{2}v_r\Sigma r\Omega\nonumber\\
+  (右辺)&=&\frac{1}{2\pi r}\frac{\partial}{\partial r}(-3\pi r^2\Sigma\nu\Omega)\nonumber\\
+  &=&\frac{-3}{2r}\frac{\partial}{\partial r}(r^2\Sigma\nu\Omega)\nonumber
+\end{eqnarray}
+であり
+\begin{equation}
+  v_r=-\frac{3}{r}\frac{1}{r\Sigma\Omega}\frac{\partial}{\partial r}(r^2\nu\Sigma\Omega)\nonumber
+\end{equation}
+を得る。よって連続の方程式に代入すると
+\begin{eqnarray}  
+\frac{\partial \Sigma}{\partial t}&=&\frac{1}{r}\frac{\partial}{\partial r}\bigg[\frac{3}{r\Omega}\frac{\partial}{\partial r}(r^2\nu\Sigma\Omega)\bigg]\nonumber\\
+&=&\frac{1}{r}\frac{\partial}{\partial r}\bigg[\frac{3}{r\Omega}\frac{\partial}{\partial r}(\nu\Sigma GMr^{\frac{1}{2}})\bigg]\nonumber\\
+&=&\frac{3}{r}\frac{\partial}{\partial r}\bigg[r^{1/2}\frac{\partial}{\partial r}(\nu\Sigma r^{1/2})\bigg]\nonumber
+\end{eqnarray}
+となり、(3)式が導かれる。ここで$\rm{\Omega=\sqrt{\frac{GM}{r^3}}}$を用いた。この方程式の解について、
+定常解($\rm{\frac{\partial}{\partial t}}=0$)を考えると、
+角運動量保存の式から、
+\begin{eqnarray}
+   \frac{1}{r}\frac{\partial}{\partial r}(r\Sigma J_{\rm{disk}}v_r)
+  &=&\frac{1}{2\pi r}\frac{\partial }{\partial r}(-3\pi r^2\Sigma\nu\Omega)\nonumber\\
+  r\Sigma J_{\rm{disk}}v_r&=&\frac{1}{2\pi}(3\pi r^2\Sigma\nu\Omega)\nonumber\\
+  \dot{M}r^2\Omega&=&3\pi r^2\Sigma\nu\Omega\nonumber
+\end{eqnarray}
+よって
+\begin{equation}
+  \Sigma=\frac{\dot{M}}{3\pi\nu}\nonumber
+\end{equation}
+が得られる。ここで解は粘性$\rm{\nu}$と$\rm{\dot{M}}$に依存する。
+これは面密度の進化が粘性率によって決まることを示している。(ケプラー回転を仮定している。)
+%3  
+ \subsection{(3)円盤の自己重力不安定性に関する以下の分散関係を連続の式、運動方程式、Poisson方程式より導き、自己重力不安定の条件を求めよ。}
+\begin{equation}
+  \omega^2=\kappa^2+c_s^2k^2--2\pi G\Sigma_0|k|
+\end{equation}
+連続の式、運動方程式、Poisson方程式を以下で与える。
+\begin{equation}
+  \frac{\partial\rho}{\partial t}+\nabla\cdot(\rho\vec{v})=0\quad
+  \frac{\partial \vec{v}}{\partial t}+(\vec{v}\cdot\nabla)\vec{v}=-\frac{1}{\rho}\nabla P-\nabla\Phi,  
+  \quad\Delta\Phi=4\pi G\rho\nonumber
+\end{equation}
+円筒座標系$\rm{(r,theta,z)}$を考え、ガスはz=0にのみ分布していると仮定する。
+また面密度を$\rm{\Sigma=\int_{-\infty}^{\infty}}\rho dz$、このガス平板が角速度$\rm{\vec{\Omega}=\Omega \vec{e_z}}$で回転している場合を考える。
+これらの条件から、
+円筒座標における連続の方程式は
+\begin{equation}
+  \frac{\partial\rho}{\partial t}+\frac{1}{r}\frac{\partial}{\partial r}(r\rho v_r)+\frac{1}{r}\frac{\partial}{\partial\theta}(\rho v_{\theta})+\frac{\partial}{\partial z}(\rho v_z)=0\nonumber
+\end{equation} 
+さらに、軸対称を仮定し、$\rm{v_z=0, \Sigma=\int_{-\infty}^{\infty}}\rho dz$を用いると
+\begin{equation}
+  \frac{\partial\Sigma}{\partial t}+\frac{1}{r}\frac{\partial}{\partial r}(r\Sigma v_r)=0\nonumber
+\end{equation}
+が得られる。同様に、r方向、$\rm{\theta}$方向の運動方程式を考えると(外力は重力のみ仮定する。)
+\begin{equation}
+ \frac{\partial v_r}{\partial t}+v_r\frac{\partial v_r}{\partial r} -\frac{v_r^2}{r}=-\frac{1}{\Sigma}\frac{\partial P}{\partial r}-\frac{\partial }{\partial r}\Phi\nonumber
+\end{equation}
+\begin{equation}
+  \frac{\partial v_\theta}{\partial t}+v_r\frac{\partial v_\theta}{\partial r} -\frac{v_r v_{\theta}}{r}=0\nonumber
+\end{equation}
+またPoisson方程式は
+\begin{equation}
+  \Delta\Phi=4\pi G\Sigma\delta(z)\nonumber
+\end{equation}
+となる。ここで各物理量に対して以下の線形摂動を考える。\\
+$\rm{\rho=\rho_0+\rho_1,\quad P=P_0+P_1,\quad v_r=v_{r,1},\quad v_{\theta}=v_{\theta,0}+v_{\theta,1},\quad \Phi=\Phi_0+\Phi_1}$
+定常状態のため$\rm{v_{r,0}=0}$である。
+これらを上の方程式に代入する。ここで微小量の2次の項は無視でき、非摂動項は定数であるとすると連続の方程式は
+\begin{eqnarray}
+  \frac{\partial\Sigma}{\partial t}+\frac{1}{r}\frac{\partial}{\partial r}(r\Sigma v_r)
+  &=&\frac{\partial(\Sigma_0+\Sigma_1)}{\partial t}+\frac{1}{r}\frac{\partial}{\partial r}(r(\Sigma_0+\Sigma_1) v_{r,1})\nonumber\\
+  &=& \frac{\partial\Sigma_1}{\partial t}+\frac{1}{r}\frac{\partial}{\partial r}(r\Sigma_0 v_{r,1})=0\nonumber
+\end{eqnarray}
+同様に運動方程式、またPoisson方程式は
+\begin{eqnarray}
+ \frac{\partial v_{r,1}}{\partial t}-2\Omega v_{\theta,1}=-\frac{1}{\Sigma_0}\frac{\partial P_1}{\partial r}-\frac{\partial}{\partial r}\Phi_1\nonumber\\
+  \frac{\partial v_{\theta,1}}{\partial t}+\frac{\kappa^2}{2\Omega}v_{r,1}=0\nonumber\\
+  \Delta\Phi_1=4\pi G\Sigma_1\delta(z)\nonumber
+\end{eqnarray}
+となる。
+また、Poisson方程式について、
+zについて微小区間[$\rm{-\epsilon,\epsilon}$]で積分し、$\rm{\epsilon\rightarrow 0}$の極限を考える。
+\begin{equation}
+  \lim_{\epsilon\rightarrow0}\bigg\{\int_{0-\epsilon}^{0+\epsilon}\bigg(\frac{\partial^2\Phi_1}{\partial x^2}+\frac{\partial^2\Phi_1}{\partial y^2}\bigg)dz+\int_{0-\epsilon}^{0+\epsilon}\frac{\partial^2\Phi_1}{\partial z^2}dz\bigg\}=4\pi G\Sigma_1\nonumber
+\end{equation}
+左辺第一項については$\rm{\epsilon\rightarrow 0}$の極限で0と考えらる。
+よって左辺第二項について、$\rm{\Phi_1}$の微小量について$\rm{\Phi_1\propto \exp \{i(kr-\omega t)-|kz|}\}$を仮定すると、
+\begin{equation}
+  \lim_{\epsilon\rightarrow0}\int_{0-\epsilon}^{0+\epsilon}\frac{\partial^2\Phi_1}{\partial z^2}dz=\lim_{\epsilon\rightarrow0}\bigg(\frac{\partial\Phi_1}{\partial z}(\epsilon)-\frac{\partial\Phi_1}{\partial z}(-\epsilon)\bigg)=-2|k|\Phi_1\nonumber
+\end{equation}
+が得られる。よってこの方程式において以下を得る。
+\begin{equation}
+  \Phi_1=-\frac{2\pi G}{|k|}\Sigma_1\nonumber
+\end{equation}
+これらの方程式に対して、各物理量の摂動量の解を
+$\rm{\Sigma_1\,v_{r,1}\,v_{\theta,1},\propto\exp{i(kr-\omega t)}}$として代入しこれらを整理すると、
+\begin{eqnarray}
+-i\omega\Sigma_1+ik\Sigma_0v_{r,1}&=&0\nonumber\\
+ik\bigg(\frac{2\pi G}{|k|}-\frac{c_s^2}{\Sigma_0}\bigg)\Sigma_1+i\omega v_{r,1}+2\Omega v_{\theta,1}&=&0\nonumber\\
+\frac{\kappa^2}{2\Omega}v_{r,1}-i\omega v_{\theta,1}&=&0\nonumber
+\end{eqnarray}
+から以下が得られる。
+\begin{equation}
+\begin{pmatrix}
+  \omega & k\Sigma_0 & 0\\ ik\bigg(\frac{2\pi G}{|k|}-\frac{c_s^2}{\Sigma_0}\bigg) & i\omega & 2\Omega\\0 & \frac{\kappa^2}{2\Omega} &-i\omega
+\end{pmatrix}
+\begin{pmatrix}
+  \Sigma_1\\v_{r,1}\\v_{\theta_1}
+\end{pmatrix}
+=
+\begin{pmatrix}
+  0\\0\\0\nonumber
+\end{pmatrix}
+\end{equation}
+よってこの方程式において、$(\rm{\Sigma_1\,v_{r,1}\,v_{\theta,1}})$が0でない解を持つためには
+左辺の($\rm{3\times 3}$)行列が逆行列を持たないという条件より、
+\begin{equation}
+  \omega\bigg[\omega^2-\bigg\{\kappa^2-2\pi G\Sigma_0\frac{k^2}{|k|}-k^2c_s^2\bigg\}\bigg]=0\nonumber
+\end{equation}
+よって分散関係として(4)式
+\begin{equation}
+  \omega^2=\kappa^2+c_s^2k^2--2\pi G\Sigma_0|k|\nonumber
+\end{equation}
+が得られる。ここで、不安定条件は$\rm{\omega^2<0}$の時、つまり
+\begin{eqnarray}
+  \omega^2 &=& \kappa^2+c_s^2k^2--2\pi G\Sigma_0|k|\nonumber\\
+  &=& c_s^2\bigg(k-\frac{\pi G \Sigma}{c_s^2}\bigg)^2+\kappa^2-\big(\frac{\pi G\Sigma_0}{c_s^2}\big)\nonumber
+\end{eqnarray}
+すなわち、$\rm{\kappa^2-\big(\frac{\pi G\Sigma_0}{c_s^2}\big)<0}$の時であり、不安定条件として
+\begin{equation}
+  \frac{\kappa c_s}{\pi G\Sigma_0}<1\nonumber
+\end{equation}
+を得る。
+\subsection{(4)以下の円盤半径方向のダストの落下速度の式をダストとガスの運動方程式より導け。}
+ダストとガスの運動方程式から、以下の円盤半径方向のダストの落下速度の式を導出する。
+\begin{equation}
+  V_{R,dust}=\frac{St^{-1}v_{R,gas}-\eta v_{K}}{St+St^{-1}} 
+\end{equation}
+ただし、
+$$ \eta=-\frac{1}{\rho}\frac{\partial p}{\partial R}\frac{1}{R\Omega_{K}^{2}} $$
+
+中心星の質量を $M_*$、中心星からの距離を $R$ とする。この位置でのケプラー角速度 $\Omega_K$ とケプラー速度 $v_K$ は以下で与えられる。
+\begin{equation}
+    \Omega_K = \sqrt{\frac{GM_*}{R^3}}, \quad v_K = R\Omega_K = \sqrt{\frac{GM_*}{R}}\nonumber
+\end{equation}
+また
+ガスは中心星の重力に加え、自身の圧力勾配による力を受ける。よって半径方向の力の釣り合いは、
+\begin{equation}
+    \frac{v_{\phi,gas}^2}{R} = \frac{GM_*}{R^2} + \frac{1}{\rho}\frac{\partial p}{\partial R} = \Omega_K^2 R + \frac{1}{\rho}\frac{\partial p}{\partial R}\nonumber
+\end{equation}
+ここで、$\rho$ はガス密度、$p$ は圧力である。パラメータ $\eta$ を用いると、
+\begin{equation}
+    v_{\phi,gas}^2 = \Omega_K^2 R^2 - \eta R\Omega_K^2 = v_K^2(1-\eta)\nonumber
+\end{equation}
+$\eta \ll 1$ と仮定して近似すると、$v_{\phi,gas} \approx v_K(1 - \frac{\eta}{2})$ となる。
+次に
+ダスト粒子はガスから抵抗（抗力）を受ける。ダストの速度を $\vec{v}_{dust}$、ガスの速度を $\vec{v}_{gas}$、ストッピングタイムを $t_s$ とすると、抵抗力 $\vec{F}_{drag}$ は、
+\begin{equation}
+    \vec{F}_{drag} = - \frac{m_d}{t_s}(\vec{v}_{dust} - \vec{v}_{gas})\nonumber
+\end{equation}
+円筒座標 $(R, \phi)$ で、ダストの速度成分を $(V_{R,dust}, v_{\phi,dust})$ とすると、運動方程式は以下となる。
+\begin{align}
+    \text{半径(R)方向:} \quad & m_d \left( \frac{dV_{R,dust}}{dt} - \frac{v_{\phi,dust}^2}{R} \right) = -m_d \Omega_K^2 R - \frac{m_d}{t_s}(V_{R,dust} - v_{R,gas}) \nonumber\\
+    \text{方位角($\phi$)方向:} \quad & m_d \left( \frac{dv_{\phi,dust}}{dt} + \frac{V_{R,dust}v_{\phi,dust}}{R} \right) = - \frac{m_d}{t_s}(v_{\phi,dust} - v_{\phi,gas})\nonumber
+\end{align}
+
+
+ダストがゆっくりと半径方向に落下していく定常状態 ($dV_{R,dust}/dt \approx 0, dv_{\phi,dust}/dt \approx 0$) を考える。
+
+また半径方向のつり合いを考えると
+\begin{equation}
+    \frac{v_{\phi,dust}^2}{R} - \Omega_K^2 R = \frac{1}{t_s}(V_{R,dust} - v_{R,gas})\nonumber
+\end{equation}
+左辺は $v_{\phi,dust}+v_K \approx 2v_K$ と近似でき、ストークス数 $St = t_s\Omega_K$ を導入すると、
+\begin{align}
+    \frac{(v_{\phi,dust}-v_K)(v_{\phi,dust}+v_K)}{R} &\approx \frac{2v_K(v_{\phi,dust}-v_K)}{R} = 2\Omega_K(v_{\phi,dust}-v_K) \nonumber \\
+    V_{R,dust} - v_{R,gas} &= 2t_s\Omega_K(v_{\phi,dust}-v_K) = 2St(v_{\phi,dust}-v_K) \label{eq:radial} \tag{i}
+\end{align}
+
+方位角方向の運動は、比角運動量 $j = R v_{\phi,dust}$ の変化が抵抗力によるトルクと釣り合うことを示す。$j \approx \sqrt{GM_*}R^{1/2}$ と近似すると、
+\begin{equation}
+    \frac{dj}{dt} = \frac{dj}{dR}\frac{dR}{dt} \approx \left(\frac{1}{2}\sqrt{GM_*}R^{-1/2}\right) V_{R,dust} = \frac{1}{2}v_K V_{R,dust}\nonumber
+\end{equation}
+これがトルクと釣り合うので、
+\begin{align}
+    \frac{1}{2}v_K V_{R,dust} &= -\frac{R}{t_s}(v_{\phi,dust}-v_{\phi,gas}) \nonumber \\
+    v_{\phi,dust}-v_{\phi,gas} &= -\frac{t_s v_K V_{R,dust}}{2R} = -\frac{t_s \Omega_K V_{R,dust}}{2} = -\frac{St}{2}V_{R,dust} \label{eq:azimuthal} \tag{ii}
+\end{align}
+よって
+式 \eqref{eq:radial} と \eqref{eq:azimuthal} を解く。式 \eqref{eq:azimuthal} より、
+\begin{equation}
+    v_{\phi,dust} = v_{\phi,gas} - \frac{St}{2}V_{R,dust}\nonumber
+\end{equation}
+$v_{\phi,gas} \approx v_K(1-\eta/2)$ を用い、$v_{\phi,dust} - v_K$ を求めると、
+\begin{equation}
+    v_{\phi,dust} - v_K \approx v_K\left(1-\frac{\eta}{2}\right) - v_K - \frac{St}{2}V_{R,dust} = -v_K\frac{\eta}{2} - \frac{St}{2}V_{R,dust}\nonumber
+\end{equation}
+これを式 \eqref{eq:radial} に代入する。
+\begin{align*}
+    V_{R,dust} - v_{R,gas} &= 2St \left( -v_K\frac{\eta}{2} - \frac{St}{2}V_{R,dust} \right) \nonumber
+    V_{R,dust} - v_{R,gas} &= -St \cdot \eta v_K - St^2 V_{R,dust}\nonumber
+\end{align*}
+$V_{R,dust}$ について整理すると、
+\begin{align*}
+    V_{R,dust}(1+St^2) &= v_{R,gas} - St \cdot \eta v_K\nonumber\nonumber \\\
+    V_{R,dust} &= \frac{v_{R,gas} - St \cdot \eta v_K}{1+St^2}
+\end{align*}
+よって $St$ で割ると、
+\begin{equation}
+    V_{R,dust} = \frac{\frac{v_{R,gas}}{St} - \eta v_K}{\frac{1+St^2}{St}} = \frac{St^{-1}v_{R,gas} - \eta v_K}{St^{-1}+St}\nonumber
+\end{equation}
+となり、導出すべき(5)式が得られる。
+
+\end{document}

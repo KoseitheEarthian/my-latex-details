@@ -1,0 +1,210 @@
+\documentclass[twocolumn,b5paper,dvipdfmx]{jarticle}
+
+% 以下の5行は変更しないでください．
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{tenmon}%% 投稿用texスタイル
+\usepackage{nidanfloat}
+\usepackage{color}
+
+\usepackage[top=3cm, bottom=2cm, left=2.5cm, right=0cm]{geometry} % Overleaf用の見た目の設定．ダウンロードしたときはコメントオフに．
+\renewcommand{\baselinestretch}{0.97}% Overleaf用の見た目の設定．ダウンロードしたときはコメントオフに．
+
+%%引用と参考文献の制御用の記述（始まり）
+\usepackage[sort&compress,numbers,square,comma]{natbib}
+\usepackage{aas_macros}% 一般的な雑誌の省略名など
+\let\citeori\cite
+\renewcommand{\cite}[1]{\textcolor{blue}{\citeori{#1}}}
+\let\citepori\citep
+\renewcommand{\citep}[1]{\textcolor{blue}{\citepori{#1}}}
+\let\citetori\citet
+\renewcommand{\citet}[1]{\textcolor{blue}{\citetori{#1}}}
+%%引用と参考文献の制御用の記述（終わり）
+
+%BiBTeXを表示する
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}\ }
+    
+\vol{103}
+\vnum{2}
+\vyear{2025}
+\vmonth{11}
+
+%%%%%%%%%%%%%%%%%%%%%
+%顔写真
+%%%%%%%%%%%%%%%%%%%%%
+%\photoface{〜.pdf}を使用して下さい。オプション'[ ]'で名前を入れられます。
+%シングルオーサーの場合は[名前]を消してください
+% \photoface[滝脇]{takiwaki.pdf}
+\photoface[Stevanus K Nugroho]{photo_nugroho.pdf}
+
+%%%%%%%%%%%%%%%%%%
+% 和文タイトル
+%%%%%%%%%%%%%%%%%%
+\jtitle{Peering into Alien Skies: Building the Future of Exoplanet Atmospheric Studies}
+%%%%%%%%%%%%%%%%%%%%%%%
+% 和文著者名
+%%%%%%%%%%%%%%%%%%%%%%%
+%オプション'[ ]'で右側肩付きに数字が出ます。
+%シングルオーサーの場合は[1]を消すこと
+\jauthor[1]{Stevanus Kristianto Nugroho}
+%複数著者での表記を1行に収めたい場合は以下のようにします
+%\jauthor{滝脇知也$^{1}$ \and 天文太郎$^{2}$}
+
+%%%%%%%%%%%%%%%%%%%%%%%
+% 和文所属
+%%%%%%%%%%%%%%%%%%%%%%%
+%シングルオーサーの場合は[~1]などを消すこと
+\jshozoku[~1]{Astrobiology Center　〒181--8588 東京都三鷹市大沢2--21--1}
+
+%電子メールは1行にすることが多い．
+\email{$^{1}$~stevanus.nugroho@nao.ac.jp, $^{2}$~skristiantonugroho@gmail.com}
+%一方で2行以上使う場合は以下のようにする
+%\email[2]{}
+
+\jabstract{The characterisation of exoplanet atmospheres has entered a transformative era, driven by breakthroughs in both space- and ground-based observations. Among these, high-resolution spectroscopy has emerged as a powerful technique—enabling the unambiguous detection of atomic and molecular species, the measurement of wind patterns, and the investigation of chemical disequilibrium in some of the most extreme planetary environments known. In this article, I summarise our contributions to the study of ultra-hot Jupiters (UHJs)—gas giants with dayside temperatures exceeding 2500 K—using high-dispersion spectrographs on the Subaru Telescope and other facilities. Our work has revealed key signatures of thermal and chemical processes at play in UHJ atmospheres, including the first detections of titanium oxide (TiO), iron (Fe {\sc i}) and hydroxyl radical (OH) in emission from WASP-33b, and atomic features of Fe {\sc i} and Ca {\sc ii} in KELT-20b. These results offer new constraints on temperature inversions, atmospheric circulation, and the energy budget of UHJs, and demonstrate the power of high-resolution spectroscopy to probe atmospheric processes in detail. With the advent of next-generation instruments on Subaru and upcoming ELTs, these efforts will lay the groundwork for comparative exoplanetology and a deeper understanding of climate, chemistry, and formation histories across a diverse range of worlds.}
+
+\etitle{Peering into Alien Skies: Building the Future of Exoplanet Atmospheric Studies}
+% 英語版の著者は1行に書いてください
+\eauthor{Stevanus Kristianto \textsc{Nugroho}}
+
+% 英語版の所属は共著者のものも含め日本語と同じ情報を英訳してください。
+\eshozoku{Astrobiology Center, 2--21--1 Osawa, Mitaka, Tokyo 181--8588, Japan}
+
+\eabstract{The characterisation of exoplanet atmospheres has entered a transformative era, driven by breakthroughs in both space- and ground-based observations. Among these, high-resolution spectroscopy has emerged as a powerful technique—enabling the unambiguous detection of atomic and molecular species, the measurement of wind patterns, and the investigation of chemical disequilibrium in some of the most extreme planetary environments known. In this article, I summarise our contributions to the study of ultra-hot Jupiters (UHJs)—gas giants with dayside temperatures exceeding 2500 K—using high-dispersion spectrographs on the Subaru Telescope and other facilities. Our work has revealed key signatures of thermal and chemical processes at play in UHJ atmospheres, including the first detections of titanium oxide (TiO), iron (Fe {\sc i}) and hydroxyl radical (OH) in emission from WASP-33b, and atomic features of Fe {\sc i} and Ca {\sc ii} in KELT-20b. These results offer new constraints on temperature inversions, atmospheric circulation, and the energy budget of UHJs, and demonstrate the power of high-resolution spectroscopy to probe atmospheric processes in detail. With the advent of next-generation instruments on Subaru and upcoming ELTs, these efforts will lay the groundwork for comparative exoplanetology and a deeper understanding of climate, chemistry, and formation histories across a diverse range of worlds.}
+
+
+\begin{document}
+
+\maketitle
+\section*{Introduction}
+
+This year marks the 30$^{\mathrm{th}}$ anniversary of the discovery of 51Pegb—the first exoplanet found orbiting a Sun-like star—using the radial velocity technique \citep{Mayor1995}. 51 Peg b is a gas giant, but unlike those in our own Solar System (e.g. Jupiter and Saturn), it orbits extremely close to its host star, with an orbital period of only 4.23 days. This results in an equilibrium temperature exceeding 1000 K. It is now widely believed that such planets are tidally locked, with one hemisphere continuously facing the star, creating a large temperature contrast between the day side and the night side. These types of planets are now commonly referred to as \textit{hot Jupiters}. The discovery of 51 Peg b was revolutionary: it challenged conventional theories of planet formation and forced us to re-examine how planetary systems evolve, particularly in the context of planetary migration.
+
+The field of exoplanet atmospheric science experienced its own breakthrough shortly afterwards, with the discovery of HD 209458 b—the first known transiting exoplanet, which is also a hot Jupiter orbiting a Sun-like star \citep{Charbonneau2000}. Thanks to its orbital geometry, HD 209458 b periodically passes in front of its host star from our vantage point on Earth. During these so-called \textit{transits}, a small fraction of starlight filters through the planet's atmosphere. The resulting signal—known as a \textit{transmission spectrum}—carries imprints of absorption and scattering by atoms and molecules in the planetary atmosphere, enabling us to infer its chemical composition and structure \citep{Brown2001, Charbonneau2002}.
+
+Since then, thousands of transiting exoplanets have been discovered, and transmission spectroscopy has become one of the most powerful tools for studying the atmospheres of worlds beyond our Solar System. Numerous follow-up observations—especially from space-based facilities such as \textit{HST} and \textit{Spitzer}—have enabled the detection of key atmospheric species, including H$_2$O and Na \citep{Sing2019}.
+
+Transiting systems also allow us to study the planetary day side using a technique called \textit{emission spectroscopy} \citep{Charbonneau2005, Seager2005}. This method involves comparing the total flux received when the planet is in view with the flux observed during secondary eclipse (when the planet passes behind the star and is temporarily hidden). The difference between these two measurements isolates the planet's thermal emission. Emission spectroscopy enables constraints on both the atmospheric composition and the vertical temperature structure—commonly represented as a temperature–pressure (T–P) profile.
+
+\section*{Thermal inversion}
+One particularly important concept to emerge from early atmospheric studies was the possibility of \textit{thermal inversions}: atmospheric layers where temperature increases with altitude, analogous to the stratosphere on Earth. On our planet, such inversions are created by the absorption of solar ultraviolet (UV) radiation by ozone (O$_3$). However, in hot Jupiter atmospheres, the high temperatures prevent ozone from forming. Instead, theoretical studies proposed that other high-temperature optical absorbers—such as titanium oxide (TiO) and vanadium oxide (VO)—could play a similar role, absorbing stellar radiation in the optical and heating the upper atmosphere \citep{Hubeny2003, Fortney2008}.
+
+The presence or absence of these inversion-causing species has significant implications—not only for the planet's T–P profile, but also for its radiative energy balance, atmospheric circulation, and chemistry. Understanding the conditions under which thermal inversions form became a central question in the field. However, confirming the presence of TiO and VO observationally proved extremely challenging. While space-based photometry and low-resolution spectroscopy (e.g. with WFC3/HST) provided tentative evidence \citep{Knutson2008, Haynes2015, Evans2017}, the spectral resolution was often insufficient to isolate the molecular features from instrumental systematics or overlapping absorption by other species.
+
+\section*{Using high-resolution spectroscopy to characterise exoplanet atmospheres}
+A major turning point came with the development of high-resolution spectroscopy from the ground. A key milestone was the detection of carbon monoxide (CO) in the atmosphere of HD~209458b using the CRyogenic high-resolution InfraRed Echelle SPectrograph (CRIRES) \citep{Kaeufl2004} on the Very Large Telescope \citep{Snellen2010}.
+
+This detection was made using an approach that does not rely on isolating the planet's signal via the difference in observed flux between in-transit (or during secondary eclipse) and out-of-transit (or out-of-eclipse) observations. Instead, it exploits the difference in radial velocities. For close-in exoplanets, the planet's radial velocity can vary by tens to hundreds of km/s even during a single transit. This variation of Doppler-shift allows the planetary signal to be separated from the (stellar and) telluric lines, which remain relatively stationary (see Figure \ref{fig:HRS}).
+
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=1\linewidth]{HRS_concept.png}
+%     \caption{Schematic illustrating how the spectrum of a close-in exoplanet is Doppler-shifted as the planet orbits its host star, producing the characteristic slanted bright trails (planetary lines) in the time-series spectra. In contrast, stationary vertical dark lines correspond to telluric (Earth’s atmosphere) absorption features, which remain fixed in wavelength.}
+%     \label{fig:HRS}
+% \end{figure}
+
+High spectral resolution enables us to resolve the absorption features into individual molecular lines. Although the signal from any single line is weak, molecules such as CO, H$_2$O, and TiO possess thousands to millions of lines. By combining these features through the \textit{cross-correlation technique} with a model spectrum, we can significantly boost the signal-to-noise ratio and achieve robust, unambiguous detections. This technique not only enables the confident detection of molecular species and the probing of temperature gradients from the ground, but also opens a path to studying atmospheric dynamics—such as winds and rotation—as well as the atmospheres of non-transiting planets, something that is challenging or impossible with low-resolution spectroscopy \citep{Snellen2010, Brogi2012, Brogi2016}. It has revolutionised the field and ushered in a new era of exoplanet atmospheric spectroscopy.
+
+Motivated by this progress, along with my collaborators, we have been working to expand the capabilities of high-resolution spectroscopy to identify key atmospheric species in hot and ultra-hot Jupiters, particularly using the High Dispersion Spectrograph (HDS) and the InfraRed Doppler instrument (IRD) on the Subaru Telescope. Below, I highlight a series of discoveries that shed light on the chemistry, dynamics, and energy balance in these extreme planetary atmospheres.
+
+\subsection*{Detection of TiO in the Atmosphere of WASP-33b}
+One of the key motivations behind our observational efforts was to investigate the presence of TiO in the atmospheres of ultra-hot Jupiters (UHJs—hot Jupiters with equilibrium temperatures exceeding 2200 K) and its potential role in driving thermal inversions. Among the most promising targets for this purpose is WASP-33b, a highly irradiated planet with a dayside temperature exceeding 3000~K \citep{cameron2010, DeMooij2013}. Its host star is a bright $\delta$~Scuti A-type star, making it ideal for optical emission spectroscopy.
+
+Using HDS/Subaru \citep{Noguchi2002}, we conducted high-resolution emission spectroscopy of WASP-33b by observing it for nearly 10 hours leading up to its secondary eclipse. At the time, HDS was the highest spectral resolution spectrograph available on any 8-m class telescope, enabling us to resolve absorption (or emission) bands more finely than any other facility. To maximise this capability, we used the highest resolution mode with image slicer \#3 \citep{Tajitsu2012} and the standard NIRc setup, yielding a wavelength coverage of 6170–8817~$\AA$ and a resolving power of $R = 165{,}000$. This range ensures coverage of the strongest TiO features while also optimising the planet-to-star flux ratio, which increases at longer wavelengths.
+
+Within this wavelength range, the spectra are dominated by numerous stellar and telluric lines which, if not properly removed, would overwhelm the much weaker planetary signal. It is therefore essential to eliminate these contributions before performing cross-correlation. Stellar lines can be effectively removed by subtracting the median spectrum from the time series. Telluric lines, however, are more variable: their strength changes with airmass and, for water vapour lines, with atmospheric humidity during the observation.
+
+To correct for these telluric lines, we used a detrending algorithm. The underlying idea is that the variation in telluric line strengths is correlated across the spectrum, and this common trend can be identified and removed using techniques such as principal component analysis (PCA). In our case, we used a tailored algorithm called SysRem, originally developed to remove systematic trends in transit survey light curves \citep{Tamuz2005}. SysRem is functionally similar to PCA but incorporates the uncertainty of each data point, which is particularly important for ground-based spectroscopic data. This algorithm has been successfully applied to remove telluric contamination and has enabled the detection of various atmospheric species in exoplanets using high-resolution spectroscopy \citep{Birkby2013, Birkby2017, Nugroho2017, Nugroho2020ApJL, Nugroho2020MNRAS, Nugroho2021, gibson2020, Gibson2022, Rafi2024}.
+
+Before applying cross-correlation to the telluric-corrected data, one critical factor must be considered: the accuracy of the planetary spectrum model used for the comparison. Cross-correlation works by matching the data to a model spectrum, so the results depend sensitively on the quality of the model—particularly the accuracy of the molecular line list, which must contain reliable positions and strengths for all relevant transitions.
+
+Previous studies have shown that the TiO line lists available in the literature are inaccurate in some wavelength ranges, based on comparisons with high-resolution spectra of the M-type star Barnard's Star observed with HARPS \citep{Hoeijmakers2015}. However, due to the millions of TiO lines, it is difficult to assess the reliability of each individual line. To mitigate this, we selected only those spectral orders in which the TiO line list agrees well with the HDS spectrum of Barnard's Star obtained using the same instrumental setup.
+
+Using these ‘good spectral orders', we applied the cross-correlation technique across a grid of TiO model spectra. As a result, we detected the spectral signature of TiO emission on the day-side WASP-33b which directly serve as strong evidence of the presence of stratosphere (see Figure \ref{fig:TiO}) \citep{Nugroho2017}. This was not only the first detection of TiO using high-resolution spectroscopy, but also the first successful detection of a chemical species with complex molecular bands in an exoplanet atmosphere using optical high-resolution spectroscopy.
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=1\linewidth]{TiO_W33b_kpvsys.jpg}
+%     \caption{Detection significance map of TiO estimated using Welch’s t-test after summing up the cross-correlation value in time assuming a range of orbital velocity of the planet (K$_{\mathrm{P}}$) and the systemic velocity (V$_{\mathrm{sys}}$) values. The black dash lines show the most significant signal in the map close to the expected K$_{\mathrm{P}}$ and V$_{\mathrm{sys}}$. The colour bar grid interval is 1$\sigma$. \cite{Nugroho2017}}
+%     \label{fig:TiO}
+% \end{figure}
+
+This finding supports the hypothesis that high-altitude optical absorbers like TiO are responsible for the thermal inversions observed in some hot Jupiter atmospheres. Furthermore, it demonstrated the viability of optical high-resolution spectroscopy as a powerful and complementary technique to space-based low-resolution observations—particularly for probing species with dense, structured molecular bands such as TiO.
+
+\subsection*{Atomic Signatures in KELT-20b}
+Building on the success of the TiO detection, we applied similar high-resolution techniques to investigate atomic species in the atmosphere of KELT-20b—another ultra-hot Jupiter orbiting an A-type star. The intense ultraviolet radiation from the host star is expected to significantly alter the planet's upper atmosphere, making it a prime target for the detection of ionised atomic species.
+
+Using transmission spectra obtained with HARPS-N on the Telescopio Nazionale Galileo and CARMENES at Calar Alto Observatory, we detected the absorption signatures of neutral iron (Fe {\sc i}), ionised iron (Fe {\sc ii}), the sodium doublet (Na {\sc i} D), and ionised calcium (Ca {\sc ii}) in KELT-20b's atmosphere \citep{Nugroho2020MNRAS}. The Ca {\sc ii} H\&K lines, in particular, probe the uppermost layers of the atmosphere, and their detection suggests the presence of a hot, extended upper atmosphere—possibly undergoing escape. Interestingly, the Fe {\sc i} signal exhibited a distinctive double-peaked structure and was blue-shifted relative to the planet's rest frame (see Figure \ref{fig:Fe_K20b_kpvsys}). This feature could be indicative of strong equatorial winds at the altitude where Fe {\sc i} becomes optically thick, suggesting that we are probing different atmospheric layers and dynamical regimes for different species.
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=1\linewidth]{Fe_I_K20b_kpvsys.pdf}
+%     \caption{S/N map of Fe {\sc i} for different model temperatures (2000 K, 2500 K, and 3000 K) and a range of K$_{\mathrm{P}}$ and Doppler-shift relative to the systemic velocity ($\Delta V$). This is created by dividing the map by the standard deviation of the map excluding the area close to the expected position of planet's signal. Each row shows the result of cross-correlation using different HARPS-N datasets. Notice the double-peak or diamond-shape like signal that is unique compared to other detected signal showed in in this article. \cite{Nugroho2020MNRAS}}
+%     \label{fig:Fe_K20b_kpvsys}
+% \end{figure}
+
+
+
+These findings not only reveal the complex atomic composition of KELT-20b's atmosphere but also provide important insights into its vertical dynamical structure. Such observations are especially valuable for constraining the multidimensional properties of exoplanetary atmospheres—including temperature profiles, chemical abundances, and wind patterns—around early-type stars.
+
+\subsection*{Detection of Iron Emission from WASP-33b}
+WASP-33 is a $\delta$-Scuti star, whose spectrum shows strong non-radial pulsations. These pulsation-induced variations pose a significant challenge for detecting chemical species that are present in both the planetary atmosphere and the stellar photosphere—especially during transit observations. For instance, although the Fe {\sc i} lines from the planet are Doppler-shifted due to its orbital motion, they can still overlap with the stellar Fe {\sc ii} lines because WASP-33 is a fast rotator, with a projected rotational velocity ($v \sin i$) of 86 km/s.
+
+Fortunately, during our HDS/Subaru observations, the planet's Doppler shift exceeded 100 km/s relative to the star, allowing us to disentangle the planetary signal from the stellar lines. This enabled the detection of Fe {\sc i} emission lines on the day-side of WASP-33b (see Figure \ref{fig:Fe_I_w33b_ccfmap} and \ref{fig:Fe_I_w33b_ccfmap}) \citep{Nugroho2020ApJL}. Notably, these observations were from the same dataset used to detect TiO \citep{Nugroho2017}, highlighting the exceptional diagnostic power and richness of this particular dataset.
+
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=1\linewidth]{Fe_I_CCF_map.pdf}
+%     \caption{Left panel: Cross-correlation function (CCF) map of Fe {\sc i} after removal of telluric lines using the SysRem detrending algorithm \cite{Tamuz2005}. The white dashed lines indicate the projected rotational velocity of WASP-33 where we can see its pulsation pattern. while the dot–dashed line marks the time of secondary eclipse. The four arrows highlight the location of the detected planetary signal. Only the region enclosed by the solid lines was used in the CCF summation effectively avoiding the pulsation of the host-star. Middle panel: CCFs in the planetary rest frame. Right panel: Mean cross-correlation values (dots) computed within $\pm$ 4 km/s of the detected planetary velocity trail. The solid line connecting the dots represents values binned over two exposures. \cite{Nugroho2021}}
+%     \label{fig:Fe_I_w33b_ccfmap}
+% \end{figure}
+
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=1\linewidth]{Fe_I_W33b_kpvsys.pdf}
+%     \caption{S/N map of the best fit model of Fe {\sc i} for a range of K$_{\mathrm{P}}$ and v$_{\mathrm{sys}}$ value. The dashed lines show the highest peak in the map with S/N $\approx$ 6.9. The upper and right panel show the CCFs along the K$_{\mathrm{P}}$ of 226.0 km/s and v$_{\mathrm{sys}}$ of −3.2 km/s, respectively. The colour bar indicates the S/N. \cite{Nugroho2020ApJL}}
+%     \label{fig:FeI_w33b_kpvsys}
+% \end{figure}
+
+This detection marked \textit{the first detection of atomic emission lines in an exoplanetary atmosphere orbiting a variable star using high-resolution spectroscopy}—a feat that would be extremely difficult, if not impossible, to achieve with low-resolution techniques. The detection also provided strong evidence for a thermal inversion in WASP-33b's atmosphere, consistent with theoretical predictions for highly irradiated ultra-hot Jupiters and our previous work \cite{Haynes2015, Nugroho2017}.
+
+
+\subsection*{First Detection of OH in an Exoplanet Atmosphere}
+The thermal structure of UHJs is governed by the balance between optical opacity, which contributes to atmospheric heating, and infrared opacity, which cools the atmosphere. Metal atoms like Fe {\sc i}, Fe {\sc ii}, Na {\sc i}, and Ti {\sc i} can absorb substantial UV and optical stellar flux, leading to observable thermal inversions even in the absence of TiO/VO \citep{Lothringer2019}. Meanwhile, a lack of infrared coolants like H${2}$O, CO, CH${4}$, and HCN can result in a hotter atmosphere that efficiently re-emits the absorbed stellar flux \citep{Lothringer2018, Parmentier2018}. Thermal dissociation, driven by extreme temperatures, reduces the abundance of infrared coolants in UHJs. This, along with absorption by H$^{-}$, might explain the weak H$_{2}$O spectral features observed in the low-resolution spectra of UHJs \citep{Arcangeli2018, Haynes2015}.
+
+In one of my recent studies, we observed the near-infrared day-side of WASP-33b, our favourite UHJ, using IRD/Subaru \citep{Tamura2012, Kotani2018IRD}. This led to the detection of hydroxyl radical (OH) emission on the day-side of WASP-33b (see Figure~\ref{fig:OH_kpvsys}) \citep{Nugroho2021}. However, we obtained only weak evidence of H${2}$O. The detection of OH, together with weak evidence of H${2}$O, is particularly significant because it strongly suggests that H$_2$O dissociation is at play in the extremely high-temperature atmosphere of WASP-33b, consistent with theoretical predictions \citep{Parmentier2018, Lothringer2018}. This highlights the importance of resolving absorption and emission features with high-resolution spectroscopy to fully understand the role of each chemical species in the energy balance of exoplanet atmospheres. This marks the \textit{first time that OH has been detected in the atmosphere of a planet outside the Solar System}.
+
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=1\linewidth]{OH_W33b_kpvsys.pdf}
+%     \caption{S/N map of OH created using HITEMP 2020 linelist \cite{Rothman2010, Brooke2016, Yousefi2018, Noll2020} .The dashed lines show the highest peak in the map with S/N $\approx$ 5.4. The upper panel shows the CCFs along the K$_{\mathrm{P}}$ of 230.9 km/s. The colour bar indicates the S/N. \cite{Nugroho2021}}
+%     \label{fig:OH_kpvsys}
+% \end{figure}
+
+High-resolution observations with IRD also allow us to resolve the individual vibrational bands of the detected OH signal. As a follow-up, we developed a novel method to search for non-LTE effects in exoplanet emission spectra. By analysing the same data used for the first OH detection, along with two additional half-nights of IRD observations, we detected the two strongest OH vibrational bands and found that their relative strengths are consistent with LTE \citep{Wright2023}.
+
+\section*{Future Directions}
+These discoveries form part of a broader effort to build a more complete picture of ultra-hot Jupiter atmospheres, where extreme temperatures drive unique chemical and dynamical behaviours. I am expanding this work in several directions, in particular by aiming to retrieve the 3D properties (i.e., chemical abundances, temperature-pressure profiles, and winds across different altitudes, latitudes, and longitudes) of UHJ atmospheres using high-resolution spectrographs \citep{Herman2022, Maguire2023, Ramkumar2023, Ramkumar2025}, and by pushing to apply these techniques to cooler and/or smaller planets such as Saturn-like worlds, sub-Neptunes, and super-Earths \citep{RiddenHarper2023, Rafi2024}.
+
+The upcoming generation of high-resolution spectrographs on Subaru and future ELT-class telescopes will open new frontiers in exoplanet atmospheric studies, enabling the detection of fainter signals, the characterisation of more diverse worlds, and the bridging of atmospheric chemistry with planet formation and evolution. In the ELT era, efficiency becomes paramount. A high-throughput, ultra-high-resolution spectrograph with simultaneous optical and near-infrared (NIR) coverage would be the ideal ground-based instrument.
+
+Extending optical coverage to wavelengths shorter than 4000 $\AA$ is crucial for detecting key atomic and molecular species in hot Jupiters, such as Fe {\sc i}, Fe {\sc ii}, Mg {\sc i}, Ti {\sc i}, Si {\sc i}, V {\sc i}, Ca {\sc ii}, TiO, VO, and AlO \citep{Nugroho2020MNRAS, Hoeijmakers2018, Hoeijmakers2019, Maguire2023}. At the same time, coverage out to 5 $\mu$m would enable access to molecules such as HCN, CH$_{4}$, SiO, SO$_{2}$, and C$_{2}$H$_{2}$—species that are especially important for characterising cooler atmospheres \citep{Gandhi2020mol}.
+
+Simultaneous optical and NIR observations also bring significant practical advantages: they enable real-time monitoring of stellar activity (which is essential for ruling out false positives, particularly around M dwarfs or young stars) \citep{Krolikowski2024, Allan2025, Allart2025}, and they allow measurements of refractory-to-volatile ratios—key tracers of planet formation pathways \citep{Lothringer2021, Chachan2023}. Additionally, such broad wavelength coverage offers the opportunity to probe vertical chemical gradients and atmospheric dynamics within a single observing sequence \citep{Seidel2023, Seidel2025}.
+
+Achieving ultra-high spectral resolution (R $\gtrsim$ 300{,}000) will also be critical. Not only does it minimise telluric contamination, but it also enhances our ability to probe above cloud decks, resolve narrow line features in heterogeneous atmospheres, and detect subtle line-shape variations that encode information about rotation, winds, and local chemistry \citep{Nugroho2020MNRAS, Gandhi2020cloud, Rukdee2024}.
+
+All in all, the future of exoplanet atmospheric characterisation is exceptionally bright. With the rapid advancement of observational capabilities and modelling techniques, we are entering an era of unprecedented precision and scope. Building on past experience and expertise, I hope to continue contributing to this exciting evolution together with the community and to help establish Japan's leadership in the detailed characterisation of exoplanet atmospheres.
+
+\vfill
+
+%% BibTeX スタイルファイルの指定。
+% ah.bst: Bst file for Astrnomical Herald
+\bibliographystyle{jah}
+
+%% BibTeX データベースファイルの指定。
+%
+\bibliography{reference3}
+
+%\newpage
+
+\end{document}

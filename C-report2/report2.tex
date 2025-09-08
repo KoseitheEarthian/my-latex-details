@@ -1,0 +1,381 @@
+\documentclass[a4paper,12pt]{ltjsarticle}
+
+
+% 数式
+\usepackage{amsmath,amsfonts}
+\usepackage{bm}
+% 画像
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{here} %画像の表示位置調整用
+\usepackage{type1cm}
+\usepackage{float}
+\usepackage{wrapfig}
+%pdfの挿入
+\usepackage{pdfpages}
+\usepackage{textpos}
+%A4: 21.0 x 29.7cm
+\begin{document}
+\includepdf[pages=1,pagecommand={\input{innner2.tex}}]{pdftolatex.pdf}
+
+\section{実験1日目:輝線スペクトルの測定}
+\subsection{実験目的}
+様々な波長、エネルギーを持つ光がどのような割合で
+混ざっているのかを表したものを
+光のスペクトルといい、本実験ではスペクトルの中でも特に
+蛍光灯の連続スペクトル、輝線スペクトルを測定し、分光器の
+どの波長の光が吸収できるのかなどの
+性能を調べる。
+\subsection{実験方法}
+\subsubsection{蛍光灯の連続スペクトル}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.6\linewidth,height=6cm]{huhuhu3.jpg}
+  \caption{実際に用いた実験装置}
+  \label{fig:sample}
+\end{figure}
+図1は実際に用いた実験の装置図である
+右の蛍光灯からの光を分光器に入射し、測定する。
+
+1.蛍光灯のスペクトルを400-1000nmの波長域で10nm波長間隔で測定する。
+以下の表1に従ってB,C,Dの各ブロックごとに回折格子とフィルタを
+交換して、波長を変化させてスペクトル強度を測定する。
+\begin{table}[h]
+ \centering
+ \caption{測定領域ごとの設定}
+ \label{tab:huhuhu}
+ \begin{tabular}{|c|c|c|c|c|}
+  \hline
+  ブロック&A&B&C&D\\ \hline
+  波長nm&200~&380~&665~&1100~2000\\ \hline
+  回折格子& \multicolumn{2}{|c|}{1200G/mm,300nm}&\multicolumn{2}{|c|}{600G/mm,1$\mathrm{\mu m}$}\\ \hline
+  検出器&\multicolumn{3}{|c|}{Siフォトダイオード}&Pbs\\ \hline
+  フィルタ&無し&L-38&RG665&RG1000\\\hline 
+ \end{tabular} 
+\end{table}
+また、
+スペクトルの強度はSi,Pbsケーブルを波長域に合わせてデジタル
+マルチメータに接続し、DC電圧として接続する。
+\subsubsection{蛍光灯の輝線スペクトル}
+蛍光灯には水銀などの原子が封入されており、
+それらの原子からの輝線スペクトルが観測される。
+水銀のスペクトルのうち、404.7,407.8,434.8,
+435.8,546.1,577.0,579.1nmが強い輝線として知られている。\\
+1.分光器の波長を較正するために上で記した輝線のなかで4本
+の輝線スペクトル位置付近で0.2nm波長間隔でスペクトルの強度として電圧を測定する。
+この測定はスペクトルの強度のピークを調べることでもある。\\
+2.水銀以外の輝線の位置の前後を0.5nm波長間隔程度の細かさでスペクトル強度を
+測定し、水銀以外の輝線の波長を求め、蛍光灯内に含まれる
+水銀以外の元素を同定する。
+\subsection{実験結果}
+蛍光灯の連続スペクトル、
+水銀の輝線スペクトルを404.7,434.8,546.1,579.1nmにおいて
+それ以外の輝線スペクトル490,587.5,610,710nm付近においてさらに細かく測ること
+によって得られたデータによって分光器の波長を較正したグラフが
+波長-電圧として
+プロットしたものが以下の図2になる。
+さらにそこから、光を入射させていない場合の電圧-3.807を
+BGとして引いたものが図3となる。さらに
+これらのグラフは水銀、それ以外の輝線の波長によって較正されている。
+(レポート課題1,3,4)
+蛍光灯の輝線スペクトルの中でも上で述べられた水銀として知られている
+波長以外での490,587.5,610,710nm
+において
+理科年表における値と比較することで
+輝線スペクトルを持つものは587.5nm付近ではクリプトン、
+614nm付近ではネオンだと同定できた。
+一方で490,710nm付近の輝線スペクトルを持つ
+蛍光灯に含まれている元素を同定するのは困難だった。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.9\linewidth,height=9cm]{huhuhu1.png}
+  \caption{蛍光灯のスペクトル強度}
+  \label{fig:sample}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.9\linewidth,height=6cm]{huhuhu10.png}
+  \caption{蛍光灯のスペクトル強度}
+  \label{fig:sample}
+\end{figure}
+
+
+
+
+
+\subsection{考察・課題}
+レポート課題2:分光器の分解能を調べるために
+図2の中の強度のピークの中で490.5,545nmを用いて
+490.5nmの強度は0.551Vであり強度が半分になる値の波長は
+$\mathrm{\lambda\simeq480,500}$であり、
+$\mathrm{\delta\lambda\simeq20nm}$,
+545nmの強度は0.89Vであり、$\mathrm{\lambda\simeq535,555}$から
+$\mathrm{\delta\lambda\simeq20nm}$よって、
+分解能をさす半値全幅は$\mathrm{\delta\lambda\simeq20nm}$となった。
+
+
+
+
+\section{実験2日目:光吸収係数の測定}
+\subsection{実験目的}
+色ガラスフィルターはある特定の範囲の波長の光を吸収する。
+この特性を用いて、実験で用いる色ガラスフィルターの光吸収率、
+光吸収係数をもとめ、光の波長と色の関係について学ぶ。
+\subsection{実験原理・方法}
+\subsubsection{光の波長と色の関係}
+1.ハロゲンランプの白色光をレンズに通して集光し、分光器の入射口に入射させる。\\
+　2.出射光から出る光の色を分光器の波長を動かしながら観察する。
+\subsubsection{色ガラスフィルターの光吸収係数}
+入射光の強度を$\mathrm{I_{0}(\lambda)}$,透過光の強度を$\mathrm{I(\lambda)}$とすると
+物質の光透過率は
+\begin{equation}
+  T(\lambda)=\frac{I(\lambda)}{I_{0}(\lambda)}
+\end{equation}
+と表される。
+強度$\mathrm{I_{0}(\lambda)}$の光が厚さdの均一な試料を透過したとき、
+透過光強度Iは
+\begin{eqnarray}
+  I(\lambda)={I_{0}(\lambda)}\exp(-\alpha(\lambda)d)
+\end{eqnarray}
+で与えられる。式(2)をランベルトの法則という。ランベルトの法則に
+現れる係数$\mathrm{\alpha}$を光吸収係数とよび、式(2)から
+\begin{equation}
+  \alpha(\lambda)=-\frac{1}{d}\log(I(\lambda)/{I_{0}(\lambda)})
+\end{equation}
+となる。\\
+1.始めサンプルホルダーに何もない状態で、光強度$\mathrm{I_{0}(\lambda)}$を
+400~1000nmの波長領域で　5nmおきに測定する。出力はDC電圧である。\\
+2.色ガラスフィルタの試料の光強度Iを同様に測定する。本実験では橙(54655)
+の色付きフィルタを用いた。\\
+3.4.色ガラスフィルタの光透過率、光吸収係数をそれぞれ求める。
+\subsection{実験結果}
+\subsubsection{光の波長と色の関係}
+出射光から出る光とその波長は
+紫:385～425nm
+青:430～394nm
+緑500～555nm
+黄565～580nm
+オレンジ585～660nm
+赤610～780nmであった。
+\subsubsection{光吸収係数の実験}
+\begin{figure}[H]
+  \begin{center}
+  \begin{tabular}{c}
+  \begin{minipage}{0.5\hsize}
+  \begin{center}
+  \includegraphics[width=1.0\linewidth,height=7cm]{huhuhu2.png}
+  \end{center}
+  \caption{フィルター無し 光強度(V)-波長(nm)}
+  \label{}
+  \end{minipage}
+  \begin{minipage}{0.5\hsize}
+  \begin{center}
+  \includegraphics[width=1.0\linewidth,height=7cm]{huhuhu3.png}
+  \end{center}
+  \caption{フィルター有り 光強度(V)-波長(nm)}
+  \label{}
+  \end{minipage}
+  \end{tabular}
+  \end{center}
+\end{figure}
+図4,5はフィルター無し、有りそれぞれでの
+光の強度の測定結果である。これらから(1)式を用いて
+色付きフィルターの光透過率$\mathrm{T(\lambda)}$,光吸収係数は
+以下の図6,7のようになった。
+\begin{figure}[H]
+  \begin{center}
+  \begin{tabular}{c}
+  \begin{minipage}{0.5\hsize}
+  \begin{center}
+  \includegraphics[width=1.0\linewidth,height=7cm]{huhuhu4.png}
+  \end{center}
+  \caption{光透過率}
+  \label{}
+  \end{minipage}
+  \begin{minipage}{0.5\hsize}
+  \begin{center}
+  \includegraphics[width=1.0\linewidth,height=7cm]{huhuhu5.png}
+  \end{center}
+  \caption{光吸収係数}
+  \label{}
+  \end{minipage}
+  \end{tabular}
+  \end{center}
+\end{figure}
+\subsection{考察・課題}
+\subsubsection{レポート課題}蛍光灯の発行原理\\
+蛍光灯の構造は電圧が加わる電極から電極に電子が
+流れる原理になっています。その電子がガラス管の中に封入されている
+水銀原子にぶつかることによって紫外線を発生させます。
+ガラス管内壁に紫外線を可視光に変換する蛍光体粉末を
+塗布することで、
+その蛍光体がその紫外線を吸収し、
+励起された蛍光体の可視光発光を利用している。
+\subsubsection{考察}
+光吸収係数測定において、図3,4を参照すると
+フィルターを用いることで特定の波長以上の波長域でのみ
+強度が出力されている、つまり光を通していることが分かる。
+さらに図3から560nmで透過率T$\mathrm{\simeq}$0.535,
+670nmでT$\mathrm{\simeq}$0.905となっており
+カットオフ波長$\mathrm{\lambda_c\simeq560nm}$,
+パスバンド波長$\mathrm{\lambda_p\simeq670}$
+と考えられる。
+また、実験2日目の測定において図2,3からもわかるように
+660nmから665nmにかけて明らかに不連続な強度の上昇が見られた。
+この変化について、665nmより長波長の波長では表1に従って
+回折格子を変更する。この変更が660nmから665nmにかけての
+不連続な結果になった原因の1つとして考えられる。
+
+
+
+
+\section{実験3日目:ロックインアンプ}
+\subsection{実験目的}
+ロックインアンプを用いた測定による分光を学ぶ。
+\subsection{実験原理・方法}
+\subsubsection{ロックアンプの原理}
+ロックインアンプは
+入力信号の中からある特定の周波数成分だけを
+取り出すことができ、
+雑音等に埋もれた既知の
+周波数を持った信号を取り出すことができる。
+ロックインアンプの基本的な回路は下図のような
+2種類の入力信号と1つの出力信号で構成される。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.6\linewidth,height=6cm]{huhuhu1.jpg}
+  \caption{ロックインアンプの基本構成}
+  \label{fig:sample}
+\end{figure}
+
+入力信号を$\mathrm{Acos(\omega_{i}t+\phi)}$と
+、参照信号を$\mathrm{Bcos\omega_{r}t}$を
+ミキサーでかけ合わせた後の出力信号$\mathrm{V_{out}(t)}$は
+\begin{eqnarray}
+  V_{out}&=&Acos(\omega_{i}t+\phi)\cdot Bcos\omega_{r}t\nonumber\\
+         &=&\frac{AB}{2}{cos[(\omega_{i}-\omega{r})t+\phi]+cos[(\omega_{i}+\omega_{r})t+\phi]}
+\end{eqnarray}         
+となる。2行目の$\mathrm{\omega_{i}-\omega_{r}}$は低周波数成分,
+$\mathrm{\omega_{i}+\omega_{r}}$は高周波数成分である。
+この出力をローパスフィルターで積分するため
+$\mathrm{\omega_{i}-\omega_{r}}$が0に近い成分の信号のみが残り、
+$\mathrm{\omega_{i}+\omega_{r}}$もフィルターで落とされる。
+\subsubsection{選択度(Q値)}
+フィルターに入力した信号$\mathrm{V_{in}(f)}$と出力された信号
+$\mathrm{V_{out}(f)}$より、伝達関数Aが
+\begin{equation}
+  A(f)=\frac{V_{out}(f)}{V_{in}(f)}
+\end{equation}
+で定義される。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\linewidth,height=10cm]{huhuhu2.jpg}
+  \caption{選択度(Q値)}
+  \label{fig:sample}
+\end{figure}
+
+図9のように中心周波数$\mathrm{f_{0}}$
+近辺の周波数成分だけを取り出すフィルターを
+バンドパスフィルターと呼び、中心周波数での強度を
+$\mathrm{A_{max}}$とする。強度が$\mathrm{A_{max}/\sqrt{2}}$
+となる周波数を$\mathrm{f_1,f_2}$としたとき、
+\begin{equation}
+  \Delta f=f_2-f_1
+\end{equation}
+を通過減幅と呼ぶ。
+この時のバンドパスフィルターの鋭さを
+表現するパラメータとして、
+\begin{equation}
+  Q=\frac{f_0}{\Delta f}=\frac{f_0}{f_2-f_1}
+\end{equation}
+を定義し、選択度(Q値)と呼び、
+Qが大きいほど、通過減幅が狭く、
+抽出された周波数成分が少ない。つまりすぐれたハンドパスフィルター
+であるといえる。
+
+\subsubsection{実験方法}
+1.短形波の参照信号(Wave2,0db,R)の周波数を1kHzにして、
+サイン波の測定信号(Wave1,-20db,L)の周波数を変えながら検出される
+信号強度を測定する。
+この時、ロックインアンプのパラメーターはTime constant(時定数)は3
+,Sensitivity(強度)は1,Phase(位相)は0,Phase Fineも0として行った。\\
+2.時定数を変えて同様な測定を行う。
+様々な時定数で測定を行うことで
+時定数とQ値の関係を考える。
+
+
+
+\subsection{実験結果}
+時定数3での各周波数に対する出力電圧は以下の図10、そこから求めた
+周波数-伝達関数(レポート課題1)のグラフが図11になる。
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=1.0\linewidth,height=.8\linewidth]{huhuhu6.png}
+\end{center}
+\caption{周波数-$\mathrm{V_{out}}$グラフ}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=1.0\linewidth,height=.8\linewidth]{huhuhu7.png}
+\end{center}
+\caption{周波数-伝達関数Aグラフ}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+同様に、時定数を2としたときのグラフも以下に示す。
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+  \begin{center}
+  \begin{tabular}{c}
+  \begin{minipage}{0.5\hsize}
+  \begin{center}
+  \includegraphics[width=1.0\linewidth,height=.8\linewidth]{huhuhu8.png}
+  \end{center}
+  \caption{周波数-$\mathrm{V_{out}}$グラフ}
+  \label{}
+  \end{minipage}
+  \begin{minipage}{0.5\hsize}
+  \begin{center}
+  \includegraphics[width=1.0\linewidth,height=.8\linewidth]{huhuhu9.png}
+  \end{center}
+  \caption{周波数-伝達関数Aグラフ}
+  \label{}
+  \end{minipage}
+  \end{tabular}
+  \end{center}
+\end{figure}
+時定数3の時、$\mathrm{f_0=1000Hz}$でA=14.2857となり、
+$\mathrm{f_1=998Hz,f_2=1002Hz}$と求まる。よって
+Q=250となった。
+時定数2の時は
+$\mathrm{f_0=1000Hz}$でA=19.2857,
+$\mathrm{f_1=995.2Hz,f_2=1001.6Hz}$
+で$\mathrm{Q=156.27\simeq156}$となった。
+\subsection{考察・課題}
+レポート課題1:時定数3,2の伝達関数のプロット図11,13から
+参照信号での周波数1kHz付近のみが検出されていることが分かる。\\
+レポート課題2:Q値と時定数について、実験より、時定数が大きいほど
+Q値が大きくなる。つまり、通過減幅$\mathrm{\Delta f}$が小さくなり
+通す周波数が小さくなっていると考えられる。しかし
+実際、時定数は2,3の2パターンしか測定しておらず、
+正確な関係を考察するには時定数を1,4,5などと変化させた同様の測定の必要が
+あると考えられる。
+\section{まとめ}
+光学測定の実験を通して、ロックインアンプを用いた測定、
+輝線スペクトルの測定、光吸収係数の測定を行うことで
+分光についての理解が深まった。
+
+\begin{thebibliography}{9}
+  \bibitem{1}光と色の物質　照明の化学2-放電ランプ,蛍光灯,LED照明 の仕組みと進歩-/植田和茂/(2023.11.29参照)\\
+  https://www.jstage.jst.go.jp/article/kakyoshi/65/11/65$_{}578/_{}$pdf/-char/ja
+  \bibitem{2}物理学実験C　講義資料
+\end{thebibliography}
+
+\end{document}

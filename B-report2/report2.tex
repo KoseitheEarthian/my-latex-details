@@ -1,0 +1,299 @@
+\documentclass[a4paper,11pt,titlepage]{ltjsarticle}
+
+
+% 数式
+\usepackage{amsmath,amsfonts}
+\usepackage{bm}
+% 画像
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{here} %画像の表示位置調整用
+\usepackage{type1cm}
+\usepackage{float}
+\usepackage{wrapfig}
+
+%A4: 21.0 x 29.7cm
+
+
+\begin{document}
+
+\title{}
+\author{}
+\date{\today}
+\maketitle
+\newpage
+
+\section{実験目的}
+本実験では、油回転ポンプの排気速度および到達真空度を測定し、
+油回転ポンプの原理および取り扱い方法について習得する。
+またガイスラー管放電観察による真空度の測定方法についても学ぶ。
+\section{実験原理}
+\subsection{圧力の単位}
+　私たちが現代で一般的に用いている圧力はSI単位系のパスカル(Pa)で、$\mathrm{1Pa=1N/m^2}$である。
+本実験では従来よく用いられた圧力の単位トル(Torr)を用いる。ここで1Torrは1mmの水銀柱
+を持ち上げるのに必要な圧力として定義される。TorrとPaには$\mathrm{1Torr=1.33\times10^2Pa}$の関係が成り立つ。
+\subsection{流量とコンダクタンス}	
+　真空技術では気体の量を圧力と体積で表すのが一般的である。理想気体の状態方程式
+\begin{equation}
+PV=nRT
+\end{equation}
+からわかるように、温度が一定の場合、気体の量はモル数のnだけに依存する。図1のように同館の両端に圧力差がある場合、
+気体は圧力の高い方から低い方へ流れる。この導管を単位時間に流れる気体の量Qは圧力差$\mathrm{P_1-P_2}$に比例する
+\begin{eqnarray}
+  Q &=& \frac{d(PV)}{dt}\\
+    &=& \frac{\Delta V}{\Delta t}(P_1-P_2)\\
+    &=& C(P_1-P_2)
+\end{eqnarray}
+ここで比例定数$C(\equiv\frac{\Delta V}{\Delta t})$はコンダクタンスと呼ばれ、気体の流れやすさを表す。
+流量QをTorrの単位で表すと、コンダクタンスの単位は$\mathrm{\ell/s}$である。
+\subsection{排気速度と到達真空度}
+　真空ポンプの性能は、排気速度Sと到達真空度$\mathrm{P_{min}}$の二つの量で評価するのが一般的である。
+排気速度Sは単位時間に排気する気体の流量Qを真空ポンプの吸気口の圧力$\mathrm{P_2}$で割った値　
+\begin{equation}
+  S\equiv \frac{Q}{P_2}
+\end{equation}
+で表される。単位は$\mathrm{\frac{\ell}{s}}$
+\subsection{圧力の時間変化}
+次に一定容積Vの容器に排気速度Sのポンプを直結して真空引きした場合の容器の中の圧力Pと
+時間tとの関係を考える。この時容器内の気体の量の変化分とポンプが排気した流量とは等しいので
+\begin{equation}
+  -V\frac{dP}{dt}=SP(P-P_{min})
+\end{equation}
+となる。Sが圧力によらない定数だとすれば、(6)式を積分することにより
+\begin{equation}
+  P-P_{min}=(P_0-P)\exp(\frac{-St}{V})
+\end{equation}
+となる。引き始めの圧力$\mathrm{P_0はP_{min}}$に比べて十分大きいと考えられるので、
+$\mathrm{P_0-P{min}\approx P_0}$と書ける。したがって、(7)式は
+\begin{equation}
+  P-P_{min}=P_0\exp(\frac{-St}{V})=P_0\exp(\frac{-t}{\tau})
+\end{equation}
+となる。ここで$\mathrm{τ＝V/S}$である。τは時間の次元を有する定数でありポンプの排気速度
+と容器の体積で決まるので真空系の時定数と呼ばれる。
+
+\section{実験方法}
+図に本実験装置の概略図1を示す。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=8cm]{jikken2.jpg}
+  \caption{実験装置の概略図}
+  \label{fig:sample}
+\end{figure}
+
+\subsection{排気速度の測定}
+1.	初めに可変リークバルブLVを調整して、真空容器V中に流れ込む空気量を調節する。
+2.	ピラニ真空計の値が安定し、定常状態になった後、圧力の測定を開始する。
+3.	リークコック$\mathrm{V_2}$を閉じると、ガス溜Tから真空容器Vへ空気が流れこみ、ビュレット内の油が上昇する。
+4.	上昇する油の量を時間を測ることで（3）式を用いて真空容器に流れ込む単位時間当たりの空気の体積Qを求める。
+その後リークコック$\mathrm{V_2}$を閉じて油を下げる。
+1から4の操作を数回繰り返す。
+本実験ではビュレット内の油の体積すべて$\mathrm{0.01\ell}$で行った。
+5.	測定した各真空度における排気速度Sを（5）式を用いて計算する。
+ここで、大気圧を760Torrとした。
+\subsection{真空度の時間変化の測定}
+1.	可変リークバルブを完全に閉じた状態にし、リークコック$\mathrm{V_1}$を少し開けると大気が入り、真空容器の真空度が下がる。
+真空度が10から20Torrの間に入ったらリークコック$\mathrm{V_1}$を閉じる。すると徐々に真空度が回復するので、
+真空度が10Torrになったところから、圧力の時間変化を計測する。
+2.	Sが一定の領域では真空度は（7）式に従って時間とともに変化する。このことを確かめるために$\mathrm{P_0=10}$(Torr)として、
+ｔと$\mathrm{ln((P-P_{min})/(P_0-P_{min}))}$のグラフを書き、グラフの直線部分の傾きと排気速度から真空容器の体積Vを求める。
+\subsection{ガイスラー管による真空度の測定}
+　いくつかの真空度においてガイスラー管を放電させて、その様子を観察してスケッチする。
+
+\section{実験結果}
+以下に実験結果を示す。
+
+\subsection{排気速度の測定実験の結果}
+図2は排気速度Sと圧力Pを片対数グラフにしたものである。図3,4はそれぞれ
+図2における圧力Pが0.04から0.8Torr、0.8から3TorrにおけるlnP-Sのグラフである。
+排気速度Sは図4のグラフ上の一次式と縦軸切片、到達真空度$\mathrm{P_{min}}$は図3のグラフ上の
+一次式と横軸との交点なので\\
+\begin{equation}
+  S\approx0.593\ell/s\nonumber
+\end{equation},
+また$\mathrm{lnP=\frac{-0.6322}{0.1296}}$より、
+\begin{eqnarray}
+  P_{min}\approx7.612\times10^{-3}Torr\nonumber
+\end{eqnarray}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[height=8cm,width=.8\linewidth ]{jikken2-1.png}
+  \caption{lnP-Sのグラフ}
+  \label{lnP-Sのグラフ}
+\end{figure}
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[height=8cm,width=\linewidth]{jikken2-2.png}
+\end{center}
+\caption{Pが0.04Torrから0.8Torrにおけるln P-Sのグラフ 
+式は一次式で求めた近似曲線の結果}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[height=8cm,width=\linewidth]{jikken2-3.png}
+\end{center}
+\caption{Pが0.8Torrから3Torrにおけるln P-Sのグラフ 
+式は一次式で求めた近似曲線の結果}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+
+\subsection{真空度の時間変化実験の結果}
+図5は真空度の時間変化を示したグラフで、図6はその中で時間と$lnP_x$との関係式が
+一次式となり得る点を再プロットしたグラフである。
+ここで$\mathrm{P_x=\ln\frac{P-P_{min}}{P_0}}$である。
+このグラフの傾きと(8)式を用いて真空容器の体積を求める。
+ここで(8)式は両辺自然対数をとることにより
+  $$\ln\frac{P-P_{min}}{P_0}=-\frac{St}{V} \eqno(8.a)$$\\
+と変形でき、左辺は図6の縦軸と考えられるので
+\begin{eqnarray}
+  V &=& -\frac{S}{\ln\frac{P-P_{min}}{P_0t}}\\
+    &=& \frac{0.593}{0.3902}=1.5197...\approx 1.520\ell\nonumber
+\end{eqnarray}
+と求まる。
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[height=8cm,width=\linewidth]{jikken2-4.png}
+\end{center}
+\caption{t-$\mathrm{lnP_x}$グラフ\\ここで$\mathrm{P_x=\frac{P-P_{min}}{P-P_0}}$である\\}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[height=8cm,width=\linewidth]{jikken2-5.png}
+\end{center}
+\caption{P＝2Torrから10Torrにおけるt-$\mathrm{lnP_x}$グラフ   
+ここで$\mathrm{P_x=\frac{P-P_{min}}{P-P_0}}$であり、式は一次式で求めた近似曲線の結果}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+
+\subsection{ガイスラー管による真空度の実験の結果}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.6,width=.8\linewidth ]{jikken2-6.jpg}
+  \caption{各真空度に対するガイスラー管の様子}
+  \label{lnP-Sのグラフ}
+\end{figure}
+
+図7は各真空度におけりガイスラー管の違い様子のスケッチである。
+
+\section{考察・課題}
+\subsection{考察}
+今回の実験で求めた排出速度Sに関しての誤差を評価する。
+(5)式より誤差を求めるがまずは流量Qの誤差を求める。(3)式より$\mathrm{\sigma_Q}$は
+\begin{eqnarray}
+  \sigma_Q&=&\sqrt{(\frac{\partial Q}{\partial t})^2\sigma_t^2+
+  (\frac{\partial Q}{\partial P_2})^2\sigma_{P_2}^2}\nonumber\\
+          &=&\sqrt{(-\frac{V(P_1-P_2)}{t^2})^2\sigma_t^2+
+          (-\frac{V}{t})^2\sigma_{P_2}^2}
+\end{eqnarray}
+となる。ここで時間の誤差は$\mathrm{\sigma_t=0.1}$,
+真空度の誤差は$\mathrm{\sigma_{P_2}=0.2577}$より、(10)式は
+$\mathrm{\sigma_Q=0.0077...\approx0.0077}$となる。
+よって排出速度の誤差伝搬の式も同様に考えると
+排出速度の誤差は
+\begin{eqnarray}
+  \sigma_S&=&\sqrt{(-\frac{Q}{P_2^2})^2\sigma_{P_2}^2+(\frac{1}{P_2})^2\sigma_Q^2}\nonumber\\
+         &=&0.1017...\approx0.102
+\end{eqnarray}
+となり、$\mathrm{S=0.593\pm0.102\ell/s}$が得られる。
+ここで実験装置に示されていた理想値$\mathrm{S_{ideal}}$と比較する。
+実験装置に示されていた値は$\mathrm{S_{ideal}=50\ell/min}$であり、
+今回の実験で求めた排出速度Sは
+$\mathrm{S=0.593\pm0.102\ell/s=35.58\pm19.24\ell/min}$
+となる。よって、理想値よりは小さい
+値となるが近い値をとることがわかる。また到達真空度の理想的な値$\mathrm{P_{ideal}}$は
+1mmHg=133.325Paを用いると
+$\mathrm{P_{ideal}=1.0\times10^{-3}mmHg=133.325\times10^{-3}Pa\approx1.002\times10^{-3}Torr}$
+となる。今回実験で得られた到達真空度と比較すると理想値は約7.5倍ほど小さくなる。
+これは理想値のほうが実験値に比べ最終的に到達する真空度が低いことを示している。
+さらに真空容器の体積についても理想値は1.0$\mathrm{\ell}$であるのに対し、実験値は1.52$\mathrm{\approx 1.5\ell}$である。
+実験全体で理想値との差の原因となり得るものは、実験装置が
+最新のものではないため、性能の劣化が１つに考えられる。
+また、実験環境においても同じ真空度でもビュレット内側にの油が付着している場合と
+そうでない場合で排気速度大きな差が出るので、それらの環境設定が影響を及ぼしている
+可能性も考えられる。また、圧力計、時間計（ストップウォッチ）、ビュレット内の油の体積の
+測定は目視による取り扱いであるためこれらも原因だと考える。
+そして各真空度におけりガイスラー管の違いについて、圧力が低いと紫に放電し、圧力が大きくなる
+につれて色の範囲が細く、赤、オレンジのような色が入った放電になることが図7よりわかる。
+
+
+\subsection{レポート課題}また高真空領域での代表的真空ポンプである油拡散ポンプの原理と使用上の注意点について、
+油拡散ポンプは油回転ポンプなどである程度の真空状態にした後、より真空に近い状態に
+するために用いるもので原理としては本体の下部に入っている油がヒーターによって
+加熱され、蒸気となるとその蒸気がジェット部より超音速で噴射されることで
+ポンプ内での圧力差を作り
+内部の気体が下段のジェット部に押し込まれ排気口に運ばれるという仕組みに
+なっている。注意点としては内部の分子が多いとジェット流がそれらと
+衝突し、酸化されることで排気速度が低下してしまうので
+油回転ポンプなどと併用が必要である。
+そしてイオンゲージ（電離真空計）の原理と使用上の注意について、イオンゲージは
+装置としては図9のように熱電子を放出するフィラメント、電子を加速し、
+捕集するグリッド、イオンを捕集するコレクタから構成されており、
+気体を電離し生成したイオンの数から圧力を求め間接的に真空度を計測する
+真空計である。
+使用上の注意点は
+大気中で使用するとフィラメントが燃焼してしまうため真空で使用すること。
+
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=8cm]{jikken2-7.png}
+\end{center}
+\caption{油拡散ポンプの構造図\cite{2}[引用元[2]]}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=8cm]{jikken2-8.jpg}
+\end{center}
+\caption{電離真空計の構造図\cite{4}[引用元[4]]}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+
+
+
+
+
+\section{まとめ}
+今回の実験では私たちが今後物理の実験を行う場合にも
+基礎的な技術である真空技術について、真空といっても
+低真空、高真空、超高真空などにわかれており、今回の実験で扱ったのはおよそ低真空のものであった。
+空間の真空状態を測定するには、直接的に計測するだけでなく
+空間内の分子に働きかけて電流、電圧などの間接的な方法で計測する方法も
+あるのだと学ぶことができた。
+
+%参考文献
+\begin{thebibliography}{9}
+  \bibitem{1} 物理学実験B 講義資料
+  \bibitem{2} ULBAC 真空ポンプの原理と特徴　(2023年6月17日参照)
+  https://showcase.ulvac.co.jp/ja/how-to/product-knowledge02/oil-diffusion-pump.html
+  \bibitem{3} エネルギー理工学設計演習・実験２　電離真空計　(2023年6月17日参照)
+  http://www.nucleng.kyoto-u.ac.jp/people/ikuji/edu/vac/chap3/ig.html
+  \bibitem{4}コトバンク　熱陰極電離真空計　(2023年6月17日参照)
+  https://kotobank.jp/word/熱陰極電離真空計-2124974
+  \end{thebibliography}
+  
+
+ 
+\end{document}

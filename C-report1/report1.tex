@@ -1,0 +1,493 @@
+\documentclass[a4paper,12pt]{ltjsarticle}
+
+
+% 数式
+\usepackage{amsmath,amsfonts}
+\usepackage{bm}
+% 画像
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{here} %画像の表示位置調整用
+\usepackage{type1cm}
+\usepackage{float}
+\usepackage{wrapfig}
+%pdfの挿入
+\usepackage{pdfpages}
+\usepackage{textpos}
+%A4: 21.0 x 29.7cm
+\begin{document}
+\includepdf[pages=1,pagecommand={\input{innner.tex}}]{pdftolatex.pdf}
+
+\section{実験目的}
+アナログ回路を自作し、信号を入力したときその入出力の信号波形をオシロスコープで観察する。
+オシロスコープの使い方を修得し、アナログ回路についての理解を深める。
+\section{実験1:オシロスコープ}
+\subsection{実験1 原理}
+本実験ではオシロスコープによって、電圧を測定し時間に依存した信号を観測する。
+図１はオシロスコープによる電圧表示の例である。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.6\linewidth,height=6cm]{analog1.jpg}
+  \caption{オシロスコープによる信号の表示例、最大値、実効値、P-P値}
+  \label{fig:sample}
+\end{figure}
+
+\subsection{実験1 方法}
+ここで実験1の方法と流れ、各実験課題と共に提示された問を以下に述べる。\\
+問1.与えられているオシロスコープについて調べる。\\
+(a)測定可能な最小、最大電圧及び最小時間を調べる\\
+(b)100Vの交流の波形を図1にならってノートに書き写し、最大値、実効値、p-p値
+を求め、それらの関係について調べる。ここで周波数は60Hzとする。\\
+(c)100V交流電源をオシロスコープで直接測定可能か調べる。\\
+実験1では用意されている電流トランスと整流用ダイオードに図4のように
+$\mathrm{1k\Omega}$の抵抗を2本接続し、電源(15V)の波形、抵抗の両端の
+間の電圧による波形をオシロスコープのCH1,CH2に入力し、記録し、その違いについて説明する。\\
+問2.LEDは過電流を流すと容易に壊れてしまう。よって図5の回路でLEDと
+直列に接続されている抵抗$\mathrm{1.2k\Omega}$は電流値を適切な値に
+するために取り付けられている。LED1には最大何mAの電流が流れるか検討する。
+ここで、トランスの電圧を確認しダイオードに電流が流れ始める電圧(2V)を
+考慮に入れて検討する。\\
+
+\subsection{実験1 結果}
+問1.与えられているオシロスコープについて調べる。\\
+(a)測定可能な最小、最大電圧は0.2mV,20V,最小時間は$0.2\mu s$である。\\
+(b)100Vの交流の波形は次のようになる。
+\begin{figure}[H]
+  \begin{center}
+  \begin{tabular}{c}
+  \begin{minipage}{0.5\hsize}
+  \begin{center}
+  \includegraphics[width=.8\linewidth,height=5cm]{analog8.jpg}
+  \end{center}
+  \caption{実験1回路図}
+  \label{}
+  \end{minipage}
+  \begin{minipage}{0.5\hsize}
+  \begin{center}
+  \includegraphics[width=.8\linewidth,height=5cm]{analog9.jpg}
+  \end{center}
+  \caption{電源(15V)、整流用ダイオードの両端の抵抗の出力波形}
+  \label{}
+  \end{minipage}
+  \end{tabular}
+  \end{center}
+\end{figure}
+図2より、最大値は141V,実効値は100V,p-p値は282Vである。\\
+
+
+(c)本実験で用いたオシロスコープの最大電圧は20Vであるため、
+プロープによって減衰比を1/10倍にすることで10V交流電源と変換し
+最大電圧は14Vとなる。よって
+測定が可能になる。
+\\
+
+
+実験1のそれぞれの波形は図3のようになる。
+CH1,CH2に出力された波形の違いは、CH2は整流用ダイオードによって逆向きの
+電流が流れないため順方向電流のみよる電圧が出力されているために図のような波形に
+なっていると考えられる。\\
+問2.
+今回トランスの電圧は15Vであり、
+LEDに流れる最大電流を考えるとき、図4の回路図から$\mathrm{160\Omega}$
+の抵抗にはによって3vの電圧がかかる。よってLED1と$\mathrm{1.2k\Omega}$
+の直列回路には12Vの電圧がかかることより、ダイオードに電流が流れ始める電圧2Vの時の
+LEDに流れる電流はオームの法則から$\mathrm{8.3mA}$となる。
+ここでダイオードにかかる電圧を大きくしていくと
+オームの法則よりこの回路に流れる電流値は小さくなっていく。よってLED1に流れる
+最大電圧は$\mathrm{\sim 8.3mA}$と考えられる。\\
+
+\section{実験2 自作回路による実験}
+\subsection{実験2 方法}
+実験2では、図5のようにならった自作回路を作成し、
+その回路を、用いて実験3では出力電圧の測定、実験4ではツェナーダイオードの両端
+の電圧を測定し、ツェナ電圧を求める。
+\begin{figure}[H]
+  \begin{center}
+  \begin{tabular}{c}
+  \begin{minipage}{0.5\hsize}
+  \begin{center}
+  \includegraphics[width=.8\linewidth]{analog4.jpg}
+  \end{center}
+  \caption{実験1回路図}
+  \label{}
+  \end{minipage}
+  \begin{minipage}{0.5\hsize}
+  \begin{center}
+  \includegraphics[width=1.0\linewidth,height=6cm]{analog5.jpg}
+  \end{center}
+  \caption{自作回路の参考図}
+  \label{}
+  \end{minipage}
+  \end{tabular}
+  \end{center}
+\end{figure}
+問3.　3dBmの強さの信号を10dB増幅したところ、得られた信号の絶対値はいくつか？
+dBmおよびmWの単位で答え、もとの信号の何倍になったかを考える。\\
+\subsection{実験2 結果}
+実験2で自作した回路は下の図6である。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.5\linewidth,height=6cm]{analog10.jpg}
+  \caption{実際の自作回路}
+  \label{fig:sample}
+\end{figure}
+実験3の自作回路によって測定した正負の出力電圧は
+(a)直流:10.95V,-10.94V,(b)交流:0.1V以下となった。
+続いて実験4におけるツェナーダイオードの両端の電圧は
+11.5Vと求まり、よってツェナー電圧は約11$\mathrm{\sim}$12Vの値であり、15Vの電源トランスから出力電圧を
+12Vの電圧に制御する役割を担っている。\\
+問3. 与えられた信号3Bm,増幅分10dBmは
+3dBm=2mW,10dB=10mWと変換ができる。よって得らる信号は
+20mW=13dBmとなる。これは元の信号の10倍であると考えられる。\\
+
+\section{実験3 オペアンプを用いた実験}
+
+\subsection{実験3 原理}
+\subsubsection{増幅}
+電気信号は損失があるため回路中を伝わるにつれて弱くなる。そこで
+その名の通り増幅とはそのような電気信号の振幅を増大させることで、
+微弱なシグナルを検出する場合などにも増幅は
+非常に重要な基本的機構である。
+本実験では実験5以降でオペアンプを用いた回路によって観測を行う。
+\subsubsection{非反転・反転増幅回路}
+オペアンプを用いた回路で最も基本的な非反転増幅回路は次の図2のようになる。
+\begin{figure}[H]
+  \begin{center}
+  \begin{tabular}{c}
+  \begin{minipage}{0.5\hsize}
+  \begin{center}
+  \includegraphics[width=.8\linewidth]{analog2.jpg}
+  \end{center}
+  \caption{非反転増幅回路}
+  \label{}
+  \end{minipage}
+  \begin{minipage}{0.5\hsize}
+  \begin{center}
+  \includegraphics[width=.8\linewidth]{analog3.jpg}
+  \end{center}
+  \caption{反転増幅回路}
+  \label{}
+  \end{minipage}
+  \end{tabular}
+  \end{center}
+\end{figure}
+$\mathrm{V_{i}とV_{o}}$はそれぞれ入力電圧と出力電圧である。
+オペアンプの+入力端子、-入力端子をそれぞれ非反転入力端子、反転入力端子という。
+通常の電子回路では入力から出力へ向かって信号は流れていくが、出力端子から入力端子へ一部戻すことを
+帰還(フィードバック)という。図2では非反転入力端子に電圧$\mathrm{V_{i}}$を加えると
+出力電圧は$\mathrm{V_{o}}$となる。この電圧は抵抗を介して非反転入力端子に負帰還され、a点
+に電圧$\mathrm{V_{a}}$が生じる。オペアンプの入力抵抗は非常に大きいと考えてよいので、
+非反転増幅回路の電圧利得$\mathrm{A_{V}}$は近似的に
+\begin{equation}
+  A_V=\frac{V_{o}}{V_i}=1+\frac{R_2}{R_1}
+\end{equation}
+と表せ、オペアンプの増幅率をGとすると、
+\begin{equation}
+  V_{a}-V_{i}=\frac{V_{o}}{G}
+\end{equation}
+ここでオペアンプの増幅率は非常に大きいことから、
+$\mathrm{V_{a}=V_{i}}$となる。
+このように負帰還をかけたオペアンプ増大回路では非反転・反転入力端子間には見かけ上電位差が現れない。
+これをイマジナリーショートという。
+同様に図3は反転増幅回路であり、
+電圧利得は近似的に以下の式で表される。
+\begin{equation}
+A_{V}=\frac{V_{o}}{V_{i}}=-\frac{R_{2}}{R_1}
+\end{equation}
+ここでも非反転端子への負帰還がかかっており、a点に電圧$\mathrm{V_a}$
+が生じる。オペアンプの入力抵抗は非常に大きいと考えてよいので$\mathrm{R_{1},R_{2}}$
+の抵抗に流れる電流は等しく、
+\begin{equation}
+\frac{V_i-V_a}{R_1}=\frac{V_a-V_o}{R_2}
+\end{equation}
+となる。
+\subsection{実験3 方法}
+実験5以降ではブレッドボード上に増幅回路を組み立て、実験を行う。
+この際、入力電圧は発信機を用いる。
+実験5,6,7では下図の回路を組み、発信機から$\mathrm{1V_{p-p},1kHZ}$の正弦波を入力することで
+出力される電圧の振幅、位相を測定する。その後、入力周波数を10kHz,100kHzとして
+同様の測定を行う。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=6cm]{analog6.jpg}
+  \caption{実験5　回路図}
+  \label{fig:sample}
+\end{figure}
+実験6ではイマジナリーショートが成立している
+ことを確認するために図6の2番、3番に現れる電圧を同時に測定する。
+続く実験7においては始め、実験5と同様に発信機から$\mathrm{1V_{p-p},1kHZ}$
+の正弦波を入力し出力の波形を確認し、発信機の振幅を大きくすることで
+出力波形のsin波が歪み始めるときの入力と出力の振幅を観測する。
+実験8では先ほど提示した図3の回路を組み、反転増幅回路による実験を行う。
+ここで$\mathrm{R_1,R_2}$はそれぞれ$\mathrm{10k\Omega,51k\Omega}$
+実験8でも実験5と同様に、始め、発信機から$\mathrm{1V_{p-p},1kHZ}$の正弦波を入力することで
+出力される電圧の振幅、位相を測定する。その後、入力周波数を10kHz,100kHzとして
+同様の測定を行う。\\
+問4.図7において$\mathrm{R_1=R_2=R_3=R_4}$の時、
+\begin{equation}
+  V_o=V_2-V_1\nonumber
+\end{equation}
+となり、差動増幅回路として動作することを説明する。\\
+最後の実験9では、図7のような差動増幅回路を
+$\mathrm{R_{i}=10k\Omega (i=1\sim4)}$作成し、$\mathrm{V_1}$の入力に電池からの出力
+$\mathrm{V_2}$の入力として$\mathrm{1V_{p-p},1kHZ}$の正弦波をいれ入出力波形を記録する。
+
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=6cm]{analog7.jpg}
+  \caption{差動増幅回路　概要図}
+  \label{fig:sample}
+\end{figure}
+\subsection{実験3 結果}
+
+
+実験5の観測結果は以下のようになる。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.6\linewidth,height=6cm]{analog11.jpg}
+  \caption{発信機から入力電圧\\(縦軸(電圧)1メモリ0.1V,横軸(周期)不明)}
+  \label{fig:sample}
+\end{figure}
+%横に3枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.33\hsize}
+\begin{center}
+\includegraphics[width=1.0\linewidth,height=5cm]{analog12.jpg}
+\end{center}
+\caption{\scriptsize{1kHzにおける出力波形}\\(縦軸(電圧)1メモリ0.1V,横軸(周期)不明)}
+\label{}
+\end{minipage}
+\begin{minipage}{0.33\hsize}
+\begin{center}
+\includegraphics[width=1.0\linewidth,height=5cm]{analog13.jpg}
+\end{center}
+\caption{\scriptsize{10kHzにおける出力波形}\\(縦軸(電圧)1メモリ0.1V,横軸(周期)不明)}
+\label{}
+\end{minipage}
+\begin{minipage}{0.33\hsize}
+\begin{center}
+\includegraphics[width=1.0\linewidth,height=5cm]{analog14.jpg}
+\end{center}
+\caption{\scriptsize{100kHzにおける出力波形}\\(縦軸(電圧)1メモリ0.1V,横軸(周期)不明)}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+図11は発信機からの$\mathrm{1V_{p-p},1kHz}$の入力電圧のデータである。
+図12,13,14発信機からの電圧と、図9の回路の出力電圧の両波形をデータであり
+入力周波数は1kHz,10kHz,100kHzになっている。
+ここで、オペアンプを用いた実験において、
+入力電圧が0Vであっても、出力電圧が0Vでないといった
+オペアンプ内部の半導体のアンバランスによって
+生じるオフセット電圧が現れる。これを以下の結果では
+発振器によって0Vに調節した上での結果である。
+それぞれのデータから読み取れる
+結果として、位相は発信機からの入力とどれも一緒になる。それぞれの出力振幅は
+1kHzで$\mathrm{\sim7.0V}$,10kHで$\mathrm{\sim 7.0V}$,
+100kHzで$\mathrm{\sim 3.8V}$となる。
+(1)式を用いて、$\mathrm{V_i=1.0V}$であるので
+1kHz,10kHz,100kHzでの各電圧利得は$\mathrm{A_V\sim7.0,7.0,3.8}$となった。
+実験6の結果は以下のようになる。
+%横に3枚の画像(jpg/png)表示
+\begin{figure}[H]
+  \begin{center}
+  \begin{tabular}{c}
+  \begin{minipage}{0.33\hsize}
+  \begin{center}
+  \includegraphics[width=1.0\linewidth,height=5cm]{analog15.jpg}
+  \end{center}
+  \caption{2番ピンに現れる電圧}
+  \label{}
+  \end{minipage}
+  \begin{minipage}{0.33\hsize}
+  \begin{center}
+  \includegraphics[width=1.0\linewidth,height=5cm]{analog16.jpg}
+  \end{center}
+  \caption{3番ピンに現れる電圧}
+  \label{}
+  \end{minipage}
+  \begin{minipage}{0.33\hsize}
+  \begin{center}
+  \includegraphics[width=1.0\linewidth,height=5cm]{analog17.jpg}
+  \end{center}
+  \caption{2,3番の電圧の同時出力}
+  \label{}
+  \end{minipage}
+  \end{tabular}
+  \end{center}
+\end{figure}
+2,3番それぞれの図、それらの重ね合わせの図から分かるように
+2番ピン、3番ピンに現れる電圧は等しくなることが分かる。
+実験7での入力の振幅を大きくすることで、出力波形のsin波が歪み始めるときの
+オシロスコープの出力波形は以下のようになった。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.6\linewidth,height=6cm]{analog18.jpg}
+  \caption{実験7 波形図\\(縦軸(電圧)1メモリ0.1V,横軸(周期)1メモリ50μs)}
+  \label{fig:sample}
+\end{figure}
+図18の波形の振幅よりも大きな波形では明らかにsin波から短刑波に変化が見られた。
+従って、この時の入力、出力の振幅は$\mathrm{3.6\sim 3.8V}$,$\mathrm{\sim19V}$となる。
+次に実験8の反転増幅回路に関する実験結果を以下に示す。
+
+%横に3枚の画像(jpg/png)表示
+\begin{figure}[H]
+  \begin{center}
+  \begin{tabular}{c}
+  \begin{minipage}{0.33\hsize}
+  \begin{center}
+  \includegraphics[width=1.0\linewidth]{analog19.jpg}
+  \end{center}
+  \caption{\scriptsize{1kHzにおける出力波形}\\(縦軸(電圧)1メモリ0.1V,横軸(周期)1メモリ50μs)}
+  \label{}
+  \end{minipage}
+  \begin{minipage}{0.33\hsize}
+  \begin{center}
+  \includegraphics[width=1.0\linewidth]{analog20.jpg}
+  \end{center}
+  \caption{\scriptsize{10kHzにおける出力波形}\\(縦軸(電圧)1メモリ0.1V,横軸(周期)1メモリ50μs)}
+  \label{}
+  \end{minipage}
+  \begin{minipage}{0.33\hsize}
+  \begin{center}
+  \includegraphics[width=1.0\linewidth]{analog21.jpg}
+  \end{center}
+  \caption{\scriptsize{100kHzにおける出力波形}\\(縦軸(電圧)1メモリ0.1V,横軸(周期)1メモリ50μs)}
+  \label{}
+  \end{minipage}
+  \end{tabular}
+  \end{center}
+\end{figure}
+得られた角振動数1kHz,10kHz,100kHZにおける出力振幅は、
+$\mathrm{\sim5.9V,5.9V,4.0V}$となった。式(3)を用いて
+電圧利得を求めると、$\mathrm{A_V\sim5.9V,5.9V,4.0V}$となった。\\
+問4.図10において$\mathrm{R_1=R_2=R_3=R_4}$の時、
+\begin{equation}
+  V_o=V_2-V_1\nonumber
+\end{equation}
+となり、差動増幅回路として動作することを説明する。\\
+ここで、差動増幅回路とは2つの入力の差電圧を増幅する回路であり
+今回は特にオペアンプを使った差動増幅回路(減速回路)である。
+始め、図10の回路のオペアンプのプラス端子にかかる電圧は$\mathrm{V_+}$
+とおくと、
+\begin{equation}
+  V_{+}=\frac{R_4}{R_2+R_4}V_2
+\end{equation}
+となることが分かる。
+次にオペアンプのマイナス端子にかかる電圧は$\mathrm{V_{-}}$とおくと
+反転増幅回路の(4)式を参考にすると
+\begin{equation}
+\frac{V_1-V_{-}}{R_1}=\frac{V_{-}-V_o}{R_3}
+\end{equation}
+とかけ、$\mathrm{V_{-}}$は
+\begin{equation}
+V_-=\frac{R_1V_o+R_3V_1}{R_1+R_3}
+\end{equation}
+となる。さらに、オペアンプのプラス端子とマイナス端子では
+イマジナリーショートが成立すること、すべての抵抗が等しいことを用いると、
+\begin{equation}
+  V_o=V_2-V_1
+\end{equation}
+が得られる。\\
+最後に、実験9の測定結果を以下に示す。
+\begin{figure}[H]
+  \begin{center}
+  \begin{tabular}{c}
+  \begin{minipage}{0.5\hsize}
+  \begin{center}
+  \includegraphics[width=.8\linewidth]{analog22.jpg}
+  \end{center}
+  \caption{$\mathrm{1V_{p-p},1kHz}の入力波形$}
+  \label{}
+  \end{minipage}
+  \begin{minipage}{0.5\hsize}
+  \begin{center}
+  \includegraphics[width=.8\linewidth]{analog23.jpg}
+  \end{center}
+  \caption{差動増幅回路による出力波形}
+  \label{}
+  \end{minipage}
+  \end{tabular}
+  \end{center}
+\end{figure}
+$\mathrm{V_1}$の入力電圧は直接オシロスコープに接続して
+測定することで1.243Vと求まり
+、図22,23から読み取れる
+電圧の最大値と最小値をそれぞれ
+$\mathrm{V_{max2},V_{maxo}}$,$\mathrm{V_{min2},V_{mino}}$
+とすると各電圧の値は
+$\mathrm{V_{max2}\sim0.6V,V_{maxo}\sim-0.6V }$
+,$\mathrm{V_{min2}\sim-0.6V,V_{maxo}\sim-0.185V}$となり、
+これらは(8)式による理論値ともほとんど一致するものとなった。
+\section{考察}
+以下で得られた実験結果から考察を行う。
+実験5で行った非反転増幅回路で得られた振幅を用いて得られる電圧利得を
+理論式(1)式から求まる電圧利得と比較すると
+理論値では抵抗$\mathrm{R_1,R_2}$が$\mathrm{10k\Omega,51k\Omega}$
+より$\mathrm{A_V=6.1}$となる。実際に実験で得られたそれぞれの周波数に
+対応する電圧利得は$\mathrm{A_V\sim7.0,7.0,3.8}$であり、
+1kHZ,10kHzでは$\mathrm{\sim 1.0}$ほど大きな値となった。また100kHzにおいては
+理論値の60$\mathrm{\%}$程の値となった。
+まず、周波数が100kHzにおいてのみ
+電圧利得が小さな値となることに関して
+オペアンプの周波数特性を検討する。
+オペアンプを用いた増幅回路を考え、この時の電圧利得をAとすると
+\begin{equation}
+  A=20\log_{10}{\frac{V_o}{V_i}}
+\end{equation}
+で表せる。この式は入力電圧を一定にしたまま
+周波数を変化させたときの出力電圧を
+プロットすることで得られたもので、この時の電圧利得の単位は[dBm]である。
+さらにオペアンプを非反転増幅回路などの
+帰還回路に接続した場合の主波数特性は
+\begin{equation}
+  A_V=\frac{A}{1+A\beta}
+\end{equation}
+となる。ここで$\mathrm{\beta}$は帰還率である。
+この式をグラフ化すると図24のようになる。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.5\linewidth,height=5cm]{analog.png}
+  \caption{帰還回路に接続した周波数特性\\
+  \cite[より引用]{1}}
+  \label{fig:sample}
+\end{figure}
+図のAが(9)式、Gが今回考えている$\mathrm{A_V}$になる。
+これを見ると、
+周波数が100kHzを超えた当たりで電圧利得が
+急激に変化することがわかる。このことから
+本実験で100kHzにおいて電圧利得の値が
+理論値を下回っていることの説明がつく。
+次に理論値との誤差の原因を検討する。
+オペアンプの周波数特性のことを考えても周波数が1kHz,10kHzにおいては
+理論値よりも大きくなる。このことの原因として考えられるのは
+実験において電源電圧は12Vのものを用いることを指示されていたが
+実際用いたものは10.56Vと小さかったこと、配線の接続の不良などによって
+出力電圧の値に影響がでたと考える。
+次に実験8で行った反転増幅回路を用いた実験では、理論式(3)から予測される
+出力電圧は入力電圧と極性が異なるはずであるが
+実験で得られた値は同じ極性を持つ波形が得られた。
+100kHzの場合は位相が$\mathrm{\pi/2}$ほどずれているが、
+はっきりと極性が異なると言えるような結果ではなかった。
+これはオペアンプを用いて組んだ配線を異なる接続で
+実験を行ってしまったことが原因であると考えらえる。
+\section{まとめ}
+今回の実験で、アナログ回路を自作し、それらの回路を用いて
+オシロスコープによる信号波形の観察を行った。これらを通して
+オシロスコープの操作方法、実験の精度を上げるための工夫する方法を
+学ぶことができた。さらに回路のオペアンプを用いた回路についての
+配線の間違いなどによる理論値とは異なった出力などを通してそれらの理解も
+深まった。
+
+\begin{thebibliography}{9}
+  \bibitem{1}Electrical Information/オペアンプの「周波数特性」について！(2023年11月1日参照)\\
+  https://detail-infomation.com/opamp-frequency-characteristic/
+  \bibitem{2}物理学実験C　講義資料
+\end{thebibliography}
+
+
+\end{document}

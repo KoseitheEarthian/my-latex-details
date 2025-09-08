@@ -1,0 +1,673 @@
+\documentclass[a4paper,12pt]{ltjsarticle}
+
+
+% 数式
+\usepackage{amsmath,amsfonts}
+\usepackage{bm}
+\usepackage{mathtools}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+% 画像
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{here} %画像の表示位置調整用
+\usepackage{type1cm}
+\usepackage{float}
+\usepackage{wrapfig}
+%pdfの挿入
+\usepackage{pdfpages}
+\usepackage{textpos}
+%A4: 21.0 x 29.7cm
+
+\begin{document}
+\includepdf[pages=1,pagecommand={\input{innner4.tex}}]{pdftolatex.pdf}
+
+\section{実験1日目:マイケルソン干渉計の組み立て}
+\subsection{実験目的}
+干渉計は光の干渉を利用した測定装置である。
+本実験ではマイケルソン干渉計を組み立て、実際に干渉を実現させ、
+それを利用した
+光の干渉におけるエネルギー保存則、レーザー光の波長の測定によって
+マイケルソン干渉計の基本的性能を確認する。
+
+\subsection{マイケルソン干渉計の組み立て・干渉の実現}
+\subsubsection{マイケルソン干渉計の構成}
+マイケルソン干渉計の干渉原理について説明する。マイケルソン干渉計の概要図は
+図の1に示す。図1のlaserから光が発せられ、その光は中央のBeamsplitter(以下BSと省略)
+で直交し、Mirror1,2(以下では鏡)の2方向へ分割される。その光がさらに鏡に反射され、
+再びBSに戻り、スクリーンに干渉光として映し出される。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth]{huhuhu1.jpg}
+  \caption{マイケルソン干渉計　概要図}
+  \label{fig:sample}
+\end{figure}
+
+\subsubsection{組み立てた干渉計と干渉光}
+図1を参考に組み立てた干渉計を以下で示す。組み立てた干渉計では
+スクリーンに映す干渉縞を拡大するためにレンズを用いた。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=8cm]{huhuhu2.jpg}
+  \caption{マイケルソン干渉計　組み立て図}
+  \label{fig:sample}
+\end{figure}
+
+
+本実験では組み立てをブレッドボード上で行い、
+M6のネジを用いて鏡やレンズを固定した。
+固定した後、鏡の微調整を行い、干渉を実現させる。
+この際に行う鏡の角度の調整のことをアライメント調整といい、
+干渉を実現させるために重要な作業になるがここでは説明は省く。
+実際に得られた干渉光は以下のようになった。鏡を動かすと干渉縞は
+明→暗→明のように移動した。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=8cm]{huhuhu3.jpg}
+  \caption{干渉縞}
+  \label{fig:sample}
+\end{figure}
+
+
+
+\subsection{干渉を用いた基本的性能の確認}
+\subsubsection{マイケルソン干渉計内の光}
+光源からの入射光(の電場)は、光の角周波数を$\mathrm{\omega}$とすると
+\begin{equation}
+  E_{in}=E_0\exp(i\omega t)
+\end{equation}
+と表せる。ここで
+鏡1,2での振幅反射率を1、BSでの振幅反射率、振幅透過率を各々$\mathrm{1/\sqrt{2}}$
+とする。鏡1の経路を通る光のBS→鏡1→BS間の位相を$\mathrm{\phi_1}$、
+その間の距離を$\mathrm{S_1}$とすると$\mathrm{c=\lambda\nu}$より、
+\begin{equation}
+  \phi_1=\frac{\omega}{c}2S_1=\frac{2\pi\nu}{c}2S_1=\frac{4\pi S_1}{\lambda}\nonumber
+\end{equation}
+となる。鏡2方向の光の位相も同様に考えることができ、
+以上のことより
+スクリーンにあたる光の電場は
+\begin{eqnarray}
+  E_1&=&\frac{1}{2}E_0\exp[i(\omega t-\phi_1)]\\
+  E_2&=&\frac{1}{2}E_0\exp[i(\omega t-\phi_2)]
+\end{eqnarray}
+となる。
+
+\subsubsection{スクリーン上の干渉光}
+スクリーン上に現れる光の強度Iは$\mathrm{E_1とE_2}$が干渉した光の振幅の絶対値の2乗より、
+\begin{equation}
+  I=\abs{E_1-E_2}^2=\frac{1}{2}E_0^2[1-cos(\phi_1-\phi_2)]
+\end{equation}
+である。ここで$\mathrm{E_1とE_2}$の光はそれぞれ一度だけBSと反射しているが、
+反射面が異なる。ここでは$\mathrm{E_1}$の光は反射で位相が変わらないと仮定した。
+よってこの場合$\mathrm{E_2}$の光は位相が180°ずれるので符号が異なる。よって$\mathrm{-\phi_2}$
+として、
+$\mathrm{\phi_1,\phi_2}$を代入すると
+\begin{equation}
+  I=\abs{E_1-E_2}^2=\frac{E_0^2}{2}[1-cos(\frac{4\pi(S_1-S_2)}{\lambda})]
+\end{equation}
+となる。
+(5)式から
+強Iは$\mathrm{S_1-S_2}$に依存する。つまり、BSから鏡の距離に
+よって強度が決まることが分かる。
+
+\subsubsection{マイケルソン干渉計とエネルギー保存則}
+(5)式によって述べたように、鏡が動くことでスクリーン上の
+光の強度I、つまり光のパワーが変化する。
+一方レーザー光源からの光のパワーは一定である。
+$\mathrm{S_1-S_2}$によってはI=0にもなりえる。この時の光の
+パワーはどこへ行ったかについて考える。
+図1を見ると鏡1で反射される光はBSで反射されてスクリーンへ行く光と
+BSで透過しレーザー光源に戻る光があると考えられる。
+一方で鏡2を反射した上で光は位相が180°変わるとしたが、
+BSの同じ面で2回反射されるため、光が相殺される。
+よってレーザー光源に戻る干渉光の強度$\mathrm{I_{back}}$は
+\begin{equation}
+  I_{back}=\abs{E_1-E_2}^2=\frac{E_0^2}{2}[1+cos(\phi_1-\phi_2)]
+\end{equation}
+と表わせれる。また、$\mathrm{I+I_{back}}$を計算すると
+$\mathrm{E_0^2}$となり、エネルギー保存則が成り立っていることがわかる。
+
+
+
+
+\subsubsection{課題1}
+スクリーン上の干渉光の強度を表す(4)式、
+レーザー光源に戻る光の強度を表す(6)式
+を(2),(3)式から計算する。\\
+スクリーンに映る干渉光の強度Iは$\mathrm{I=\abs{E_1-E_2}^2}$より
+\begin{eqnarray}
+  I&=&\abs{E_1-E_2}^2\nonumber\\
+   &=&\frac{1}{4}E_0^2\abs{e^{i\omega t}}^2\abs{\exp(-i\phi_1)-\exp(-i\phi_2)}^2\nonumber\\
+   &=&\frac{1}{4}E_0^2\abs{\exp(-i\phi_1)}^2\abs{1-\exp(-i(\phi_1-\phi_2))}^2\nonumber\\
+   &=&\frac{1}{4}E_0^2\abs{1-cos(\phi_1-\phi_2)-isin(\phi_1-\phi_2)}^2\nonumber\\
+   &=&\frac{1}{4}E_0^2[2-2cos(\phi_1-\phi_2)]\nonumber\\
+   &=&\frac{1}{2}E_0^2[1-cos(\phi_1-\phi_2)]=(4)\nonumber
+\end{eqnarray}
+となる。ここで4行目から5行目の変形では
+2倍角の公式を用いた。
+レーザー光源に戻る干渉光の強度は$\mathrm{I_{back}=\abs{E_1-E_2}^2}$より、
+
+\begin{eqnarray}
+  I&=&\abs{E_1+E_2}^2\nonumber\\
+   &=&\frac{1}{4}E_0^2\abs{e^{i\omega t}}^2\abs{\exp(-i\phi_1)+\exp(-i\phi_2)}^2\nonumber\\
+   &=&\frac{1}{4}E_0^2\abs{\exp(-i\phi_1)}^2\abs{1+\exp(-i(\phi_1-\phi_2))}^2\nonumber\\
+   &=&\frac{1}{4}E_0^2\abs{1+cos(\phi_1-\phi_2)-isin(\phi_1-\phi_2)}^2\nonumber\\
+   &=&\frac{1}{4}E_0^2[2+2cos(\phi_1-\phi_2)]\nonumber\\
+   &=&\frac{1}{2}E_0^2[1+cos(\phi_1-\phi_2)]=(6)\nonumber
+\end{eqnarray}
+と求まる。
+
+
+
+\subsubsection{エネルギー保存則の確認}
+エネルギー保存則が成立していることを確認する際は
+上で組み立てたマイケルソン干渉計にさらに板状のBSを
+用いることによって
+レーザー光源に戻ってくる光をスクリーン上に映し出すように組み立てなおした。
+以下その概要図と実際に配置した図である。
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=1.0\linewidth,height=5cm]{huhuhu4.jpg}
+\end{center}
+\caption{マイケルソン干渉計の概要図\\
+レーザー光源に戻ってくる光を映し出すBSはレンズの左上}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=1.0\linewidth,height=5cm]{huhuhu5.jpg}
+\end{center}
+\caption{実際に用いたマイケルソン干渉計}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+
+
+
+実際にスクリーン上に映し出された光を以下で示す。
+下図において
+左側がスクリーンに映しだされた干渉光、右側がレーザー光源に戻ってくる干渉光である。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=8cm]{huhuhu6.jpg}
+  \caption{干渉縞図　左:スクリーン,右:レーザー光源}
+  \label{fig:sample}
+\end{figure}
+2つの干渉縞の明暗は反転しており、エネルギー保存則が成り立っていることがわかる。
+特に中心付近で明瞭に確認できる。
+\subsubsection{波長の測定}
+式(5)を見てわかるように強度Iは$\mathrm{\Delta S=S_1-S_2}$に依存しており、
+$\mathrm{\Delta S}$に対して$\mathrm{\lambda/2}$の周期を持つ。
+1周期の変化で干渉縞は明→暗→明と変化し、これを1fringeと定義する。
+よって、Nfringeの時の変化分を$\mathrm{\Delta S}$とすると、
+この時以下の式が成り立つ。
+\begin{equation}
+  N\lambda=2\Delta S
+\end{equation}
+\begin{equation}
+  \lambda=\frac{2\Delta S}{N}
+\end{equation}
+となる。。
+鏡1についてるマイクロスクリューによって鏡を動かして、
+鏡が動いた距離$\mathrm{\Delta S}$とその間のfringle数を表とグラフに
+まとめて、最小二乗法を使ってグラフの傾きと式(8)から
+本実験で用いたレーザー光の波長を求める。
+ここでマイクロスクリューの1目盛は$\mathrm{1\mu m}$である。\\
+以下が得られた測定結果である。
+最小二乗法によって得られた傾き0.321(1/$\mathrm{\mu m}$)と式(8)を用いると
+\begin{equation}
+\lambda=2\cdot 0.321=0.642\mu m\approx642nm\nonumber
+\end{equation}
+と求まった。
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=4cm]{hhh0.png}
+\end{center}
+\caption{dSとNの関係}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=8cm,height=7cm]{hhh1.png}
+\end{center}
+\caption{N-dSグラフ,式は一次式で求めた近似曲線の結果}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+\subsection{考察}
+今回求めた波長の精度について考える。
+本実験で用いたレーザー光の波長は532nmであり、
+求めた数値と大きく異なった。実際の波長との誤差の原因について
+本実験でのfringe数を目視で測定したこと
+(動画をとって測定しようとしたが
+画質の問題で目視での測定の方が正確と判断)、
+さらにマイクロスクリューを動かす際に少しの振動で
+干渉縞が揺らいでしまうために精度のよい測定が行えなかったことが考えられる。
+
+
+
+\section{実験2日目：熱膨張率の測定}
+\subsection{実験方法}
+固体の温度が上昇すると熱膨張し、物体の大きさが変わることを
+干渉計の腕の長さと関連付けることで、
+干渉の変化から熱膨張率を求める。
+
+\subsection{測定原理}
+温度をT、熱膨張率を$\mathrm{\alpha}$、物体の長さをLとすると、
+熱膨張率$\mathrm{\alpha}$は以下のように定義される。
+ここで温度がTからT+dTに上がった時の物体の長さがLからdLに伸びたとする。
+$\mathrm{dT\ll T,dL\ll L}$とする。
+\begin{equation}
+  \alpha=\frac{1}{L}\frac{dL}{dT}
+\end{equation}
+$\mathrm{\alpha}$
+自体が温度に依存するが、それほど大きく温度が変わらなければ
+一定にしてよいという前提で温度Tで長さLの物体は温度がdTだけ上がると
+\begin{equation}
+  L=L_0(1+\alpha dT)
+\end{equation}
+温度$\mathrm{\Delta T}$による物体の長さの変化分を$\mathrm{\Delta L}$
+とすると、
+\begin{equation}
+  \Delta L=\alpha L_0\Delta T
+\end{equation}
+膨張させる個体をマイケルソン干渉計の一方の鏡1に取り付けることで、
+固体の膨張による長さの変化は干渉計の腕の長さの変化分に置き換えることができ、
+固体が膨張すれば干渉の明暗パターンが移動する。よって、式(7),(11)より
+\begin{equation}
+  N\lambda=2\alpha L_0\Delta T
+\end{equation}
+
+\begin{equation}
+\alpha=\frac{N\lambda}{2L_0\Delta T}  
+\end{equation}
+これはマイケルソン干渉計を利用することで熱膨張率が求まることが分かる。
+\subsection{測定方法}
+2日目の実験では、1日目で用いた装置の
+鏡1の代わりにアルミ棒付きの鏡を取り付けて干渉を起こす。
+組み立てた装置、用いたアルミ棒を以下に示す。
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=8cm]{huhuhu7.jpg}
+\end{center}
+\caption{実験2日目　装置図}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=8cm]{huhuhu8.jpg}
+\end{center}
+\caption{アルミ棒、ヒーター、温度計}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+
+
+
+本実験で用いた試料のアルミ製の棒は長さが9cmである。
+この棒の先端には鏡が取り付けられており、棒自体に外部電源に
+つないだヒーターを巻き付けることでアルミニウムを加熱する。
+(図8の細く巻き付けているのがヒーター)
+加熱されたアルミニウム棒は膨張し、
+結果として干渉計の腕の長さが変化することで干渉縞が移動する。
+用いたアルミ棒の鏡を取り付けていない端には温度計を差し込む穴があり、
+そこに温度計を差し込み、温度を測定する。
+ここで測定する温度と干渉縞の移動によって変化する
+fringeの回数と温度の関係から式(13)より熱膨張率を計算する。
+
+\subsection{測定結果}
+実験において温度は30度から50度まで変化させる。
+以下に温度とfringeの変化の関係を示す。ここで
+$\mathrm{N_{up}}$は温度を30℃から50℃に変化させた時の
+fringeの変化、$\mathrm{N_{down}}$は50℃から30℃に変化させたとき
+のfringeの変化である。よって$\mathrm{N_{down}}$では
+50℃を基準としているため、最終的に用いる傾きは符号を変えて用いる。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=9cm]{hhh2.png}
+  \caption{温度とfringeの関係}
+  \label{fig:sample}
+\end{figure}
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=8cm,height=8cm]{hhh3.png}
+\end{center}
+\caption{$\mathrm{N_{up}}$の温度-fringeグラフ,式は一次式で求めた近似曲線の結果}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=8cm,height=8cm]{hhh4.png}
+\end{center}
+\caption{$\mathrm{N_{down}}$の温度-fringeグラフ,式は一次式で求めた近似曲線の結果}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+
+式(13)を用いると、
+グラフの傾きは
+$\mathrm{\alpha\cdot\frac{2L_0}{\lambda}}$である。
+今回$\mathrm{N_{up},N_{down}}$で得られた傾きから
+$\mathrm{N_{down}}$の傾きの符号をプラスにして2つの平均をとった
+平均の傾き7.0727と、
+$\mathrm{L_0=9cm,\lambda=532nm}$を
+$\mathrm{\alpha\cdot\frac{2L_0}{\lambda}}$に代入すると$\alpha$が
+\begin{eqnarray}
+\alpha&=&\frac{\lambda}{2L_0}7.0727\nonumber\\
+      &\approx&2.09038\times10^{-7}\nonumber
+\end{eqnarray}
+と求まる。ここで単位は(1/℃)である。
+\subsection{考察・課題}
+国立天文台-理科年表によると、単体のアルミの熱膨張率の文献値は$\mathrm{23.1\times10^{-6}=2.31\times1^{-7}}$(/℃)であり、
+今回の測定結果と近い値が得られたことが分かる。文献値との誤差に関して、
+本実験においても実験1日目と同様にfringe数を目視の観測で行った。
+これは正確さという点で文献値との誤差の原因として挙げられる。
+
+\subsubsection{課題2}
+50℃まで温度を上げられるとすると
+この実験ではどの程度の大きさの熱膨張率まで測定できるか考察する。\\
+今回用いた実験データの数値で考えると、
+$\mathrm{L_0=9cm,\lambda=532nm}$であり、温度が30℃から50℃までに
+N=1となるものが測定できる最小の熱膨張率であると考えられる。
+よってこの時の温度-fringeグラフの傾きは概算で1/20とすると
+\begin{equation}
+  \alpha\approx1.48\times10^{-7}
+\end{equation}
+と見積もれる。この熱膨張率以下であると
+50℃になるまでに伸びずに干渉計で測定できない。
+\subsubsection{発展課題}
+エーテルドリフトが仮に存在した場合、今回の実験装置で検出できるか。もしくは難しいとしたら
+どのようにすれば検出できるか。\\
+もし。エーテルドリフトが存在するとすると、
+光の進む向きによって速度が変化する。地球の自転を考慮すると
+1日の中でも光の速度は変化すると考えられる。よって
+本実験で用いたマイケルソン干渉計において鏡までの距離(腕の長さ$\mathrm{S_1,S_2}$)
+が変化し、位相も変化するため干渉縞が動く。これによって測定可能であると考えられる。
+
+
+\section{実験3日目：波長可変レーザーを用いた実験}
+\subsection{実験目的}
+物理学におけるレーザーの用途の1つに原子分子による光の吸収などの
+スペクトルを調べる分光研究がある。
+この用途のためにはレーザー光の波長をコントロールする必要がある。
+本実験では
+ピエゾ素子にかける電圧を変えることで回折格子の角度を変え、
+それによって波長を変えることのできる
+波長可変の近赤外のレーザーと光共振器を用いた光の共鳴を用いて
+波長掃引の原理や波長変化の評価方法などを学ぶ。
+\subsection{実験原理}
+本実験ではLittrow式外部共振器型半導体レーザーを用いる。
+その原理を以下に示す。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=8cm]{huhuhu9.jpg}
+  \caption{Littrow式レーザーの原理図}
+  \label{fig:sample}
+\end{figure}
+
+
+一般に半導体レーザーはそのレーザーチップの
+両端が光共振器を構成し、レーザーチップだけでレーザーを発振するが、
+その波長を制御するのは困難である。
+このため、レーザーチップから出た光を回折格子に当て、
+その1次回折光がレーザーチップに戻るようにする。
+これによって、
+回折条件を満たす波長の光の誘導放出が優勢になり、
+その結果その波長でレーザー発振することになる。
+図9ではピエゾ素子にかける電圧を変えることで
+回折格子の角度をわずかに変えることができ、それによって波長を変えることができる。\\
+
+問1：本実験では780nmの光を得たい。
+そのためにはレーザーチップから出る光と回折格子がなす角度
+がなす角度()は何度であるべきか。なお、回折格子の格子間隔は1800本/mm
+であり、回折が起こる条件は$\mathrm{m\lambda}=a\mathrm{({sin\theta_i\pm sin\theta_d})}$
+である。(m:回折の次数、$\mathrm{\lambda}$:波長、$a$:回折格子の格子間隔)。\\
+1次回折光を得る条件は$\mathrm{\theta_i=\theta_d}$であり、
+条件式を変形した$\mathrm{\lambda=2}a\mathrm{sin\theta_i}$に
+$\mathrm{\lambda=780nm,}a=\mathrm{\frac{1}{1800\times10^{-3}}}$を代入すると、
+\begin{eqnarray}
+  sin\theta_i&=&900\times10^{3}\cdot780\times10^{-9}\nonumber\\
+             &=&0.702\nonumber
+\end{eqnarray}
+となり、$\theta_i\approx44.59$
+となる。\\
+問2「ピエゾ効果(圧電効果)」「ペルチェ素子」について簡潔に説明する。\\
+ピエゾ効果とは物体に力や圧力を加えると電流が生じる現象のことである。
+圧力を加えると原子の配列が歪むことで結晶内の
+イオンのバランスが崩れる。そのためプラスのイオンが偏る方向はプラス、
+陰イオンが偏る方向はマイナスの電位を持つため結晶全体が電圧を持つように
+現象である。そして、ペルチェ素子は熱電変換素子と呼ばれ、
+電気を使って熱を一方から他方へ伝える素子である。
+ある物質の両端に温度差があると、その間に起電力が発生する効果として
+ゼーベック効果がある。これは
+物質が加熱されると、負の電荷を持った電子または正の電荷を持った正孔であるキャリアが発生する。
+しかしこの時に加熱されるのが物質の片端のみであった場合、他端にはキャリアが発生しないため、
+内部の均衡を取ろうと加熱側から冷却側にキャリアが移動し起電力が発生する・
+
+ペルチェ素子の原理はこれとは逆で、物質に電流を流すと、
+キャリアの均衡を取るために物質の片端で発熱が、
+他端で吸熱が発生するというものである。
+
+
+\subsection{実験装置図}
+実験ではすでに配置されているものを用いた。
+以下のような実験の配置図と実際に用いた装置である。
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=8cm]{huhuhu10.jpg}
+\end{center}
+\caption{実験装置の配置図}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=8cm]{huhuhu10-1.jpg}
+\end{center}
+\caption{実際に用いた装置}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+
+
+
+
+さらに温度・ピエゾコントローラーを以下に示す。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=8cm]{huhuhu11.jpg}
+  \caption{温度・ピエゾコントローラーの前面図}
+  \label{fig:sample}
+\end{figure}
+\subsection{近赤外光の観測}
+始め、レーザーの電源を入れ、レーザー電流を20m~35mAの範囲で調整し、
+レーザー光が図10と同じ経路で通っていることを
+確認するため経路に白い紙をかざす。映し出された微弱な光を下に示す。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=8cm]{huhuhu-hikari.jpg}
+  \caption{白い光に映し出された光}
+  \label{fig:sample}
+\end{figure}
+
+\subsection{光共振器}
+下図のように、反射率r、透過率1-rの2つの平行ミラーがあり、
+それらに垂直に光が入射するとする。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=6cm]{hikarikyousinnki.jpg}
+  \caption{光共振器}
+  \label{fig:sample}
+\end{figure}
+
+ミラーの間隔をd、光の波長を$\mathrm{\lambda}$とする。
+このミラーから反射される光は、
+\begin{eqnarray}
+  反射光&=&(1枚目のミラーで反射した光)\nonumber\\
+  &+&(1枚目のミラー通過し、ミラー間を1往復して、1枚目のミラーを通過した光)\nonumber\\
+  &+&(1枚目のミラー通過し、ミラー間を1往復して、1枚目のミラーを通過した光)\nonumber\\
+  &+&....\nonumber
+\end{eqnarray}
+となる。入射する光の電場を$\mathrm{A_0\exp(i\omega t)}$($\mathrm{\omega}$は角周波数
+、tは時間)と書き、屈折率が低い側から入射した光が反射すると光の位相が$\mathrm{\pi}$変わることに
+注意すると、反射光の電場$\mathrm{E_r}$は
+\begin{equation}
+  E_r=A_0\sqrt{r}\exp(i\omega t)
+  +\sum_{n=1}A_0(1-r)r^{n-\frac{1}{2}}\exp\{i[\omega t+(2n-1)\pi+4n\pi d/\lambda]\}
+\end{equation}
+となる。(14)式からこの光共振器の反射率は$\mathrm{R=\abs{E_r}^2/\abs{A_0}^2}$は
+\begin{equation}
+  R=\frac{4rsin^2(2\pi d/\lambda)}{(1-r)^2+4rsin^2(2\pi d/\lambda)}
+\end{equation}
+となる。この式からミラー間隔dが波長$\mathrm{\lambda}$の半整数倍の時に反射率Rは0になり、
+透過率1-Rは1になることが分かる。この状況を共振器に光が共鳴しているという。
+2つの隣接する共鳴の間隔を、光の周波数の差$\mathrm{\Delta \nu}$で表すと
+$\mathrm{\Delta\nu=c/2d}$(cは光速)となる。この周波数感覚を$\mathrm{\Delta\nu}$
+をFSR(free spectral range)と呼ぶ。\\
+問3(14)式から(15)式を導出する。
+\\
+(14)式を用いて、反射率Rを考えると
+\begin{eqnarray}
+  \abs[\Big]{\frac{E_r}{A_0}}^2&=&\abs{\frac{1}{A_0}}^2\abs[\Big]{A_0\sqrt{r}\exp(i\omega t)
+  +\sum_{n=1}A_0(1-r)r^{n-\frac{1}{2}}\exp\{i[\omega t+(2n-1)\pi+4n\pi d/\lambda]\} }^2\nonumber\\
+         &=&\abs{\frac{1}{A_0}}^2\abs{A_0}^2\abs[\Big]{\exp(i\omega t)}^2
+         \abs[\Big]{\sqrt{r}
+  +\sum_{n=1}(1-r)r^{n-\frac{1}{2}}\exp\{i[+(2n-1)\pi+4n\pi d/\lambda]\} }^2\nonumber\\
+          &=&\abs[\Big]{\sqrt{r}
+  +\frac{(1-r)}{r^{\frac{1}{2}}}\sum_{n=1}r^{n}\exp\{i[+(2n-1)\pi+4n\pi d/\lambda]\} }^2\nonumber\\
+          &=&\abs[\Big]{\sqrt{r}
+  +\frac{(r-1)}{r^{\frac{1}{2}}}\sum_{n=1}r^{n}\exp\{i[4n\pi d/\lambda]\} }^2\nonumber\\
+  &=& \abs[\Big]{\sqrt{r}
+  +\frac{(r-1)}{r^{\frac{1}{2}}}\sum_{n=1}(re^{i[4\pi d/\lambda]})^n }^2\nonumber\\
+  &=& \abs[\Bigg]{\sqrt{r}
+  +\frac{(r-1)}{r^{\frac{1}{2}}}\frac{re^{i\frac{4\pi d}{\lambda}}}{1-re^{i\frac{4\pi d}{\lambda}}}}^2\nonumber\\
+  &=&\abs[\Bigg]{\frac{r(1-re^{i\frac{4\pi d}{\lambda}})+(r-1)re^{i\frac{4\pi d}{\lambda}}}{\sqrt{r}(1-re^{i\frac{4\pi d}{\lambda}})}}^2\nonumber\\
+  &=&\abs[\Bigg]{\frac{r(1-e^{i\frac{4\pi d}{\lambda}})}{\sqrt{r}(1-re^{i\frac{4\pi d}{\lambda}})}}^2\nonumber
+\end{eqnarray}
+ここで途中の変形において$\mathrm{e^i{i(2n-1)\pi}=-1}$、
+さらに無限等比級数の和であることを用いている。
+ここで分母、分子それぞれについて考えると
+\begin{eqnarray}
+  (分子)&=&\abs[\Big]{r(1-e^{i\frac{4\pi d}{\lambda}})}^2\nonumber\\
+        &=&\abs[\Big]{r-rcos(\frac{4\pi d}{\lambda})-isin(\frac{4\pi d}{\lambda})}^2\nonumber\\
+        &=&(r-rcos(\frac{4\pi d}{\lambda}))^2+sin^2(\frac{4\pi d}{\lambda})\nonumber\\
+        &=&r^2-2r^2cos(\frac{4\pi d}{\lambda})+r^2cos^2(\frac{4\pi d}{\lambda})+r^2sin^2(\frac{4\pi d}{\lambda})\nonumber\\
+        &=&2r^2(1-cos(\frac{4\pi d}{\lambda}))=4r^2sin^2(\frac{2\pi d}{\lambda})\nonumber
+\end{eqnarray}
+となる。同様に分母についても計算すると
+
+\begin{eqnarray}
+  (分母)&=&\abs[\Big]{\sqrt{r}(1-re^{i\frac{4\pi d}{\lambda}})}^2\nonumber\\
+        &=&r\abs[\Big]{1-rcos(\frac{4\pi d}{\lambda})-isin(\frac{4\pi d}{\lambda})}^2\nonumber\\
+        &=&r\Bigl((1-rcos(\frac{4\pi d}{\lambda}))^2+r^2sin^2(\frac{4\pi d}{\lambda})\Bigr)\nonumber\\
+        &=&r\Bigl\{1-2rcos(\frac{4\pi d}{\lambda})+r^2cos^2(\frac{4\pi d}{\lambda})+r^2sin^2(\frac{4\pi d}{\lambda})\Bigr\}\nonumber\\
+        &=&r\Bigl\{r^2-2rcos(\frac{4\pi d}{\lambda})+1\Bigr\}\nonumber\\
+        &=&r\Bigl\{r^2-2r\Big(-2sin^(\frac{2\pi d}{\lambda})+1\Bigr)+1\Bigr\}\nonumber\\
+        &=&r\Bigl\{r^2+4rsin^(\frac{2\pi d}{\lambda})-2r+1\Bigr\}\nonumber\\
+        &=&r\Bigl\{(r-1)^2+4rsin^(\frac{2\pi d}{\lambda})\Bigr\}\nonumber
+\end{eqnarray}
+となる。よって反射率は
+\begin{eqnarray}
+  R&=&\frac{4r^2sin^2(\frac{2\pi d}{\lambda})}{r\Bigl\{(r-1)^2+4rsin^(\frac{2\pi d}{\lambda})\Bigr\}}\nonumber\\
+   &=&\frac{4rsin^2(\frac{2\pi d}{\lambda})}{(1-r)^2+4rsin^(\frac{2\pi d}{\lambda})}\nonumber
+\end{eqnarray}
+となり、(15)式が得られる。
+本実験で扱う光共振器は上で説明したものとは異なり、
+曲率半径150mmの凹面鏡2枚がd=150mmの間隔を隔てて向かい合っているものである。
+この共振器は光が2往復すると元の位置に戻ってくるので、この共振器のFSRは
+$\mathrm{\Delta\nu=c/4d}$となる。
+\subsection{共振器からの透過の測定}
+\subsubsection{測定方法}
+実験ではファンクションジェネレーター(以下ではFG)から周波数3.5Hzで最大電圧が2.5V、
+最小電圧が0.5Vの三角波がオシロスコープ上のチャンネル1に出るように設定する。
+次にレーザー光の電源を入れ、再度図10の経路を通ることを確認し、
+検出器から出てきた光を光検出器の受光面に入れる。そして光検出器の出力を
+オシロスコープのチャンネル2につなぐ。
+チャンネル2において以下の図のような信号が現れることを確認する。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=8cm]{huhuhu12.jpg}
+  \caption{干渉縞}
+  \label{fig:sample}
+\end{figure}
+
+この信号は共鳴的に透過率が上がっていることを示しており、レーザー電流を20mA~35mA
+の範囲で変化させ、この共鳴信号が等間隔に4つ以上現れる状況にする。
+共鳴信号が等間隔に表れていることはその範囲で連続的に周波数が変化していることを
+表しており、等間隔でないところではレーザーの周波数が急に変わってしまった所を表している。
+実際の実験では等間隔に4つ以上の共鳴信号を確認するのは困難であるため、
+できるだけ多く現れたものを選択する。
+[3.5]で述べたことを用いて、
+この共振器のFSRを計算し、オシロスコープの表示を記録、計算で得られたFSRを利用して、
+この共振器の共鳴信号の半値全幅が何MHzか、レーザーの周波数が連続的に
+何GHzまで掃引できているか求める。
+\subsubsection{測定結果}
+確認できた共鳴信号を以下に示す。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=8cm]{huhuhu13.jpg}
+  \caption{得られた共鳴信号}
+  \label{fig:sample}
+\end{figure}
+この共振器のFSRが$\mathrm{\Delta\nu=c/4d}$となることから、
+d=150mm,c=$\mathrm{3.0\times10^8m/s}$を代入と、
+$\mathrm{\Delta\nu=5\times10^8/s=500MHz}$と求まる。
+つまり、2つの隣接する共鳴の間隔が$\mathrm{\Delta\nu=500MHz}$である。
+得られたチャンネル2の共鳴間隔は25m/sである。これを用いて、共鳴信号の
+半値全幅はチャンネル2において、7.5m/sであった。よって半値全幅は
+150MHzである。
+さらに、チャンネル2は3つの連続的な共鳴信号が確認された。
+よって
+レーザーの周波数が連続的に1000MHzすなわち
+1GHz掃引されていると考えられる。
+\subsection{考察}
+実験において、本来共鳴信号が連続して4つ以上のものを
+測定の対象にするが、共鳴するためにはミラー間隔が波長の半整数倍
+になる必要があり、実験装置の正確な配置が必要になる。
+私たちの実験ではその工程が正確にできなかったため4つ以上の連続した
+共鳴信号を確認できなかった。より良い精度で実験を行うためには
+正確な装置の配置が必要であると考えられる。
+
+\section*{まとめ}
+今回行った実験で、干渉計を用いることで
+本実験でいう熱膨張率のような一見関連のないような物理量の観測が可能であることを学ぶことができた。
+さらに波長可変レーザーを用いた実験では波長掃引の原理や波長の変化の評価方法を学ぶことができた。
+\begin{thebibliography}{9}
+  \bibitem{1}FRE AID 圧電効果(ピエゾ効果)の基礎知識/圧電素子の動作原理や特徴とは(2024.1.24参照)\\
+  https://freelance-aid.com/articles/2521.html
+  \bibitem{2}物理学実験C　講義資料
+  \bibitem{3}松定プレシジョン/電子冷熱とは？ペルチェ素子の原理と活用方法の解説/(2024.1.24参照)\\
+  $https://www.matsusada.co.jp/column/peltier_{}module.html$
+  \bibitem{4}理科年表2024
+\end{thebibliography}
+
+\end{document}

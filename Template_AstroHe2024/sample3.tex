@@ -1,0 +1,449 @@
+\documentclass[twocolumn,b5paper,dvipdfmx]{jarticle}
+
+% 以下の5行は変更しないでください．
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{tenmon}%% 投稿用texスタイル
+\usepackage{nidanfloat}
+\usepackage{color}
+
+% \usepackage[top=3cm, bottom=2cm, left=2.5cm, right=0cm]{geometry} % Overleaf用の見た目の設定．ダウンロードしたときはコメントオフに．
+% \renewcommand{\baselinestretch}{0.97}% Overleaf用の見た目の設定．ダウンロードしたときはコメントオフに．
+
+%%引用と参考文献の制御用の記述（始まり）
+\usepackage[sort&compress,numbers,square,comma]{natbib}
+\usepackage{aas_macros}% 一般的な雑誌の省略名など
+\let\citeori\cite
+\renewcommand{\cite}[1]{\textcolor{blue}{\citeori{#1}}}
+\let\citepori\citep
+\renewcommand{\citep}[1]{\textcolor{blue}{\citepori{#1}}}
+\let\citetori\citet
+\renewcommand{\citet}[1]{\textcolor{blue}{\citetori{#1}}}
+%%引用と参考文献の制御用の記述（終わり）
+
+%BiBTeXを表示する
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}\ }
+    
+\vol{103}
+\vnum{2}
+\vyear{2020}
+\vmonth{11}
+
+%%%%%%%%%%%%%%%%%%%%%
+%顔写真
+%%%%%%%%%%%%%%%%%%%%%
+%\photoface{〜.pdf}を使用して下さい。オプション'[ ]'で名前を入れられます。
+%シングルオーサーの場合は[名前]を消してください
+\photoface[滝脇]{takiwaki.pdf}
+% \photoface[天文]{tenmon.pdf}
+
+%%%%%%%%%%%%%%%%%%
+% 和文タイトル
+%%%%%%%%%%%%%%%%%%
+\jtitle{天文月報　投稿用テンプレート}
+
+%%%%%%%%%%%%%%%%%%%%%%%
+% 和文著者名
+%%%%%%%%%%%%%%%%%%%%%%%
+%オプション'[ ]'で右側肩付きに数字が出ます。
+%シングルオーサーの場合は[1]を消すこと
+\jauthor[1]{滝脇知也}
+% \jauthor[2]{天文太郎}
+%複数著者での表記を1行に収めたい場合は以下のようにします
+%\jauthor{滝脇知也$^{1}$ \and 天文太郎$^{2}$}
+
+%%%%%%%%%%%%%%%%%%%%%%%
+% 和文所属
+%%%%%%%%%%%%%%%%%%%%%%%
+%シングルオーサーの場合は[~1]などを消すこと
+\jshozoku[~1]{国立天文台科学研究部　〒181--8588 東京都三鷹市大沢2--21--1}
+% \jshozoku[~2]{東北大学大学院理学研究科天文学教室　〒980--8578 宮城県仙台市青葉区荒巻字青葉6--3}
+
+%電子メールは1行にすることが多い．
+\email{$^{1}$~takiwaki.tomoya.astro@gmail.com, $^{2}$~geppou@asj.or.jp}
+%一方で2行以上使う場合は以下のようにする
+%\email[2]{}
+
+\jabstract{
+この原稿は天文月報用の投稿テンプレートです．
+天文月報では原稿に一般的な\LaTeX のコマンドを使用できますが，脚注を使用するにはやや特別な書式が必要なので注意してください．
+また，このサンプルの後半では参考文献の多い記事を書く際に便利な\BibTeX の利用の仕方などを解説します．
+最後にwindows環境でのコンパイルについてもコメントします．
+}
+
+\etitle{A \LaTeX\ template for Astronomical Herald}
+% 英語版の著者は1行に書いてください
+\eauthor{$^{1}$Tomoya \textsc{Takiwaki} \and $^{2}$Tarou \textsc{Tenmon}}
+
+% 英語版の所属は日本語と同じ情報を共著者のものも含め英訳し1行に並べてください。
+\eshozoku{$^{1}$National Astronomical Observatory of Japan, Division of
+Theoretical Astronomy, 2--21--1 Osawa, Mitaka, Tokyo 181--8588, Japan,$^{2}$Astronomical Institute, Graduate School of Science Tohoku University, 6--3 Aramaki, Aoba-ku, Sendai, Miyagi, 980--8578, Japan}
+
+\eabstract{
+This sample document demonstrates the proper usage of \LaTeX  commands in manuscripts prepared for the submission to Astronomical Herald. While basic commands are available, you need to use a special format to use footnote.
+The document also explains how to use
+\BibTeX to manage references.
+}
+
+\begin{document}
+
+\maketitle
+\section*{本テンプレート原稿の構成}
+この原稿は以下のような構成になっています．必要なところを適宜ご参照ください．
+
+% \begin{enumerate}
+% \renewcommand{\labelenumi}{\arabic{enumi}.}
+%     \item 本文で使用できるTeXコマンド
+%     \begin{enumerate}
+%     \renewcommand{\labelenumii}{\arabic{enumi}.\arabic{enumii}}
+%     \item セクション分け
+%     \item フォントサイズ
+%     \item 数式
+%     \item 箇条書き
+%     \item 図や表の挿入の仕方
+%     \item 脚注について
+%     \end{enumerate}
+%    \item 文献参照
+%     \begin{enumerate}
+%     \renewcommand{\labelenumii}{\arabic{enumi}.\arabic{enumii}}
+%     \item 手動で行う
+%     \item 半自動化
+%     \item 完全に自動化する方法
+%     \item 文献参照のテスト
+%     \item bstファイル作成時のノート
+%     \end{enumerate}
+%    \item コンパイル環境
+% \end{enumerate}
+
+使用できるTeXコマンドは一般的なTeXの書式とあまり変わりませんが，
+脚注の付け方に関しては一般的なものと多少異なります．ご注意ください．
+
+また，この原稿は敬体で書かれていますが，投稿する原稿では常体を用いていただいても構いません．
+
+\section{本文で使用できるTeXコマンド}
+
+\subsection{セクション分け}
+セクション分けには以下のコマンドが使えます．
+\begin{verbatim} 
+\section{セクション}
+\subsection{サブセクション}
+\subsubsection{サブサブセクション}
+
+\end{verbatim}
+
+また，謝辞を表示するには\verb+\shaji+を用います．
+
+
+\subsection{フォントサイズ}
+フォントと大きさを小さくしたい場合は以下のコマンドを使用してください．
+
+\begin{verbatim} 
+\small
+\footnotesize
+
+\end{verbatim}
+
+\subsection{数式}
+数式は本文中の数式は\verb+$〜$+を使用してください．
+式番号をつけない別行立ての数式は\verb+\[ 〜 \]+
+を使用してください．
+例えば以下のようになります: $x=10$,
+\[
+ax^2+bx+c=0.
+\]
+
+一方，式番号をつけたい場合は\verb+equation+や \verb+eqnarray+ 環境を使用して下さい．以下の例のように表示されます．
+\begin{equation}
+    x^n+y^n = z^n,
+\end{equation}
+\begin{eqnarray}
+ \dot{x} &=& -y, \\
+ \dot{y} &=&  x. 
+\end{eqnarray}
+
+天文学会の会員には，研究者ではない方も多いので，数式の意味を本文で補っていただけると助かります．
+
+\subsection{箇条書き}
+箇条書きには
+箇条書き環境\verb+enumerate+, \verb+itemize+, \verb+verse+ が使えます。
+\verb+enumerate+,環境の例は以下です．
+\begin{enumerate}
+    \item アイテム1
+    \item アイテム2
+    \item アイテム3
+\end{enumerate}
+
+\subsection{図や表の挿入の仕方}
+図の環境は\verb+figure+, \verb+figure*+が使えます。
+図\ref{fig:sin}は図の例です．
+図（画像）はPDFファイルのみ使用して下さい。
+コマンドは \verb+\includegraphics{A.pdf}+ で取込みます。
+キャプションは\verb+\caption{キャプション}+を使用して下さい。
+
+図はモノクロまたは黒と青の二色刷りになります．
+天文月報のWEBで配布されるPDF版だけ
+元のカラーにしたいという要望がある場合には，ご相談ください．
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=.9\linewidth]{sin.pdf}
+\caption{適当な$\sin$関数}\label{fig:sin}
+\end{center}
+\end{figure}
+
+表の環境は
+\verb+table+, \verb+table*+が使えます．
+表\ref{tab:sam}は表の例です．
+
+\begin{table}[htbp]
+\caption{表の例}\label{tab:sam}
+\tabcolsep=.5mm
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}p{11mm}p{26mm}p{26mm}}\hline
+\hfil 項目1 & \hfil 項目2 & \hfil　項目3  \\ \hline
+ 値1　&　値2  &　値3 \\
+ 値4　&　値5  &　値6 \\
+ \hline
+\end{tabular*}
+\end{table}
+
+\subsection{脚注について}
+
+脚注出力はフロート環境 \verb+figure*+の段抜き指定で出力しています．
+そのため必ずオプション'[b]'の指定で位置は左段側に挿入して下さい．
+脚注内容は\verb+\footnote{〜}+で出せます。脚注をつけたい場所は$^{*1}$のように個別にしてください．
+
+同じページ内に脚注が2箇所以上ある場合$^{*2}$は，\verb+figure*+内に追加してください．
+
+\begin{figure*}[b]
+\vskip\skip\footins
+\footnoterule
+\footnote{脚注の内容はこのように記述します．}
+\footnote{2番目の脚注の内容です．}
+\end{figure*}
+
+
+\clearpage
+\section{文献参照}
+\LaTeX には３通りの文献の参照の仕方があります\cite{okumura2017}．
+一つ目は完全に手動のやり方，二つ目は半分自動のやり方，
+そして三つ目は完全に自動のやり方です．
+順々に説明していきたいと思います．
+
+\subsection{手動で行う}\label{sec:byhand}
+参照文の数が多くない時には，手動で行うのが簡単です．
+本文で文献を引用した箇所では\verb+\textcolor{blue}{[1]}+など
+直接に参照番号の数字を書きます．
+また，原稿の最後に以下のような
+name, year, journal, vol, page(id)
+の形式で参考文献リストを記述します．
+\begin{verbatim} 
+
+\begin{thebibliography}{99}
+\item 滝脇知也， 2017, 天文月報, 117, 1
+\end{thebibliography}
+
+\end{verbatim}
+文献の数が少なければこれでも問題ありませんが，
+文献の数が増えてきたり，
+同じ文献を二か所以上で引用したりし始めるとこの方法で
+文献を管理するのは非常にややこしくなります．
+
+\subsection{半自動化}\label{sec:semiauto}
+二つ目は半自動的に行う方法です．
+本文には\verb+\cite{takiwaki2017}+などと参照名を付けておき，
+文章の最後に以下のような形式で参考文献リストを記述します．
+\begin{verbatim} 
+
+\begin{thebibliography}{99}
+ \bibitem{takiwaki2017}
+  滝脇知也， 2017, 天文月報 117, 1
+\end{thebibliography}
+
+\end{verbatim}
+前節で使っていた\verb+\item+の代わりに,
+\verb+\bibitem+を使います．
+こうすると本文につく文献の番号が
+最後の参考文献から自動的に生成されます．
+この番号は文献リストに書いた順番になるので，
+本文中で参照番号が
+１から順番に並んでいるかは，
+自分で確かめる必要があります．
+
+実は天文月報のスタイルに合わせるには，
+もう少し工夫が要ります．
+プリアンブルで以下のようにしてnatbibを呼んでください．
+\begin{verbatim}
+\usepackage
+[sort&compress,numbers,square,comma]
+{natbib}
+\end{verbatim}
+青い色にするため，
+\begin{verbatim}
+\let\citeori\cite
+\renewcommand{\cite}[1]{\textcolor{blue}
+{\citeori{#1}}}
+\let\citepori\citep
+\renewcommand{\citep}[1]{\textcolor{blue}
+{\citepori{#1}}}
+\let\citetori\citet
+\renewcommand{\citet}[1]{\textcolor{blue}
+{\citetori{#1}}}
+\end{verbatim}
+も加えます．
+
+文献リストの記述が面倒な場合は，
+NASA ADS\cite{nasaads}で文献を検索し，
+見つかったページ
+から\verb+Export+、\verb+AASTeX+を選んでください．
+また，このとき雑誌名の略称がTeXのコマンドになっていることがありますので，
+その時には\verb+aas_macro.sty+を使いましょう．
+プリアンブルに
+\begin{verbatim}
+\usepackage{aas_macro}
+\end{verbatim}
+を追加してください．
+
+\subsection{完全に自動化する方法}\label{sec:auto}
+最後に\BibTeX を使って，本文中の参照番号と
+章末の参照文献リストを自動的に生成する方法を紹介します．この文書でもその手法を使って参考文献を生成しています．
+
+まず，文献データベースを用意する必要があります．
+ファイルの名前はなんでもよいですが，
+ここでは\verb+reference.bib+としておきます．
+ファイルの中身の例はこの文書の
+は\verb+reference.bib+を参考にしてください．
+文献の詳しい情報を記述してあります．
+例えば以下のようなものです．
+\begin{verbatim}
+@BOOK{okumura2017,
+title={[改訂第7版]LaTeX2ε美文書作成入門},
+author={奥村晴彦 and 黒木裕介},
+publisher={技術評論社},
+year={2017},
+}
+\end{verbatim}
+
+英語の文献の場合は
+NASA ADS\cite{nasaads}で文献を検索し，
+見つかったページの下にある，
+\verb+Bibtex entry for this abstract+のリンク先を
+そのままコピーすれば良いです(旧版の場合)．
+新版のADSでは\verb+Export+のページから\verb+BibTeX+を選んでください．
+日本語の論文の場合はCiNii\cite{cinii}，
+日本語の本の場合は，Lead2Amazon\cite{lead2amazon}でこの情報を得ることができます．
+
+データベースを用意したら
+文献リストを記述するべき場所に
+\begin{verbatim}
+\bibliography{reference}
+\end{verbatim}
+と記入してください．
+引数にはファイル名を指定します．
+ここでは文献データベースのファイル名を
+\verb+reference.bib+と決めたので，
+引数には\verb+reference+と記述されています．
+
+最後に文献リストのフォーマットを決めます．
+文献リストの前あたりに
+\begin{verbatim}
+\bibliographystyle{jah}
+\end{verbatim}
+と記述してください．
+これにより天文月報のスタイルの文献リストが作成されます．
+
+本文中の参照の仕方や
+文献リスト以外の書式に関しては
+\ref{sec:semiauto}節と同様です．
+つまり，本文中では
+\verb+\cite{okumura2017}+のように
+記述します．
+また，プリアンブルでは
+\begin{verbatim} 
+\usepackage
+[sort&compress,numbers,square,comma]
+{natbib}
+\end{verbatim}
+のように書いておく必要があります．
+
+\subsection{文献参照のテスト}
+以下，参考文献が正しく表示されるかテストするため，
+いろんな文献を参照してみます．
+\subsection*{a.欧文雑誌に掲載された論文}
+欧文雑誌の引用\cite{adams1987}.
+
+欧文雑誌を２つ引用\cite{takiwaki2011,usui2013}.
+
+欧文雑誌３つ以上引用\cite{katsuda2018,usui2013,bruenn2013}.
+
+いろんな雑誌を引用してみる．Nature\cite{kasen2009}, ApJ\cite{montmerle1993}, Physical Review Letters\cite{abbott2017}, Physical Review D\cite{sotani2017}, MNRAS\cite{kuroda2018}, PASJ\cite{nakamura2015}．
+
+欧文雑誌投稿中\cite{andre1993}.
+
+\subsection*{b.欧文著書および単行本}
+欧文著書\cite{press1992,kippenhahn2012}.
+
+\subsection*{c.編者のある欧文本あるいは欧文集録}
+会議収録\cite{bianchi1989,tsutui2016}．
+
+\subsection*{d.和文雑誌}
+和文雑誌\cite{komiyama2018,konuma2002}．
+
+\subsection*{e.和文著書・単行本}
+和文著書\cite{tanaka2015,shinkai2015}．
+
+\subsection*{f.編者のある和文本の場合}
+編者のいる和文本\cite{miyama2009}．このあたりの処理はもうちょっと考えないといけないかもしれませんが，ひとまずあんまり出てこないと思うので後回しに．
+
+\subsection*{g.翻訳書}
+翻訳本\cite{nomoto1998}.
+
+\subsection{bstファイル作成時のノート}
+bstファイルを作ったとき，
+もっとも苦戦したのは
+3人以上の著者の論文の参考文献において
+第一著者 et al.と表記する部分です．
+\verb+jecon.bst+\cite{jecon}では引用部分の著者数は
+省略できますが，
+参考文献部分の著者数は
+省略できない仕様となっています。
+また，\verb+makebst.tex+は上記のことに対応できますが，基本的に欧文専用であり、日本語の文献で困ることになります．
+
+天文月報では日本語の文献を扱うことも多いと考えられるため、
+今回は\verb+jecon.bst+から出発して、修正することにしました。
+全体的な構造を理解しているわけではないので、怪しい変更ではありますが，以下のような順に\verb+function+を呼ぶことで実装しています．
+\verb+article+ $\rightarrow$
+\verb+format.authors.alt+ $\rightarrow$
+\verb+format.names.abb+．
+この最後の\verb+function+で３人以上の著者の処理をしていますが，これはもともとは
+\verb+format.lab.names.abb+という
+引用のほうで（最後の参考文献ではなく）著者数が多いときに著者数を省略したアウトプットをする\verb+function+を元にしました．
+
+\section{コンパイル環境}
+本テンプレートはoverleaf上で作成されました．この原稿をコピーしてoverleaf上でコンパイルするのは問題ないかと思います．
+
+一方，ダウンロードして使用する場合ですが，
+Mac OS XのTeXShop 3.6.1の環境においては正常なファイルが出力されることを確認できました．
+
+問題はwindowsの場合です．windows10のTeXworks 0.6.2を使用した環境では問題が起こり，正しく処理できませんでした．
+この場合は日本語の文献を\BibTeX で扱うため，デフォルトの\verb+bibtex+ではなく\verb+pbibtex+を使用する必要があります．
+その設定が必要です．やり方は検索すれば簡単にわかります．
+また，\verb+natbib.sty+も正しく読まれないことがあるので，その読み込みでエラーや警告が出る場合は，この原稿と同じディレクトリに\verb+natbib.sty+おいてください．
+
+\shaji
+この原稿を作るにあたっては，2019-2020年度の天文月報編集委員の方々や事務の今井さんに大変お世話になりました．ここでお礼を申しあげます．
+
+\vfill
+
+%% BibTeX スタイルファイルの指定。
+% ah.bst: Bst file for Astrnomical Herald
+\bibliographystyle{jah}
+
+%% BibTeX データベースファイルの指定。
+%
+\bibliography{reference3}
+
+%\newpage
+
+\end{document}

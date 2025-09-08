@@ -1,0 +1,54 @@
+\documentclass[a4paper,11pt,titlepage]{ltjsarticle}
+
+
+% 数式
+\usepackage{amsmath,amsfonts}
+\usepackage{bm}
+% 画像
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{here} %画像の表示位置調整用
+\usepackage{type1cm}
+
+%A4: 21.0 x 29.7cm
+
+
+\begin{document}
+
+\title{相対性理論第2回レポート}
+\author{12140105 宇佐美昂成}
+\date{2023年7月21日}
+\maketitle
+\newpage
+\section{問題}
+慣性系 S の x 軸の正の方向に速さ V で質量 m の物体が運動している。この物体の相対
+論的エネルギー E と 4 元運動量の x 成分 p は真空の光速を c として
+\begin{eqnarray}
+ E&=&\frac{mc^2}{\sqrt{1-(\frac{V}{c})^2}}\\
+ p&=&\frac{mV}{\sqrt{1-(\frac{V}{c})^2}} 
+\end{eqnarray}
+となる。式(1),(2)を用いて、V-p,V-Eグラフを作成する。
+$p,E$のどちらに関しても$V\ll c$の時に
+\begin{eqnarray}
+  E&\sim&mc^2[1+\frac{1}{2}(\frac{V}{c})^2]\\
+  p&\sim&mV
+\end{eqnarray}
+となる場合については破線で記す.
+以下にグラフを示す。
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.6,width=.8\linewidth,height=12cm ]{V-p.png}
+  \caption{V-pグラフ}
+  \label{figure2}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.6,width=.8\linewidth,height=12cm ]{V-E.png}
+  \caption{V-Eグラフ}
+  \label{figure2}
+\end{figure}
+各グラフには$V=0,0.5c,0.7c,0.9c,c$の値でのプロット、その値が示されている。
+図1において$V=0$においては$p=0$となり、図2では$V=0$において
+$E=mc^2$となることが図よりわかる。加えて、実線での$p,E$は$V\rightarrow c$
+の時、どちらも$\infty$に近づくことを示している。
+\end{document}

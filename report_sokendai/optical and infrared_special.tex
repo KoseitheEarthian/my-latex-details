@@ -1,0 +1,752 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+
+% 数式
+\usepackage{amsmath,amsfonts}
+\usepackage{bm}
+% 画像
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{here} %画像の表示位置調整用
+\usepackage{type1cm}
+
+
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}
+\usepackage{fontspec}
+% \setmainfont{Noto Serif CJK JP} % 日本語フォントの設定
+%A4: 21.0 x 29.7cm
+
+
+\begin{document}
+
+\title{光赤外天文学特論レポート}
+\author{総合研究大学院大学　アストロバイオロジーセンター\\
+20254051　修士1年　宇佐美昂成}
+\date{\today}
+\maketitle
+\section{Q1} Self-gravitating systems have some properties that are different from gas and fluid sys-
+tems observed in laboratories on the ground. Give specific examples and explain why
+self-gravitating systems have these different properties.\\
+\hrulefill
+\section*{A}
+ 自己重力系が地上の実験室で観測されるガスや流体とは異なる性質を示す例と理由を以下に示す。
+\subsection{重力的な不安定性}
+自己重力系が持つ特徴の一つが負の熱容量をもつことである。
+これは系がエネルギーを失うとその温度が上昇するという地上の実験室のガスや流体が示す
+振る舞いとは異なる。
+自己重力系ではビリアル定理から、
+運動エネルギー(K)とポテンシャルエネルギー(U)の間に以下の関係が成り立つ。
+\begin{equation}
+  2K+U=0\nonumber
+\end{equation}
+また系の全エネルギー(E=K+U)(1)式を用いると
+\begin{equation}
+  E=K+U=-K\nonumber
+\end{equation}
+である。系の温度が(平均)運動エネルギーに比例することから
+系がエネルギーを失った場合(E<0)、全エネルギーが減少すると
+運動エネルギーが増加することがわかる。
+温度は運動エネルギーに比例することから
+結果として系の温度が上昇することに繋がる。これは地上のガスや流体での比熱の概念とは
+異なることがわかる。
+このような負の熱容量は
+重力熱不安定性を引き起こす。
+通常のガスであれば
+粒子間の相互作用は短距離で、熱は高温から低温へと移動し、
+最終的に一様な温度に達して安定した平衡状態となる。
+しかし、自己重力系では、重力が長距離に及ぶため、このプロセスが崩れる。
+もし系の一部の密度が高くなると、その重力はさらに強くなり、
+周囲の物質を引き寄せて、その部分の密度をさらに高める。
+この正のフィードバックループにより、
+系の中心部は収縮して温度が上昇し（負の熱容量のため、
+その熱を外部に放出する。すると外層は膨張するが、
+中心部はさらに収縮して、どんどん高温になる。この暴走的なプロセスが、
+系全体が一様な温度で安定した平衡状態に達するのを妨ぐことになる。
+
+\subsection{衝突時間}
+自己重力系がもつもう一つの特徴として
+無衝突系であることが挙げらる。
+通常のガスや流体など（球状星団なども）は緩和時間が力学的な時間に比べて
+短いため個々の粒子の二体衝突によるエネルギー交換が系のダイナミクスに影響を及ぼす。
+つまり、重力散乱による二体緩和が有効になるのである。
+一方で
+銀河のような緩和時間が力学的な時間よりも長い系では
+個々の粒子間の衝突が無視でき、系の運動が重力ポテンシャルの平均的な運動に支配され、無衝突系として
+扱うことができる。
+
+\section{Q2} 
+\begin{quote}
+  The rate of change (time evlution) of the N-particle distribution function \\$\mathrm{f^{(N )}(\mathbf{x}_1, \mathbf{v}_1, \mathbf{x}_2, \mathbf{v}_2,\cdot\cdot\cdot
+, \mathbf{x}_N , \mathbf{v}_N )}$ is, accroding to the Liouville’s theorem on the 6N dimensional phase space(Γ-
+space）, given by th following equation (see page 42 of the lecture notes)
+\begin{eqnarray}
+  \frac{df^{(N)}}{dt}&=&\frac{\partial f^{(N)}}{\partial t}+\Sigma_{\alpha=1}^{N}
+  \bigg(\mathbf{v}_{\alpha}\frac{\partial f^{(N)}}{\partial \mathbf{x}_{\alpha}}-\Sigma_{\beta\ne\alpha}^{N}\frac{\partial\Phi_{\alpha\beta}}{\partial\mathbf{x}_{\alpha}}\frac{\partial f^{(N)}}{\partial\mathbf{x}_{\alpha}}\bigg)=0 \quad (1)\nonumber\\
+  \Phi_{\alpha\beta}&\equiv&-\frac{Gm}{|\mathbf{x}_{\alpha}-\mathbf{x}_{\beta}|}\nonumber
+\end{eqnarray}
+\end{quote}
+Derive the equation for the rate of change of the 2−particle distribution function $\mathrm{f^{(2)}}$ by
+the use of the above equation (1), where $f^{(n)}$is given by 
+$f^{(n)}\equiv\int f^{(N)}d\mathbf{x}_{n+1}d\mathbf{v}_{n+1}d\mathbf{x}_{n+2}d\mathbf{v}_{n+2}\cdot\cdot\cdot d\mathbf{x}_{N}d\mathbf{v}_{N}(n=1,2, \cdot\cdot\cdot N-1)$.
+
+% \section*{問題}
+% $N$粒子分布関数 $f^{(N)}(\mathbf{x}_1, \mathbf{v}_1, \mathbf{x}_2, \mathbf{v}_2, \dots, \mathbf{x}_N, \mathbf{v}_N)$ の時間変化率（時間発展）は、リウビルの方程式に従い、次式で与えられる。
+
+% \begin{equation}
+% \frac{df^{(N)}}{dt} = \frac{\partial f^{(N)}}{\partial t} + \sum_{\alpha=1}^{N} \left( \mathbf{v}_\alpha \cdot \frac{\partial f^{(N)}}{\partial \mathbf{x}_\alpha} - \sum_{\beta \neq \alpha}^{N} \frac{\partial \Phi_{\alpha\beta}}{\partial \mathbf{x}_\alpha} \cdot \frac{\partial f^{(N)}}{\partial \mathbf{v}_\alpha} \right) = 0 \quad (1)\nonumber
+% \end{equation}
+
+% ただし、ポテンシャル $\Phi_{\alpha\beta}$ は以下で与えられる。
+% $$\Phi_{\alpha\beta} = -\frac{Gm}{|\mathbf{x}_\alpha - \mathbf{x}_\beta|}$$
+
+% また、$n$粒子分布関数は次のように定義される。
+% $$f^{(n)} = \int f^{(N)} d\mathbf{x}_{n+1} d\mathbf{v}_{n+1} d\mathbf{x}_{n+2} d\mathbf{v}_{n+2} \cdots d\mathbf{x}_N d\mathbf{v}_N \quad (n=1, 2, \dots, N-1)$$
+
+% 上記の方程式(1)を用いて、2粒子分布関数 $f^{(2)}$ の時間変化率の式を導出せよ。
+
+\hrulefill
+
+\section*{A}
+
+2粒子分布関数 $f^{(2)}$ の方程式を得るために、N粒子リウビル方程式(1)の両辺を、粒子$3, 4, \dots, N$の位相空間座標 $(\mathbf{x}_3, \mathbf{v}_3), \dots, (\mathbf{x}_N, \mathbf{v}_N)$ について積分する。積分演算子を $\int \prod_{i=3}^{N} d\mathbf{x}_i d\mathbf{v}_i$ と書くことにする。
+
+$$\int \left( \frac{\partial f^{(N)}}{\partial t} + \sum_{\alpha=1}^{N} \mathbf{v}_\alpha \cdot \frac{\partial f^{(N)}}{\partial \mathbf{x}_\alpha} - \sum_{\alpha=1}^{N} \sum_{\beta \neq \alpha}^{N} \frac{\partial \Phi_{\alpha\beta}}{\partial \mathbf{x}_\alpha} \cdot \frac{\partial f^{(N)}}{\partial \mathbf{v}_\alpha} \right) \prod_{i=3}^{N} d\mathbf{x}_i d\mathbf{v}_i = 0$$
+
+各項を個別に評価する。
+
+\subsection*{1. 時間微分項}
+時間微分 $\frac{\partial}{\partial t}$ は積分変数に依存しないため、積分の外に出すことができる。
+
+$$\int \frac{\partial f^{(N)}}{\partial t} \prod_{i=3}^{N} d\mathbf{x}_i d\mathbf{v}_i = \frac{\partial}{\partial t} \int f^{(N)} \prod_{i=3}^{N} d\mathbf{x}_i d\mathbf{v}_i = \frac{\partial f^{(2)}}{\partial t}$$
+
+\subsection*{2. 移流項（運動項）}
+和 $\sum_{\alpha=1}^{N}$ を、$\alpha=1, 2$ の部分と $\alpha=3, \dots, N$ の部分に分ける。
+
+\begin{itemize}
+    \item \textbf{$\alpha=1, 2$ の場合:}
+    $\mathbf{v}_\alpha$ と $\frac{\partial}{\partial \mathbf{x}_\alpha}$ は積分変数に依存しないため、積分の外に出せる。
+    $$
+    \int \left( \sum_{\alpha=1}^{2} \mathbf{v}_\alpha \cdot \frac{\partial f^{(N)}}{\partial \mathbf{x}_\alpha} \right) \prod_{i=3}^{N} d\mathbf{x}_i d\mathbf{v}_i = \sum_{\alpha=1}^{2} \mathbf{v}_\alpha \cdot \frac{\partial}{\partial \mathbf{x}_\alpha} \int f^{(N)} \prod_{i=3}^{N} d\mathbf{x}_i d\mathbf{v}_i = \sum_{\alpha=1}^{2} \mathbf{v}_\alpha \cdot \frac{\partial f^{(2)}}{\partial \mathbf{x}_\alpha}
+    $$
+
+    \item \textbf{$\alpha=k \geq 3$ の場合:}
+    各項は $\int \left( \mathbf{v}_k \cdot \frac{\partial f^{(N)}}{\partial \mathbf{x}_k} \right) \prod_{i=3}^{N} d\mathbf{x}_i d\mathbf{v}_i$ の形をしている。これは $\mathbf{x}_k$ に関する積分 $\int d\mathbf{x}_k \, \mathbf{v}_k \cdot \frac{\partial f^{(N)}}{\partial \mathbf{x}_k}$ を含んでいる。
+    ガウスの発散定理を用いると、この積分は系の境界における面積分に変換される。物理的に、分布関数 $f^{(N)}$ は無限遠 $|\mathbf{x}_k| \to \infty$ でゼロになると仮定されるため（無限遠に粒子は存在しない）、この面積分はゼロになる。
+    $$
+    \int \frac{\partial}{\partial \mathbf{x}_k} \cdot (\mathbf{v}_k f^{(N)}) d\mathbf{x}_k = \oint_{\text{surface}} (\mathbf{v}_k f^{(N)}) \cdot d\mathbf{S} = 0
+    $$
+    したがって、$\alpha \geq 3$ の項は全てゼロとなる。
+\end{itemize}
+
+\subsection*{3. 相互作用項（力項）}
+この項は最も複雑であり、和を3つの場合に分けて考える。
+$$-\int \left( \sum_{\alpha=1}^{N} \sum_{\beta \neq \alpha}^{N} \frac{\partial \Phi_{\alpha\beta}}{\partial \mathbf{x}_\alpha} \cdot \frac{\partial f^{(N)}}{\partial \mathbf{v}_\alpha} \right) \prod_{i=3}^{N} d\mathbf{x}_i d\mathbf{v}_i$$
+
+\begin{itemize}
+    \item \textbf{Case 1: $\alpha, \beta \in \{1, 2\}$}
+    この場合、$\alpha, \beta$ は積分変数ではない。$\frac{\partial \Phi_{\alpha\beta}}{\partial \mathbf{x}_\alpha}$ と $\frac{\partial}{\partial \mathbf{v}_\alpha}$ は積分の外に出せる。
+    $$
+    -\int \left( \sum_{\alpha=1}^{2} \sum_{\substack{\beta=1 \\ \beta\neq\alpha}}^{2} \frac{\partial \Phi_{\alpha\beta}}{\partial \mathbf{x}_\alpha} \cdot \frac{\partial f^{(N)}}{\partial \mathbf{v}_\alpha} \right) \prod_{i=3}^{N} d\mathbf{x}_i d\mathbf{v}_i = - \sum_{\alpha=1}^{2} \sum_{\substack{\beta=1 \\ \beta\neq\alpha}}^{2} \frac{\partial \Phi_{\alpha\beta}}{\partial \mathbf{x}_\alpha} \cdot \frac{\partial f^{(2)}}{\partial \mathbf{v}_\alpha}
+    $$
+
+    \item \textbf{Case 2: $\alpha \in \{1, 2\}, \beta = k \geq 3$}
+    和は $\alpha=1, 2$ についてと、$\beta=3, \dots, N$ について取る。
+    $$
+    -\int \left( \sum_{\alpha=1}^{2} \sum_{k=3}^{N} \frac{\partial \Phi_{\alpha k}}{\partial \mathbf{x}_\alpha} \cdot \frac{\partial f^{(N)}}{\partial \mathbf{v}_\alpha} \right) \prod_{i=3}^{N} d\mathbf{x}_i d\mathbf{v}_i
+    $$
+    粒子が区別できない（indistinguishable）と仮定すると、$\beta=3, \dots, N$ の各項は積分後、同じ値になる。したがって、和は $(N-2)$ 倍として表すことができる。$\beta=3$ を代表として選ぶと、
+    $$
+    - (N-2) \sum_{\alpha=1}^{2} \int \left( \frac{\partial \Phi_{\alpha 3}}{\partial \mathbf{x}_\alpha} \cdot \frac{\partial f^{(N)}}{\partial \mathbf{v}_\alpha} \right) \prod_{i=3}^{N} d\mathbf{x}_i d\mathbf{v}_i
+    $$
+    ここで、粒子 $4, \dots, N$ について先に積分を行うと、$f^{(N)}$ は $f^{(3)}$ になる。
+    $$
+    - (N-2) \sum_{\alpha=1}^{2} \int d\mathbf{x}_3 d\mathbf{v}_3 \left( \frac{\partial \Phi_{\alpha 3}}{\partial \mathbf{x}_\alpha} \cdot \frac{\partial f^{(3)}}{\partial \mathbf{v}_\alpha} \right)
+    $$
+    この項は、粒子1と2が他の $(N-2)$ 個の粒子から受ける力の平均効果を表しており、方程式が $f^{(2)}$ だけでなく $f^{(3)}$ にも依存することを示している（BBGKY階層の始まり）。
+
+    \item \textbf{Case 3: $\alpha, \beta \geq 3$}
+    この場合、$\alpha=k, \beta=j$ とすると $(k, j \geq 3, k \neq j)$、積分は $\mathbf{v}_k$ に関する偏微分を含んでいる。部分積分を用いると、
+    $$
+    -\int d\mathbf{v}_k \, \frac{\partial \Phi_{kj}}{\partial \mathbf{x}_k} \cdot \frac{\partial f^{(N)}}{\partial \mathbf{v}_k} = -\int d\mathbf{v}_k \, \frac{\partial}{\partial \mathbf{v}_k} \cdot \left( \frac{\partial \Phi_{kj}}{\partial \mathbf{x}_k} f^{(N)} \right) + \int d\mathbf{v}_k \, f^{(N)} \frac{\partial}{\partial \mathbf{v}_k} \cdot \left( \frac{\partial \Phi_{kj}}{\partial \mathbf{x}_k} \right)
+    $$
+    第一項は無限遠で $f^{(N)} \to 0$ のためゼロになる。第二項では、$\frac{\partial \Phi_{kj}}{\partial \mathbf{x}_k}$ は速度 $\mathbf{v}_k$ に依存しないため、$\frac{\partial}{\partial \mathbf{v}_k} \cdot (\dots)$ がゼロになる。したがって、この場合の全ての項は積分するとゼロになる。
+\end{itemize}
+
+\subsection*{4. 結論}
+全ての非ゼロ項をまとめると、2粒子分布関数 $f^{(2)}$ の時間発展を記述する方程式が得られる。
+$$\frac{\partial f^{(2)}}{\partial t} + \sum_{\alpha=1}^{2} \mathbf{v}_\alpha \cdot \frac{\partial f^{(2)}}{\partial \mathbf{x}_\alpha} - \sum_{\alpha=1}^{2} \sum_{\substack{\beta=1 \\ \beta\neq\alpha}}^{2} \frac{\partial \Phi_{\alpha\beta}}{\partial \mathbf{x}_\alpha} \cdot \frac{\partial f^{(2)}}{\partial \mathbf{v}_\alpha} - (N-2) \sum_{\alpha=1}^{2} \int \frac{\partial \Phi_{\alpha 3}}{\partial \mathbf{x}_\alpha} \cdot \frac{\partial f^{(3)}}{\partial \mathbf{v}_\alpha} d\mathbf{x}_3 d\mathbf{v}_3 = 0$$
+
+これを具体的に粒子1と2で書き下すと、以下のようになる。
+\begin{center}
+\fbox{\begin{minipage}{0.9\textwidth}
+\begin{align*}
+&\frac{\partial f^{(2)}}{\partial t} + \mathbf{v}_1 \cdot \frac{\partial f^{(2)}}{\partial \mathbf{x}_1} + \mathbf{v}_2 \cdot \frac{\partial f^{(2)}}{\partial \mathbf{x}_2} - \frac{\partial \Phi_{12}}{\partial \mathbf{x}_1} \cdot \frac{\partial f^{(2)}}{\partial \mathbf{v}_1} - \frac{\partial \Phi_{21}}{\partial \mathbf{x}_2} \cdot \frac{\partial f^{(2)}}{\partial \mathbf{v}_2} \\
+&- (N-2) \int \left( \frac{\partial \Phi_{13}}{\partial \mathbf{x}_1} \cdot \frac{\partial f^{(3)}}{\partial \mathbf{v}_1} + \frac{\partial \Phi_{23}}{\partial \mathbf{x}_2} \cdot \frac{\partial f^{(3)}}{\partial \mathbf{v}_2} \right) d\mathbf{x}_3 d\mathbf{v}_3 = 0
+\end{align*}
+\end{minipage}}
+\end{center}
+
+\section{Q3} 
+\begin{quote}
+  Consider the tensor defined as follows (see page 148 of the lecture notes).
+\begin{equation}
+  T_{jk}=\frac{1}{2}\int\rho\bar{v_j}\bar{v_k}d^3\vec{x}\nonumber
+\end{equation}
+Consider a system that is rotational symmetric around the z-axis, and assume that the
+average flow of the star (stream motion) only has a rotational velocity around the z-axis.
+In that case, derive that $T_{xx}$ is given by the following equation.
+\begin{equation}
+  T_{xx}=\frac{1}{4}Mv_{rot}^2\nonumber
+\end{equation}
+Here, M is the mass of the system, $v_{rot}^2$
+rot is the mass weighted mean square rotation speed.
+(hint: use spherical coordinates for the calculation)
+\end{quote}
+
+\hrulefill
+
+\section*{A}
+\begin{equation}
+  T_{j,k}=\frac{1}{2}\int \rho v_i v_k d^3x
+\end{equation}
+を極座標にする。
+まず、与えられたテンソルの定義から、$T_{xx}$ 成分を記述する。
+$$
+T_{xx} = \frac{1}{2} \int \rho \bar{v_x}^2 d^3\vec{x}
+$$
+ここで、バーは時間平均を示すが、問題では平均流（stream motion）を考えているため、速度をそのまま $v$ として扱う。
+
+系はz軸周りに回転運動しているため、位置ベクトル $\vec{r} = (x, y, z)$ にある質点の速度ベクトル $\vec{v}$ は、角速度ベクトル $\vec{\omega} = (0, 0, \omega)$ を用いて次のように表せる。
+$$
+\vec{v} = \vec{\omega} \times \vec{r} =
+\begin{pmatrix} 0 \\ 0 \\ \omega \end{pmatrix} \times \begin{pmatrix} x \\ y \\ z \end{pmatrix}
+= \begin{pmatrix} -\omega y \\ \omega x \\ 0 \end{pmatrix}
+$$
+よって、速度のx成分は $v_x = -\omega y$ となる。これを $T_{xx}$ の式に代入する。
+$$
+T_{xx} = \frac{1}{2} \int \rho (-\omega y)^2 d^3\vec{x} = \frac{1}{2} \int \rho \omega^2 y^2 d^3\vec{x}
+$$
+ヒントに従い、球座標を用いてこの積分を計算する。球座標への変換は以下の通りである。
+\begin{align*}
+x &= r \sin\theta \cos\phi \\
+y &= r \sin\theta \sin\phi \\
+z &= r \cos\theta
+\end{align*}
+また、体積素片は $d^3\vec{x} = r^2 \sin\theta dr d\theta d\phi$ である。
+$y^2$ を球座標で表すと、$y^2 = r^2 \sin^2\theta \sin^2\phi$ となる。
+系はz軸周りに回転対称であるため、密度 $\rho$ と角速度 $\omega$ は方位角 $\phi$ に依存しない（すなわち $\rho = \rho(r, \theta)$, $\omega = \omega(r, \theta)$）。
+
+これらを $T_{xx}$ の積分式に代入する。
+$$
+T_{xx} = \frac{1}{2} \int_0^{2\pi} \int_0^{\pi} \int_0^{\infty} \rho(r,\theta) \omega(r,\theta)^2 (r^2 \sin^2\theta \sin^2\phi) (r^2 \sin\theta dr d\theta d\phi)
+$$
+積分順序を整理し、$\phi$ に関する積分を先に計算する。
+$$
+T_{xx} = \frac{1}{2} \left( \int_0^{2\pi} \sin^2\phi \, d\phi \right) \left( \int_0^{\pi} \int_0^{\infty} \rho \omega^2 r^4 \sin^3\theta \, dr d\theta \right)
+$$
+$\phi$ に関する積分は、倍角の公式 $\sin^2\phi = \frac{1-\cos(2\phi)}{2}$ を用いて、
+$$
+\int_0^{2\pi} \sin^2\phi \, d\phi = \int_0^{2\pi} \frac{1-\cos(2\phi)}{2} d\phi = \left[ \frac{\phi}{2} - \frac{\sin(2\phi)}{4} \right]_0^{2\pi} = \pi
+$$
+となるため、$T_{xx}$ は次のように表せる。
+$$
+T_{xx} = \frac{\pi}{2} \int_0^{\pi} \int_0^{\infty} \rho \omega^2 r^4 \sin^3\theta \, dr d\theta \quad \cdots (1)
+$$
+次に、問題で与えられている質量で重み付けされた平均二乗回転速度 $v_{\text{rot}}^2$ を定義する。
+$$
+v_{\text{rot}}^2 = \frac{1}{M} \int \rho v^2 d^3\vec{x}
+$$
+ここで、$v$ は回転速度の大きさであり、$v^2 = v_x^2 + v_y^2 = (-\omega y)^2 + (\omega x)^2 = \omega^2(x^2+y^2)$ である。
+球座標では $x^2+y^2 = (r\sin\theta)^2$ なので、$v^2 = \omega^2 r^2 \sin^2\theta$ となる。
+したがって、$M v_{\text{rot}}^2$ は以下の積分で表せる。
+$$
+M v_{\text{rot}}^2 = \int \rho (\omega^2 r^2 \sin^2\theta) d^3\vec{x}
+$$
+体積素片を代入して積分を実行する。
+$$
+M v_{\text{rot}}^2 = \int_0^{2\pi} \int_0^{\pi} \int_0^{\infty} \rho (\omega^2 r^2 \sin^2\theta) (r^2 \sin\theta dr d\theta d\phi)
+$$
+$$
+M v_{\text{rot}}^2 = \left( \int_0^{2\pi} d\phi \right) \left( \int_0^{\pi} \int_0^{\infty} \rho \omega^2 r^4 \sin^3\theta \, dr d\theta \right)
+$$
+$\phi$ に関する積分は $\int_0^{2\pi} d\phi = 2\pi$ であるので、
+$$
+M v_{\text{rot}}^2 = 2\pi \int_0^{\pi} \int_0^{\infty} \rho \omega^2 r^4 \sin^3\theta \, dr d\theta \quad \cdots (2)
+$$
+式(1)と式(2)を比較すると、積分部分は全く同じであることがわかる。
+式(2)から、積分部分は
+$$
+\int_0^{\pi} \int_0^{\infty} \rho \omega^2 r^4 \sin^3\theta \, dr d\theta = \frac{M v_{\text{rot}}^2}{2\pi}
+$$
+と表せる。これを式(1)に代入すると、
+$$
+T_{xx} = \frac{\pi}{2} \left( \frac{M v_{\text{rot}}^2}{2\pi} \right)
+$$
+$\pi$ が約分され、最終的に求めるべき式が得られる。
+$$
+T_{xx} = \frac{1}{4} M v_{\text{rot}}^2
+$$
+
+\section{Q4}
+\begin{quote}
+  Given that the gravitational potential function is −GM/r, find the density distribution
+that produces this potential.
+(hint: use the Poisson equation in spherical coordinates to calculate.)
+\end{quote}
+
+
+\hrulefill
+\section*{A}
+与えられた重力ポテンシャル $\Phi$ から密度分布 $\rho$ を求めるために、重力に関するポアソン方程式を用いる。
+$$
+\nabla^2 \Phi = 4\pi G \rho
+$$
+ここで $\Phi = -GM/r$ であり、$G$ は万有引力定数である。
+$\rho$ について解くと、$\rho = \frac{1}{4\pi G} \nabla^2 \Phi$ となる。
+
+ヒントに従い、球座標におけるラプラシアン $\nabla^2$ を用いて計算する。
+$$
+\nabla^2 = \frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2 \frac{\partial}{\partial r}\right) + \frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta \frac{\partial}{\partial\theta}\right) + \frac{1}{r^2\sin^2\theta}\frac{\partial^2}{\partial\phi^2}
+$$
+ポテンシャル $\Phi$ は $r$ のみに依存するため、$\theta$ と $\phi$ に関する偏微分は0になる。したがって、ラプラシアンは次のように簡略化される。
+$$
+\nabla^2 \Phi = \frac{1}{r^2}\frac{d}{dr}\left(r^2 \frac{d\Phi}{dr}\right)
+$$
+まず、$\Phi$ の $r$ に関する一階微分を計算する。
+$$
+\frac{d\Phi}{dr} = \frac{d}{dr}\left(-\frac{GM}{r}\right) = -GM(-1)r^{-2} = \frac{GM}{r^2}
+$$
+次に、$r^2$ を掛けて、再度 $r$ で微分する。
+$$
+\frac{d}{dr}\left(r^2 \frac{d\Phi}{dr}\right) = \frac{d}{dr}\left(r^2 \cdot \frac{GM}{r^2}\right) = \frac{d}{dr}(GM) = 0
+$$
+この結果から、$r \neq 0$ の領域では $\nabla^2 \Phi = 0$ となる。ポアソン方程式に代入すると、
+$$
+4\pi G \rho = 0 \implies \rho = 0 \quad (\text{for } r \neq 0)
+$$
+これは、原点を除く全ての空間で質量密度が0であることを示している。
+この結果は、質量が原点 $r=0$ に集中していることを示唆している。このような点の質量を表すために、ディラックのデルタ関数 $\delta^{(3)}(\vec{r})$ を用いる。点質量 $M$ が原点にある場合の密度分布は次のように書ける。
+$$
+\rho(\vec{r}) = M \delta^{(3)}(\vec{r})
+$$
+これを検証するために、よく知られた数学的恒等式 $\nabla^2(1/r) = -4\pi \delta^{(3)}(\vec{r})$ を用いる。
+$$
+\nabla^2 \Phi = \nabla^2\left(-\frac{GM}{r}\right) = -GM \nabla^2\left(\frac{1}{r}\right) = -GM \left(-4\pi\delta^{(3)}(\vec{r})\right) = 4\pi G M \delta^{(3)}(\vec{r})
+$$
+これをポアソン方程式 $\nabla^2 \Phi = 4\pi G \rho$ と比較すると、
+$$
+4\pi G \rho = 4\pi G M \delta^{(3)}(\vec{r})
+$$
+となり、両辺を $4\pi G$ で割ることで、求める密度分布が得られる。
+$$
+\rho(\vec{r}) = M \delta^{(3)}(\vec{r})
+$$
+これは、質量 $M$ が原点に存在する点質量であることを示している。\\
+\section{Q5}
+\begin{quote}
+  Draw the orbital path of a star around the Galactic center with the combination of a
+circular motion and an epicycle motion whose frequency κ = Ω (see page 249 of the lecture
+notes). What is this orbit?
+The diagram may be drawn by hand. Be sure to clearly indicate which phase of the circular
+motion the star is in and where it is on the epicycle (draw it like the diagram in the lecture
+notes)
+\end{quote}
+
+
+\hrulefill
+\section*{A}
+恒星の軌道運動の角振動数を $\Omega$、エピサイクル振動数を $\kappa$ とする。
+問題で与えられた条件は $\kappa = \Omega$ である。これは、恒星が銀河中心の周りを一周する周期と、エピサイクル上で一回振動する周期が等しいことを意味する。
+
+
+\subsection*{軌道の図}
+
+以下に、$\kappa = \Omega$ の場合の恒星の軌道を図示する。
+図1では、以下の要素が示されている。
+\begin{itemize}
+    \item \textbf{銀河中心 (GC)}: 十字で示された軌道の中心。
+    \item \textbf{基準となる恒星の軌道}: 恒星の運動の基準となる円軌道（破線）。恒星はこの円の周りを角振動数 $\Omega$ で運動する。
+    \item \textbf{エピサイクル}: 案内中心の周りの小さな楕円（赤色）。恒星はこのエピサイクル上を振動数 $\kappa$ で運動する。$\kappa/\Omega=1$ の場合、エピサイクルの軸比は2:1になる。
+    \item \textbf{恒星の実際の軌道}: 案内中心の運動とエピサイクル運動を合成した結果の軌道（青色の太線）。$\kappa = \Omega$ の場合は、銀河中心を中心とする閉じた楕円となる。
+    \item \textbf{恒星の位置}: 青い点で示されている。円運動とエピサイクル運動の位相が同期していることがわかる。例えば、案内中心が最も遠い点（3時方向）にあるとき、星もエピサイクル上で最も外側にあり、これが軌道全体の遠銀点となる。
+\end{itemize}
+
+% \begin{figure}[h]
+% \centering
+% \begin{tikzpicture}[scale=1.5, every node/.style={font=\small}]
+%     % GC
+%     \draw[gray, thick] (-0.2,0) -- (0.2,0);
+%     \draw[gray, thick] (0,-0.2) -- (0,0.2);
+%     \node[below right] at (0.2,0) {GC};
+
+%     % Guiding Center Orbit (Deferent)
+%     \draw[black, dashed, thin] (0,0) circle (2.5);
+%     \node[gray] at (45:2.7) {基準となる恒星の軌道};
+%     \draw[->, gray] (45:2.6) -- (45:2.4);
+    
+%     % Actual Star Orbit
+%     \draw[blue, very thick] (0,0) ellipse (3.5 and 2.0);
+%     \node[blue] at (135:3.2) {恒星の実際の軌道};
+%     \draw[->, blue] (135:3.1) -- (135:2.8);
+
+%     % Rotation direction
+%     \draw[->, thick] (1.0, 2.8) arc (90:150:0.5);
+%     \node at (0.8, 3.2) {$\Omega$};
+
+%     % --- Points and Epicycles ---
+%     % Phase 1 (0 degrees)
+%     \begin{scope}[shift={(0:2.5)}]
+%         \draw[red, thin] (0,0) ellipse (1.0 and 0.5); % Epicycle
+%         % \draw[red, thin] (0,0) ellipse (1.0 ); % Epicycle
+%         \fill[blue] (1.0, 0) circle (2pt); % Star position
+%         \draw[->, gray, thin] (-1.2, -0.7) -- (-0.1, -0.1);
+%         \node[gray] at (-1.4, -0.8) {遠銀点};
+%     \end{scope}
+
+%     % Phase 2 (90 degrees)
+%     \begin{scope}[shift={(90:2.5)}]
+%         \draw[red, thin] (0,0) ellipse (0.5 and 1.0); % Rotated Epicycle
+%         % \draw[red, thin] (0,0) ellipse (1.0); % Rotated Epicycle
+%         \fill[blue] (0, -0.5) circle (2pt); % Star position
+%     \end{scope}
+
+%     % Phase 3 (180 degrees)
+%     \begin{scope}[shift={(180:2.5)}]
+%         \draw[red, thin] (0,0) ellipse (1.0 and 0.5); % Epicycle
+%         % \draw[red, thin] (0,0) ellipse (1.0); % Epicycle
+%         \fill[blue] (1.0, 0) circle (2pt); % Star position
+%         \draw[->, gray, thin] (1.2, 0.7) -- (0.1, 0.1);
+%         \node[gray] at (1.4, 0.8) {近銀点};
+%     \end{scope}
+    
+%     % Phase 4 (270 degrees)
+%     \begin{scope}[shift={(270:2.5)}]
+%         \draw[red, thin] (0,0) ellipse (0.5 and 1.0); % Rotated Epicycle
+%         % \draw[red, thin] (0,0) ellipse (1.0); % Rotated Epicycle
+%         \fill[blue] (0, 0.5) circle (2pt); % Star position
+%     \end{scope}
+% \end{tikzpicture}
+% \caption{$\kappa = \Omega$ の場合の恒星の軌道。基準となる円運動とエピサイクル運動が同期し、銀河中心を中心とする閉じた楕円軌道（青線）を描く。}
+% \end{figure}
+
+% \begin{figure}
+%   \centering
+%   \begin{tikzpicture}[scale=1.5, every node/.style={font=\small}]
+%     % GC
+%     \draw[gray, thick] (-0.2,0) -- (0.2,0);
+%     \draw[gray, thick] (0,-0.2) -- (0,0.2);
+%     \node[below right] at (0.2,0) {GC};
+
+%     % Guiding Center Orbit (Deferent)
+%     \draw[black, dashed, thin] (0,0) circle (2.5);
+%     \node[gray] at (45:2.7) {基準となる円軌道};
+    
+%     % ★★★ 変更点: 4つの点を正確に通る軌道を描く ★★★
+%     \draw[blue, very thick] (3.5,0) .. controls (3.5,2.0) and (0,2.0) .. (0,2.0)
+%                                    .. controls (-3.0,2.0) and (-1.5,0) .. (-1.5,0)
+%                                    .. controls (-1.5,-2.0) and (0,-2.0) .. (0,-2.0)
+%                                    .. controls (3.0,-2.0) and (3.5,0) .. (3.5,0);
+%     \node[blue] at (135:3.2) {恒星の実際の軌道};
+
+%     % Rotation direction
+%     \draw[->, thick] (1.0, 2.8) arc (90:150:0.5);
+%     \node at (0.8, 3.2) {$\Omega$};
+
+%     % --- Points and Epicycles ---
+%     % Phase 1 (0 degrees)
+%     \begin{scope}[shift={(0:2.5)}]
+%         \draw[red, thin] (0,0) ellipse (1.0 and 0.5);
+%         \fill[blue] (1.0, 0) circle (2pt);
+%         \node[gray] at (-1.4, -0.8) {遠銀点};
+%     \end{scope}
+
+%     % Phase 2 (90 degrees)
+%     \begin{scope}[shift={(90:2.5)}]
+%         \draw[red, thin] (0,0) ellipse (0.5 and 1.0);
+%         \fill[blue] (0, -0.5) circle (2pt);
+%     \end{scope}
+
+%     % Phase 3 (180 degrees)
+%     \begin{scope}[shift={(180:2.5)}]
+%         \draw[red, thin] (0,0) ellipse (1.0 and 0.5);
+%         \fill[blue] (1.0, 0) circle (2pt);
+%         \node[gray] at (1.4, 0.8) {近銀点};
+%     \end{scope}
+    
+%     % Phase 4 (270 degrees)
+%     \begin{scope}[shift={(270:2.5)}]
+%         \draw[red, thin] (0,0) ellipse (0.5 and 1.0);
+%         \fill[blue] (0, 0.5) circle (2pt);
+%     \end{scope}
+% \end{tikzpicture}
+% \end{figure}
+
+% \begin{figure}[h]
+%   \centering
+%   \begin{tikzpicture}[scale=1.5, every node/.style={font=\small}]
+%     % GC
+%     \draw[gray, thick] (-0.2,0) -- (0.2,0);
+%     \draw[gray, thick] (0,-0.2) -- (0,0.2);
+%     \node[below right] at (0.2,0) {GC};
+
+%     % Guiding Center Orbit
+%     \draw[black, dashed, thin] (0,0) circle (2.5);
+%     \node[gray] at (45:2.7) {基準となる円軌道};
+    
+%     % Actual Star Orbit
+%     \draw[blue, very thick] (3.5,0) 
+%         .. controls (2.5, 2.2) and (0.5, 2.5) .. (0.5, 2.5)
+%         .. controls (-1.5, 2.5) and (-1.5, 0) .. (-1.5, 0)
+%         .. controls (-1.5, -2.5) and (0.5, -2.5) .. (0.5, -2.5)
+%         .. controls (2.5, -2.2) and (3.5, 0) .. (3.5,0);
+%     \node[blue] at (135:3.2) {恒星の実際の軌道};
+
+%     % Rotation direction
+%     \draw[->, thick] (1.0, 2.8) arc (90:150:0.5);
+%     \node at (0.8, 3.2) {$\Omega$};
+
+%     % --- Points and Epicycles ---
+%     % Phase 1 (0 degrees)
+%     \begin{scope}[shift={(0:2.5)}]
+%         \draw[red, thin] (0,0) ellipse (1.0 and 0.5);
+%         \fill[blue] (1.0, 0) circle (2pt);
+%     \end{scope}
+
+%     % Phase 2 (90 degrees) ★★★ 修正点 ★★★
+%     \begin{scope}[shift={(90:2.5)}]
+%         \draw[red, thin] (0,0) ellipse (0.5 and 1.0);
+%         % 星はエピサイクルの真横（+x方向）に来る
+%         \fill[blue] (0.5, 0) circle (2pt);
+%     \end{scope}
+
+%     % Phase 3 (180 degrees)
+%     \begin{scope}[shift={(180:2.5)}]
+%         \draw[red, thin] (0,0) ellipse (1.0 and 0.5);
+%         % 星はエピサイクルの内側に来る
+%         \fill[blue] (1.0, 0) circle (2pt);
+%     \end{scope}
+    
+%     % Phase 4 (270 degrees) ★★★ 修正点 ★★★
+%     \begin{scope}[shift={(270:2.5)}]
+%         \draw[red, thin] (0,0) ellipse (0.5 and 1.0);
+%         % 星はエピサイクルの真横（+x方向）に来る
+%         \fill[blue] (0.5, 0) circle (2pt);
+%     \end{scope}
+% \end{tikzpicture}
+% \caption{$\kappa = \Omega$ の場合の恒星の軌道。}
+% \end{figure}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[scale=1.5, every node/.style={font=\small}]
+    % GC
+    \draw[gray, thick] (-0.2,0) -- (0.2,0);
+    \draw[gray, thick] (0,-0.2) -- (0,0.2);
+    \node[below right] at (0.2,0) {GC};
+
+    % Guiding Center Orbit
+    \draw[black, dashed, thin] (0,0) circle (2.5);
+    \node[gray, anchor=south west] at (45:2.5) {基準となる円軌道};
+    
+    % Actual Star Orbit (Correct path through (3.5,0), (0.5,2.5), (-1.5,0), (-0.5,-2.5))
+    \draw[blue, very thick] (3.5,0) 
+        .. controls (3.2, 2.5) and (1.0, 2.8) .. (0.5, 2.5)
+        .. controls (-0.5, 2.2) and (-1.2, 2.0) .. (-1.5, 0)
+        .. controls (-1.8, -2.0) and (-1.0, -2.8) .. (-0.5, -2.5)
+        .. controls (1.0, -2.2) and (3.0, -2.5) .. (3.5,0);
+    \node[blue, anchor=south] at (110:3.0) {恒星の実際の軌道};
+
+    % Rotation direction
+    \draw[->, thick] (135:2.8) arc (135:165:0.5);
+    \node at (150:3.2) {$\Omega$};
+
+    % --- Points and Epicycles ---
+    % Phase 1 (0 degrees) - Apogalacticon (最も遠い)
+    \begin{scope}[shift={(0:2.5)}]
+        \draw[red, thin] (0,0) ellipse (1.0 and 0.5);
+        \fill[blue] (1.0, 0) circle (2pt);
+    \end{scope}
+
+    % Phase 2 (90 degrees)
+    \begin{scope}[shift={(90:2.5)}]
+        \draw[red, thin] (0,0) ellipse (0.5 and 1.0);
+        \fill[blue] (0.5, 0) circle (2pt);
+    \end{scope}
+
+    % Phase 3 (180 degrees) - Perigalacticon (最も近い)
+    \begin{scope}[shift={(180:2.5)}]
+        \draw[red, thin] (0,0) ellipse (1.0 and 0.5);
+        \fill[blue] (1.0, 0) circle (2pt);
+    \end{scope}
+    
+    % Phase 4 (270 degrees) ★★★ 唯一の修正点 ★★★
+    \begin{scope}[shift={(270:2.5)}]
+        \draw[red, thin] (0,0) ellipse (0.5 and 1.0);
+        % 星はエピサイクルの公転方向後方に来るので-x方向
+        \fill[blue] (-0.5, 0) circle (2pt);
+    \end{scope}
+  \end{tikzpicture}
+  \caption{$\kappa = \Omega$ の場合の恒星の軌道}%訂正版
+
+\end{figure}
+
+
+% \begin{figure}[h]
+%   \centering
+%   \begin{tikzpicture}[scale=1.5, every node/.style={font=\small}]
+%     % GC
+%     \draw[gray, thick] (-0.2,0) -- (0.2,0);
+%     \draw[gray, thick] (0,-0.2) -- (0,0.2);
+%     \node[below right] at (0.2,0) {GC};
+
+%     % Guiding Center Orbit (for reference)
+%     \draw[black, dashed, thin] (0,0) circle (2.5);
+    
+%     % Actual Star Orbit (kappa = 2*Omega)
+%     % A fixed ellipse centered on the GC
+%     \draw[blue, very thick] (0,0) ellipse (3.5 and 1.5);
+%     \node[blue, anchor=south] at (0, 1.7) {恒星の実際の軌道};
+
+%     % Rotation direction
+%     \draw[->, thick] (135:2.8) arc (135:165:0.5);
+%     \node at (150:3.2) {$\Omega$};
+
+%     % Show key points
+%     \fill[red] (3.5,0) circle (2pt) node[right, black] {遠銀点};
+%     \fill[red] (-3.5,0) circle (2pt) node[left, black] {遠銀点};
+%     \fill[red] (0,1.5) circle (2pt) node[above, black] {近銀点};
+%     \fill[red] (0,-1.5) circle (2pt) node[below, black] {近銀点};
+%   \end{tikzpicture}
+%   \caption{$\kappa = 2\Omega$ の場合の恒星の軌道}
+% \end{figure}
+
+
+\section{Q6}
+\begin{quote}
+  When the error in the annual parallax becomes large, a bias effect may occur that must
+be taken into consideration when calculating distance from the annual parallax. What
+kind of bias effect is it? Explain why this bias occurs.
+\end{quote}
+\hrulefill
+\section*{A}
+\subsection*{バイアスの種類}
+このバイアス効果は、\textbf{ルッツ・ケルカー・バイアス (Lutz-Kelker bias)} として知られている。これは、年周視差の測定値から距離を推定する際に、特に測定誤差が大きい（遠方の天体である）場合に、統計的に真の距離よりも遠い距離を推定してしまう系統的な効果を指す。
+
+\subsection*{バイアスが発生する理由}
+このバイアスが発生する主な理由は2つある。
+
+\paragraph{1. 距離と視差の非線形な関係}
+距離 $d$ は、年周視差 $p$ の逆数、すなわち $d=1/p$ という関係にある。
+年周視差の測定値 $p_{\text{obs}}$ には、真の値 $p_{\text{true}}$ を中心とする正規分布のような対称な測定誤差が含まれているとする。しかし、距離を計算するために逆数をとるという操作は\textbf{非線形変換}であるため、誤差の対称性が崩れてしまう。
+
+例えば、真の視差 $p_{\text{true}}$ に対して、同じ量 $\varepsilon$ だけずれた2つの測定値 $p_1 = p_{\text{true}} - \varepsilon$ と $p_2 = p_{\text{true}} + \varepsilon$ を考える。この時、これらから計算される距離は、
+$$
+d_1 = \frac{1}{p_{\text{true}} - \varepsilon}, \quad d_2 = \frac{1}{p_{\text{true}} + \varepsilon}
+$$
+となり、真の距離 $d_{\text{true}} = 1/p_{\text{true}}$ からのずれは、
+$$
+d_1 - d_{\text{true}} = \frac{\varepsilon}{p_{\text{true}}(p_{\text{true}}-\varepsilon)}, \quad |d_2 - d_{\text{true}}| = \frac{\varepsilon}{p_{\text{true}}(p_{\text{true}}+\varepsilon)}
+$$
+となることで0になる必要がある。分母の大きさから、$|d_1 - d_{\text{true}}| > |d_2 - d_{\text{true}}|$ であることがわかる。
+これは、視差を小さく見積もる誤差（$p_1$）が、距離を過大評価する効果のほうが、視差を大きく見積もる誤差（$p_2$）が距離を過小評価する効果よりも大きいことを意味する。その結果、多数の天体の平均をとると、計算された距離は真の距離よりも系統的に大きく推定される。
+
+\paragraph{2. 天体の空間分布による効果}
+宇宙空間において、天体が（平均的に）一様に分布していると仮定すると、ある距離 $d$ における単位体積あたりの天体の数は、$d^2$ に比例して増加する。つまり、\textbf{遠方であるほど、そこにはより多くの天体が存在する}。
+
+このため、ある視差の測定値が得られた場合、それは「近くの天体の視差が、誤差によって小さく測定された」ものである可能性よりも、「遠くの天体（元々数が圧倒的に多い）の視差が、誤差によって大きく測定された」ものである確率のほうが統計的に高くなる。したがって、観測された視差の値は、真の視差よりも大きい値である可能性が高く、その逆数である距離は、真の距離よりも小さく推定されがちである、というバイアスが生じる。
+(注：上記の効果1と2は、サンプル選択の方法によってどちらが支配的になるかが変わるが、いずれも誤差が大きい場合に距離の推定値を歪める原因となる。)
+
+\section{Q7}
+\begin{quote}
+Provide one or more examples of scientific outcomes that can be achieved through high-
+precision astronomical measurements that interest you and feel free to explain why you are
+interested.
+\end{quote}
+\hrulefill
+
+\section*{A}
+
+高精度な天文観測（特に、恒星の位置、運動、距離を精密に測定する位置天文学）によって達成できる科学的成果の例として、私が興味を持つものを2つ挙げる。
+
+\subsection*{1. 系外惑星の探査と真の質量の測定}
+\paragraph{成果}
+恒星がその周りを公転する惑星の重力によって、微小な円運動（wobble）をすることを利用して惑星を検出する\textbf{アストロメトリ法}がある。高精度な位置観測は、この恒星のふらつきを直接捉えることを可能にする。この手法の最大の利点は、惑星の軌道傾斜角に依存せず、惑星の\textbf{真の質量}を直接決定できることである。視線速度法では惑星の質量は下限値($M_p \sin i$)しか求まらないのに対し、これは決定的な手法である。
+
+\paragraph{興味を持つ理由}
+「私たちは宇宙で孤独なのか」という根源的な問いに答える上で、系外惑星の研究は不可欠である。惑星の存在を確認するだけでなく、その質量や密度を知ることは、その惑星が地球のような岩石惑星なのか、木星のようなガス惑星なのかを明らかにし、生命居住可能性を議論するための第一歩となる。アストロメトリ法は、特に木星のように重く、公転周期が長い惑星の発見に適しており、惑星系の全体像を理解する上で重要なピースを提供する。
+
+\subsection*{2. 銀河考古学と天の川銀河の形成史の解明}
+\paragraph{成果}
+数十億個の恒星の3次元的な位置と速度を精密に測定することで、天の川銀河の立体地図とその運動状態を空前の精度で描き出すことができる。これにより、銀河の渦巻腕や中心部の棒状構造といった大規模構造の詳細が明らかになるだけでなく、銀河内を同じように運動する星々の集団、いわゆる\textbf{「星の流れ（stellar stream）」}を発見できる。これらは、かつて天の川銀河が飲み込んだ、より小さな矮小銀河の残骸（化石）であると考えられている。
+
+\paragraph{興味を持つ理由}
+これは、私たちの住む天の川銀河がどのようにして現在の姿になったのかを解き明かす「銀河考古学」とも言える研究分野である。星々の運動を遡ることで、銀河が過去に経験した合体の歴史を再構築できるという点に、壮大な魅力を感じる。これは、宇宙における構造形成という大きな謎の一端を、我々の足元から解明する試みであり、自分たちがどのような銀河に住んでいるのかという自己認識にも繋がると考える。Gaia衛星によって、この分野は現在進行形で革命的な発見が相次いでおり、非常にエキサイティングである。
+
+\section{Q8}
+\begin{quote}
+  State your impression of this lecture course in free format.
+\end{quote}
+\hrulefill
+\section*{A}
+本講義で印象に残ったことは、
+私の研究と関連している「系外惑星」についての内容である。
+特に、高精度アストロメトリが系外惑星の探査およびその物理的特性の解明において極めて重要な役割を担っていることである。
+アストロメトリは、天体の位置を高精度で測定する天文学の基盤分野である。恒星は、自身の固有運動と年周視差による螺旋運動を示すが、
+もしその恒星が系外惑星を伴っていれば、惑星の重力によってわずかな
+「残差運動」（リフレクス運動）を生じさせる。
+この残差運動を検出することで、
+系外惑星の質量などの物理的特性を決定することが可能となる。
+系外惑星が主星に与えるリフレクス運動は極めて微小であり、
+その検出には10マイクロ秒角（μas）レベルという極めて高い位置測定精度が要求される。
+% [講義資料(250501) P.38, 講義資料(250619) P.218]。
+例えば、太陽-木星系が100パーセク離れた場合、
+木星の重力による太陽の揺れはわずか50マイクロ秒角の変位として観測されるとされている。
+% [講義資料(250501) P.38]。
+この高い精度が、系外惑星探査の新たな時代を切り開く鍵となる。
+その中でも、講義後半で紹介されたGaiaミッションについて
+欧州宇宙機関（ESA）の宇宙アストロメトリミッションであるGaiaは、
+2013年12月に打ち上げられ、全天の約18億以上の恒星を可視光で観測している。
+その観測精度は飛躍的に向上しており、
+Gaia EDR3ではG等級15等の星で20〜30マイクロ秒角、
+G等級17等の星で50マイクロ秒角の年周視差精度を達成している。
+% この10マイクロ秒角レベルの精度は、天文学に「革命」をもたらしている。
+この10マイクロ秒角レベルの精度は、天文学に大きく貢献している。
+Gaiaミッションのデータは、多岐にわたる科学的成果をもたらしており、
+系外惑星の質量決定にも貢献している。
+特に、Gaiaのデータと、その前身であるHipparcos衛星のデータ（1989-1993年）
+を組み合わせることで、
+若い系外惑星「Beta Pictoris b」の質量が11±2木星質量（MJup）と明らかになった事例は
+特筆すべきである。これは、アストロメトリが単なる惑星の発見に留まらず、
+その詳細な物理的特性を解明できる可能性を示している。
+Gaia DR4（2026年半ば以降に予定）には、
+系外惑星のリストが含まれることが期待されており、今後のさらなる進展が注目されている。
+さらに
+日本が計画している宇宙アストロメトリミッション
+JASMINE（Japan Astrometry Satellite Mission for INfrared Exploration）は、
+Gaiaが可視光観測を主とするのに対し、近赤外線での観測を目指している。
+これにより、可視光では塵によって観測が困難な銀河系中心領域の深部探査に強みを持つ。
+JASMINEは、高精度赤外線アストロメトリを主要な科学目標の一つとしており、
+その年周視差および固有運動の精度は25マイクロ秒角〜125マイクロ秒角を目標としている。
+JASMINEもまた、
+アストロメトリ法による系外惑星の発見と研究に大きく貢献するとされている。
+具体的には、10マイクロ秒角レベルの精度が達成されれば、
+木星型惑星は200パーセク（約650光年）の距離まで検出可能となり、
+太陽型星の4〜5％が木星型惑星を持つという確率に基づくと、
+約10,000個もの木星型系外惑星系が検出され、
+統計的な解析が可能となると期待されている。
+また、JASMINEは、銀河系中心領域の探査に加え、
+ハビタブルゾーン内の地球型惑星を探すためのトランジット観測も計画している。
+これは、太陽近傍のM型星を対象とすることで、
+遠方銀河中心領域の観測と並行して系外惑星の探査を進める複合的なアプローチである。
+これらから
+GaiaおよびJASMINEといった高精度アストロメトリミッションは、
+系外惑星研究を「発見」の段階から、
+高精度な位置・運動データに基づく詳細な物理的特性の解明と統計的研究の段階へと移行させている。
+特に、恒星のわずかなリフレクス運動を捉えることで、系外惑星の詳細な質量を直接的に決定し、
+その分布や特性を統計的に解析する可能性が飛躍的に高まっている。アストロメトリは、
+宇宙における生命の可能性を探る上で不可欠な、
+基礎的かつ革新的なツールとして、今後の天文学の発展に大きく貢献すると考える。
+
+
+\end{document}

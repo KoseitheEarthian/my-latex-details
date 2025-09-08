@@ -1,0 +1,823 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% PASJ LaTeX template for draft(body) <2024/07/01> 
+%%% 
+%%% IMPORTANT NOTICE FOR AUTHORS 
+%%%  1. Do NOT use \def/\renewcommand. 
+%%%  2. Do NOT redefine commands provided by PASJ02.cls.   
+%%%  3. LETTER article must NOT exceed ``six pages'' in length in PASJ's publication layout format. 
+%%%    Do NOT change the default font setting of pasj02.cls to avoid obtaining an inaccurate page estimation. 
+%%%  4. ``\draft'' creates single column and double spaces format. 
+%%%     
+%%% Instructions to authors: https://academic.oup.com/pasj/pages/General_Instructions
+%%% Author's guide (in Japanese): https://www.asj.or.jp/pasj/guide/ 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass{pasj02} 
+%\draft
+\usepackage[switch,mathlines]{lineno} % add line number to manuscript
+%\usepackage{natbib} 
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{luatexja}
+\usepackage{savesym}
+\savesymbol{square}
+% 数式
+ \usepackage{amsmath,amsfonts}
+ \usepackage{bm}
+ % 画像
+ \usepackage{graphics}
+ \usepackage{graphicx}
+ \usepackage{here} %画像の表示位置調整用
+ \usepackage{type1cm}
+ \usepackage{float}
+\usepackage{wrapfig}
+%table
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{subcaption} 
+%pdfの挿入
+\usepackage{pdfpages}
+\usepackage{textpos}
+\usepackage{color}
+\jyear{2025}
+\Received{}%{yyyy/mm/dd}
+\Accepted{}%{yyyy/mm/dd}
+%\Published{yyyy/mm/dd}
+
+%\graphicspath{{./}{figures/}} 
+
+\begin{document} 
+
+\title{ Assignment of A-X electron transitions of CaH in sunspots and
+Reproduction of sunspot spectra including TiO }
+
+%%% begin:list of authors
+% Do NOT capitalize all letters in "textsc".
+\author{Kosei The Earthian Usami
+ A-Firstname \textsc{A-Familyname},\altaffilmark{1}\altemailmark\orcid{0000-0000-0000-0000} \email{aaaaa@xxx.xxx.xx.xx} 
+ B-Firstname \textsc{B-Familyname},\altaffilmark{2}$^{,\dag}$\orcid{0000-0000-0000-0000}
+ C-Firstname \textsc{C-Familyname},\altaffilmark{3}\altemailmark \email{ccccc@xxx.xxx.xx.xx}
+ and 
+ D-Firstname \textsc{D-Familyname}\altaffilmark{2}\altemailmark\orcid{0000-0000-0000-0000} \email{ddddd@xxx.xxx.xx.xx}
+}
+\altaffiltext{1}{A-Address of Institute}
+\altaffiltext{2}{B-Address of Institute}
+\altaffiltext{3}{C-Address of Institute}
+
+\footnotetext[$\dag$]{Present address: ....}
+
+%%% end:list of authors
+
+%% !!! Select 3 to 5 words from PASJ's key words !!! 
+%% List of Key Words: https://academic.oup.com/pasj/pages/Pasj_Keywords 
+%% "\KeyWords{ }" always has to be placed before ``\maketitle'' 
+\KeyWords{xxxx: xxxx --- ......}  
+
+\maketitle
+
+\begin{abstract}
+%   一水素化カルシウム（CaH）は太陽黒点やM型矮星などの低温の恒星(Olmstead 1908,Reid et al. 1997)といった天体の可視光領域のスペクトルで観測されている。CaHは恒星のHR図上での位置（有効温度・絶対光度）を決定することに利用される(Barbuy et al 1993)ほか、近年では系外惑星大気の検出やその組成・量の推定のためにCaH等の分子を含む大気モデルの構築(Gharib et al. 2021)も行われている。このようにCaHは天文学的に重要な分子であり、実験室においても様々な電子遷移の高分解能分光が精力的に実施されている。
+% Kitt-Peakの太陽黒点観測(Wallace et al. 1999)などにCaHのA-X(0,0), (1, 1), (2,2)（数字は上と下の振動量子数である。）のスペクトル線が報告されているが、温度を考慮すると(3,3)等の観測の可能性も考えられる。そこでA(v =0-3)とX(v =0-4)の先行研究(Shayesteh et al. 2013)を用いたシミュレーションを行い、(3,3)の遷移を帰属し、スペクトルを再現することを目的として研究を実施している。太陽黒点での同定ができれば、実験室データより高い量子数のデータが得られ、両者を含む解析で分光定数を改善することができる。
+% (3,3)まで拡張したCaHのline listと、TiOなどを含むシミュレーションによる14000 cm-1から15000 cm-1における太陽黒点スペクトルの再現を試みた。その結果、CaH、TiOの分子のスペクトルにおいて一般的な太陽黒点の温度とされている温度(4400 K(理科年表))に比べ低温条件下(3500 K, 3750K)において観測スペクトルの再現性が高くなった。\(一方で原子のスペクトルは4400 K付近において再現性が高くなる。本論文ではその詳細と原子、分子における異なる温度領域に存在した可能性を示す。\)
+
+
+\end{abstract}
+
+\pagewiselinenumbers 
+
+\section{Introduction}
+
+% \noindent IMPORTANT NOTICE\\
+% 1. Manuscript for submission must be in the same format as a published papers. \\
+% 2. Line numbers should be added to the manuscript. \\
+% 3. Do NOT use ``\verb|\def|, \verb|\renewcommand|''.\\
+% 4. Do NOT redefine commands provided by pasj02.cls.  
+% 一水素化カルシウム（CaH）は太陽黒点やM型矮星などの低温度の恒星\cite{Olmsted1908} \cite{Reid1997}
+%  といった天体の可視光領域のスペクトルで観測されている。
+%  CaHは恒星のHR図上での位置（有効温度・絶対光度）を決定することに利用される\cite{Barbuy1993}ほか、
+%  近年では系外惑星大気の検出やその組成・量の推定のためにCaH等の分子を含む大気モデルの構築\cite{Gharib-Nezhad2021}も行われている。
+%  このようにCaHは天文学的な研究で重要な分子である。
+%  CaH分子におけるline listの精密化といった分光研究は恒星の温度や光度、
+%  金属量の存在量の正確な決定や、ここ四半世紀で急速に発展している系外惑星大気のモデリングの正確性改善に不可欠であると考えられる。\\
+% 　またCaHの電子励起状態$\mathrm{B^2\Sigma ^+}$は他の電子励起状態との相互作用によってダブルミニマム(二重井戸のような)ポテンシャル曲線を
+% 持つことが知られている。
+% 電子励起状態$\mathrm{B^2\Sigma ^+}$以外にも様々な先行研究が行われており、\cite{SHAYESTEH201346,RAM201186,GDBell1979}(v=4は富山大学での測定のものを用いた。)
+% 分光学においてもCaH分子はとても興味深い分子である。
+% 我々、富山大学においても電子状態$\mathrm{A^2\Pi,B^2\Sigma ^+,D^2\Sigma ^+,I^2\Delta}$に関する研究が行われている。
+% 富山大学ではCaHの回転構造まで分離した電子遷移の分光測定を精力的に実施してきた。
+% このデータを活用した、可視光や紫外の天文観測への応用が期待される。
+% これまでにKitt-Peakの太陽黒点観測\cite{Wallace1999AnAO}ではCaHのA-X(0,0), (1, 1), (2,2)のスペクトル線が報告されているが、
+% 温度を考慮すると(3,3)や(4,4)の観測の可能性も考えられる。
+% 本学ではA-X (4,0)の遷移を測定しており(今後論文も投稿される予定である。)、(4,4)バンドも含めたの観測結果の解析を可能にすることである。
+
+
+
+
+一水素化カルシウム（CaH）は太陽黒点やM型矮星などの低温度の恒星\citep{key-1,key-2}といった天体の
+可視光領域のスペクトルで観測されている。CaHは恒星のHR図上での位置（有効温度・絶対光 度）を決定することに利用される\citep{key-3}。
+また近年では
+系外惑星大気の検出やその組成・量の推定のためにCaH等の分子を含む大気モデルの構築\citep{key-4}も行われている。
+実際、同程度の温度環境で生成され、黒点でもスペクトルが確認されているTiO分子がホットジュピターのような系外惑星で検出されており\citep{key-5}、
+CaH分子の存在も期待できる。
+このようにCaHは天文学的な 研究で重要な分子である。
+CaH分子におけるline listの精密化といった分光研究は恒星の温度や 光度、金属量の存在量の正確な決定や、
+ここ四半世紀で急速に発展している系外惑星大気のモデリングの正確性改善に不可欠であると考えられる。
+
+天体スペクトルの正確な解析には、実験室での精密な分光研究で得られた分子の物理定数や遷移データが不可欠である。
+分子分光の分野において、CaHは基礎的な研究対象として古くから注目されてきた。
+CaHは比較的単純な二原子分子であり、その電子状態や振動・回転構造は、量子力学的な計算モデルの検証に理想的な系である。
+特にCaHの電子励起状態$\mathrm{B^2\Sigma}$は他の電子励起状態との相互作用によってダブルミニマム(二重井戸のような)
+ポテンシャル曲線を持つことが知られている。
+このようなエネルギー状態の解明のため実験室分光分野では盛んに研究が行われている。
+CaH分子は
+電子励起状態$\mathrm{B^2\Sigma}$以外にも$\mathrm{A^2Π, B^2Σ, D^2Σ, 1^2Δ}$に関する
+回転準位から電子準位まで精密なスペクトルの研究が行われており、
+(例として\citep{key-6,key-7,key-8}) 分光学においてもCaH分子はとても興味深い分子である。
+これらの実験室データは、天体観測データの帰属や解析精度を飛躍的に向上させる上で欠かせないものである。
+% 私が以前所属していた富山大学においても
+%  $\mathrm{A^2Π, B^2Σ, D^2Σ, 1^2Δ}$に関する回転準位まで分離した電子スペクトルの研究を実施してきた。
+このデータを活用した、可視光や紫外の天文観測 への応用が期待される。
+
+実験室分光は天体スペクトル解析に不可欠である一方で、その環境下では温度や粒子密度などの制約から、
+高い振動準位間の遷移など、遷移確率が低いスペクトル線の観測は困難な場合がある。
+これに対し、太陽黒点のような高温の環境下では、これらの高いエネルギー準位の遷移が観測される可能性が考えられる。
+実際に、これまでのKitt-Peakの太陽黒点観測\citep{key-9}では、
+CaHのA-X(0,0), (1,1), (2,2)のスペクトル線が帰属されている。
+しかし、黒点の高温を考慮すると、より高い振動準位のバンドである(3,3)や(4,4)の遷移、
+あるいは既存のバンドにおける高い回転量子数を持つ遷移が期待でき、
+高温かつ高精度なスペクトルが観測されている太陽黒点スペクトルでは
+そのような高いエネルギー準位の遷移が観測されると期待している。
+これらの遷移は先行研究では未帰属のままであり、その解明は黒点大気の物理状態をより正確に理解する上で重要であると考える。
+また高いエネルギー状態の情報はCaH分子についての理解においても重要である。
+
+% 実際、これまでにKitt-Peakの太陽黒点観測 \citep{ラベル6}ではCaHのA-X(0,0), (1,1), (2,2) のスペクトル線の帰属が報告されているが、
+% 温度を考慮すると(3,3)や(4,4)の観測の可能性も考えられる。
+% ここで(0,0)は上の電子状態と下の電子状態の振動準位がそれぞれ0であることを示している。
+% 富山大学ではA-X (4,0)の遷移も測定しており、(4,4) バンドも含めたの観測結果の解析を可能にすることである。
+
+本研究ではCaH分子の電子遷移A-Xのスペクトルシミュレーションを行い、
+先行研究\citep{key-9}において未帰属の遷移に帰属を行う。具体的にはこれまでに黒点で帰属されていない(3,3)や(4,4) の遷移
+と先行研究で帰属付けがされていない(0,0),(1,1),(2,2) の回転量子数の高い遷移を帰属することを目的とした。
+さらに、この新たに帰属を行った遷移を含む精密なラインリストを作成し、
+これを用いて太陽黒点スペクトルの高精度な再現を目指す。
+これらの成果は、分子の物理定数に関する新たな知見を与えるとともに、太陽黒点の物理モデルの検証と、
+その化学組成のより深い理解に貢献するものである。
+
+\section{DataとMethod}
+\subsection{使用した分光データ}
+本研究ではシミュレーションソフト「pgopher」を用いてCaH分子の電子遷移A-Xのスペクトルシミュレーションを行った。
+pgopherは分子定数を代入することで詳細なエネルギー準位ごとの遷移を出力する。
+ここで用いたCaHの分子定数はShayesteh et al.(2013)で得られた値を使用した。
+また、特にpgopherにおいて入力する分子の遷移強度は
+状態$J^{'}$から状態$J^{''}$への発光遷移双極子モーメント$S_{J^{'}\rightarrow J^{''}}(C^2m^2)$の
+平方根を取ったものである（$\sqrt{S_{J^{'}\rightarrow J^{''}}}$）。
+よって以下に示すBernathの式(5.143)を用いてCaH分子の電子遷移A
+アインシュタインA係数から$S_{J^{'}\rightarrow J^{''}}$への変換をした。
+\begin{equation}
+  S_{J'\rightarrow J''}=\frac{3.1885834\times10^6}{\tilde{\nu}^3}(2J'+1)A_{J'\rightarrow J''}
+\end{equation}
+
+また、先行研究ではCaH電子遷移における各branchでの遷移強度の(HW effect)が報告されており、
+分子定数についても多少の異なる値が与えられているが、我々の研究において
+pgopherを使用したシミュレーションでのHE effectは顕著に見られなかったため、
+本研究ではHE effectを考慮していない分子定数を使用した。
+
+\subsection{Sunpot spectra data}\label{sec:2}
+本研究で用いた太陽黒点観測データは
+Kitt PeakのMcMath-Pierce望遠鏡に搭載された.W.Braut's フーリエ変換分光器によって得られたものである。(1981/03/24 $\#$1 by L. Testerman)
+本データは高品質で、高いS/Nを持つ。
+特に本研究では既にrawデータから地球大気の吸収線などが補正された
+$\mathrm{14000cm^{-1}-15000cm^{-1}}$の範囲におけるcorrected dataを使用する。
+先行研究でも同スペクトルデータに対する様々分子スペクトルの報告がされており(参考文献)、
+本研究で扱う領域では特にCaH(A-X)バンドとTiO$\mathrm{\gamma}$バンドが多数存在する。
+
+% \section{Method}
+% \subsection{Assignment of CaH transitions in sunspot}
+% 帰属方法は、
+\subsection{Simulation of sunspot spectra}
+さらにこれらのシミュレーションから作成したline listを用いて太陽黒点スペクトルを
+シミュレーションソフト「spectrum」による再現を試みた。
+シミュレーションの範囲は14000 $\mathrm{cm^-1}$から15000 $\mathrm{cm^-1}$である。
+「spectrum」ではline list, atmosphere model, element abundanceをinputすることで
+吸収線スペクトルが出力される。本研究で用いたline listは、
+pgopherで計算される遷移エネルギー、強度、などから
+spectrum用のフォーマットに変換することで作成した。
+
+
+
+\section{Result}
+\subsection{黒点スペクトルの帰属}
+本研究では$\mathrm{14400 cm^-1}$から$\mathrm{14900 cm^-1}$の範囲で帰属を行った。
+表1は本研究におけるCaH電子遷移の帰属数を先行研究と比較した表になっている。
+表から分かるように本研究では先行研究で未帰属の(3, 3)の遷移を新たに75本の帰属を行った。
+また(4, 4)に関しては現在検討中である。
+また表2は回転量子異数の最大値を先行研究と比較した表である。
+ここで先行研究1は太陽黒点における研究、
+先行研究2は実験室分光における先行研究となっている。
+\begin{table}[h]
+ \caption{帰属数の比較}
+  \centering
+   \begin{tabular}{cccc} \hline\hline
+        & 本研究 & 先行研究 & 合計\\ \hline
+     0-0 & 45 & 150 & 195 \\ 
+     1-1 & 29 & 148 & 177\\ 
+     2-2& 75 & 71 & 146\\ 
+     3-3& 75 & 0 & 75\\ \hline
+   \end{tabular}
+  \label{table1}%ラベルをつけることにより参照できるようになります。
+\end{table}
+\begin{table}[h]
+ \caption{回転量子数の最大値の比較}
+  \centering
+   \begin{tabular}{cccc} \hline\hline
+    & 本研究 & 先行研究 & 合計\\ \hline 
+    0-0 & 49.5 & 47.5 & 53.5\\ 
+     1-1 & 49.5 & 43.5 & 45.5\\ 
+     2-2 & 49.5 & 32.5 & 38.5\\ 
+     3-3 & 30.5 & なし & 26.5\\ \hline
+   \end{tabular}
+  \label{table2}  %ラベルをつけることにより参照できるようになります。
+\end{table}
+
+
+\subsection{太陽黒点の再現}
+\subsubsection{line list}
+シミュレーションで用いたline listについて、
+図1は太陽黒点の観測スペクトルと2つの異なるline listでのシミュレーション結果の比較を示した図となっている。
+本研究で扱う波数範囲ではCaH, TiOのスペクトルが支配的であるため、line listはCaH,TiOのみを仮定して作成した。
+ここで
+黒いスペクトルのline listは先行研究に帰属がある遷移の範囲内で作成したline listである。一方で
+青いスペクトルのline listは上記に加えて本研究で帰属を行った新たな遷移、
+また先行研究には含まれていないTiOの遷移\citep{ラベル7}で帰属が付いているエネルギー状態を
+\citep{ラベル11}で与えられた分子定数を用いて作成したline listでの結果となっている。
+赤色の破線は本研究で新しく帰属を付けたCaHの(3,3)遷移の波数を示している。
+2つのline listを比較すると新しく遷移を加えたline listにおけるシミュレーションでは
+より黒点の観測スペクトルをよく再現できていることがわかる。
+よって以下ではこの新たな遷移を加えたline listを用いる。
+
+\begin{figure}[H]
+ \begin{center}
+  \includegraphics[width=8cm]{newline_ver1.png} 
+ \end{center}
+\caption{新たな遷移の寄与{上段:観測スペクトル、中段:新たな遷移を加えたline list
+でのシミュレーション、下段:先行研究の遷移のみを考慮して作成したline listでのシミュレーション。赤い破線は今回帰属をつけた3-3の遷移の波数を示している。} }
+\label{fig:sample}
+\end{figure}
+
+% またExomolなどからline listを引用し、スペクトルシミュレーション結果を比較するのことに関して
+% spectrumのline listのフォーマットはExomolのものとかなり異なるものであり、
+% 例えば強度はEinstion
+
+
+% 図　　は3500 Kにおけるline listにCaH,TiOを仮定した際のシミュレーションの結果となっていいる。
+% ここで図1の赤いスペクトルのline list 1では先行研究に帰属がある遷移の範囲内で作成したline listを用いた結果である。
+% 一方で図2の青いスペクトルのline list 2はline list 1に加えて本研究で帰属を行って新たな遷移、
+% line list 1には含まれていないTiOの遷移で作成したline listでの結果となっている。
+% 2つのline listを比較すると新しく遷移を加えたline listにおけるシミュレーションでは
+% 特に14600 $\mathrm{cm^-1}$から15000 $\mathrm{cm^-1}$の範囲において
+% 図3の実際の太陽黒点スペクトルをより良く再現できている。
+% \subsubsection{abundance}
+% 本研究では(Gaur et al. -)で用いたCaとTiのabundanceを使用している。
+% (Gaur et al. -)は太陽黒点における分子形成の計算をした先行研究である。
+% 図はそれぞれ(Gaur et al. -)、一般的な光球のCaとTiのabundanceを用いたシミュレーション結果である。
+% 我々のシミュレーションにおいて(Gaur)での値は図1の黒点スペクトルをより良く再現している。
+
+\subsubsection{最適なabundanceと温度}
+次にシミュレーションで用いたabundanceと温度に関して最も観測スペクトルとの残差平方和が小さいものを示す。
+シミュレーションで用いた大気のモデルは一般的な光球のものを用いた。
+またline listにおいて仮定したCaとTiのabundanceについては(Ca,Ti)=(6.36, 5.02)\citep{ラベル8},(6.04, 4.58)\citep{ラベル9}を用いた。
+abundanceについての違いは
+\citep{ラベル8}は観測から得られた光球のabundanceである。\citep{ラベル9}は太陽黒点における分子形成の理論計算を行っており、
+その際に用いたabundanceである。
+
+\begin{figure}[H]
+ \begin{center}
+  \includegraphics[width=8cm]{obs_vs cal_vs_res.png} 
+ \end{center}
+\caption{ 観測スペクトルとGrevess\&Sauval(1988)、4000 Kでのシミュレーション結果}
+\label{fig:sample}
+\end{figure}
+
+\section{Discussion}
+\subsection{スペクトルから黒点温度の推定}
+% 以下ではスペクトルシミュレーションから黒点温度の推定を行った結果について述べる。
+% 　は観測とシミュレーションの残差平方和をプロットした図である。
+% 我々のシミュレーションにおいてはで3500 K-4000 Kにおいて黒点スペクトルの再現性がよくなった。
+% 一方で
+% 黒点は磁場の強さによって異なる温度を持つことが知られており、一般に4400 K\citep{ラベル10}と推定されているが
+% 4400 Kに近い温度でのシミュレーシではほとんど吸収がないという結果になった。
+% このことからCaHやTiOは太陽黒点と言われている温度よりも比較的低い温度領域に存在しているのではないかと考えられる。
+% 我々のシミュレーションからの温度の推定による結果は
+
+本研究では、観測された黒点スペクトルとシミュレーションスペクトルとの比較から、黒点の有効温度を推定した。
+図Xに、各温度で計算したシミュレーションと観測の残差平方和を示す。
+図が示す通り、本研究の解析では $3500 \text{ K} \sim 4000 \text{ K}$ の範囲で残差平方和が最小となり、観測スペクトルを最もよく再現した。
+
+この結果は、一般的に黒点の平均温度として引用される約 4400 K \citep{文献名} と比較して低温である。
+実際に、一般的な黒点温度とされる 4400 K でシミュレーションを行ったところ、CaHやTiO分子による吸収線は観測と比較して著しく弱く、スペクトルの特徴を再現できなかった。
+このことは、我々が観測したCaHやTiOの強い吸収が、黒点全体の平均的な温度領域ではなく、より低温な領域に由来することを示唆している。
+したがって、本研究で対象とした黒点内には、平均温度よりも低温な分子形成領域が豊富に存在すると考えられる。
+
+\begin{figure}[H]
+ \begin{center}
+  \includegraphics[width=8cm]{TvsSSR.png} 
+ \end{center}
+\caption{異なるabundanceで温度を変化させたシミュレーション結果に対して観測スペクトルとの残差平方和を考えた結果
+。本研究ではGrevess\&Sauval(1998)のabundance、4000 Kでのシミュレーションスペクトルが最も残差が小さくなった。}
+\label{fig:sample}
+\end{figure}
+
+% \subsection{異なる温度推定方との比較}
+\subsection{CaH分子の電子遷移B-X回転温度}
+% 同様の観測データを用いたCaHのB-X遷移での回転温度の推定では4164$\mathrm{\pm}$164 Kと求められている。(Behere et al.2020, )
+黒点スペクトルに顕著に見られる分子吸収線は、その分子が存在する領域の局所的なガス温度を反映する。分子の電子遷移における回転構造は温度に強く依存するため、観測スペクトルから「回転温度」を精密に求めることができる。
+本研究で用いたものと同じ観測データセット（Kitt Peak observatory FTS）に対し、複数の研究グループが異なる分子種の回転温度を報告している。
+Behere et al. (2020) は、比較的高い温度でも存在できる水素化カルシウム（CaH）分子のスペクトルを解析し、その回転温度を $4164 \pm 164$ K と決定している 。
+一方、Sriramachandran et al. (2013)は、より低温な環境で形成される**酸化アルミニウム（AlO）**分子に着目し、その回転温度を **約 $2900$ K** と報告している 。
+これらの値は、黒点の中でも特にそれぞれの分子が豊富に存在する、異なる温度領域を直接的に反映していると考えられ、
+CaHの回転温度は我々のシミュレーションによって推定された結果と近いものである。
+
+
+
+\subsection{黒点暗部の面積を用いた推定}
+観測的な先行研究では、黒点、特に暗部の面積との関係が示されているものもある(参考文献)。
+よってここでは本研究で対象となった黒点の面積から温度の推定を試みる。
+
+
+
+本研究では、太陽黒点の白色光画像からその有効温度を推定した。
+解析は、(1) 画像処理による黒点面積の測定、(2) 統計モデルを用いた相対強度の算出、(3) プランクの法則に基づく温度への換算、という3つの段階で構成される。
+特に、測定誤差とモデルパラメータの不確かさを考慮するため、モンテカルロ・シミュレーションによる誤差評価を行った。
+
+% \subsection{画像処理による黒点面積の測定}
+
+\subsubsection{対象黒点群の同定と太陽円の検出}
+まず、解析対象の太陽全面画像から、特定の黒点群を同定するためテンプレートマッチング法を用いた。
+あらかじめ対象黒点群を切り出したテンプレート画像を用意し、観測画像全体との類似度計算（正規化相互相関 `TM\_CCOEFF\_NORMED`）を行い、最も相関の高い領域を対象黒点群の中心位置とした。
+次に、太陽像の物理的範囲を画定するため、ハフ変換（Hough Circle Transform）を適用し、太陽円の中心座標 $(x_0, y_0)$ と半径 $R$ をピクセル単位で算出した。
+
+\subsubsection{黒点領域の抽出と面積計算}
+黒点領域は、その低い輝度を特徴として抽出した。画像をHSV色空間に変換し、明度(Value)にしきい値を設けることで、黒点候補領域のバイナリマスクを生成した。
+生成されたマスクに対し、輪郭検出（Contour Detection）を行い、微小なノイズを除去した後、連結したピクセル領域を個別の黒点候補として扱った。
+テンプレートマッチングで同定した中心位置から一定半径（本研究では太陽半径の8\%）以内にある全ての黒点候補を同一グループとみなし、それらの輪郭内部のピクセル数を合計することで、見かけの面積 $A_{\text{app}}$ を算出した。
+
+\subsubsection{射影効果の補正}
+太陽球面上の黒点は、中心部から離れるほど観測者に対して傾いて見えるため、その面積は実際よりも小さく観測される（射影効果、foreshortening）。
+この効果を補正するため、黒点群の中心座標 $(x_c, y_c)$ と太陽円の中心座標 $(x_0, y_0)$ との距離 $d = \sqrt{(x_c-x_0)^2 + (y_c-y_0)^2}$ を計算した。
+太陽中心からの角距離を $\rho$ とすると、$\cos \rho$ は次式で与えられる。
+\begin{equation}
+  \cos \rho = \sqrt{1 - \left(\frac{d}{R}\right)^2}
+\end{equation}
+この $\cos \rho$ の逆数を射影係数とし、見かけの面積に乗じることで、射影効果を補正した真の面積 $A_{\text{true}}$ を推定した。
+\begin{equation}
+  A_{\text{true}} = \frac{A_{\text{app}}}{\cos \rho}
+  \label{eq:projection_correction}
+\end{equation}
+以降の温度推定には、この補正後の面積 $A_{\text{true}}$ を用いた。
+
+\subsubsection{誤差を考慮した温度推定}
+黒点温度の推定における不確かさを評価するため、モンテカルロ・シミュレーションを $N=10,000$ 回実施した。
+不確かさの要因として、以下の2点を考慮した。
+
+\begin{enumerate}
+  \item \textbf{測定誤差:} 画像解析から得られる黒点面積 $A_{\text{true}}$ および太陽半径 $R$ に含まれる測定の不確かさ。本研究では、面積の標準偏差 $\sigma_A$ を4.0ピクセル、太陽半径の標準偏差 $\sigma_R$ を1.0ピクセルと仮定し、それぞれが正規分布に従うとして乱数を生成した。
+  
+  \item \textbf{モデルパラメータの誤差:} 黒点半径から相対強度を計算する経験モデル（Mathew et al. (2007), Kiess et al. (2014)）のフィッティングパラメータに含まれる不確かさ。Mathewらのモデルについては、論文に記載された残差の標準偏差 $\sigma_{\text{resid}}$ と カイ二乗値 $\chi^2_{\text{red}}$ を用いてパラメータの共分散行列を推定した。Kiessらのモデルについては、論文記載のパラメータ誤差を用いた。
+\end{enumerate}
+
+各シミュレーション試行において、これらの不確かさを持つ値から黒点半径、相対強度を計算し、最終的にプランク関数の逆算によって温度を算出した。
+得られた $N$ 個の温度の分布から、中央値を推定温度とし、68\%（1$\sigma$相当）および95\%（2$\sigma$相当）の信頼区間を算出して誤差を評価した。
+
+
+
+用いた面積vs強度の関係式は線形・指数関係でフィッティングを行った4式(参考文献)である。
+
+黒点の相対強度 $I_{\text{rel}}$ の算出には、黒点半径 $r$ を変数とする以下の4つの経験モデルを用いた。
+Mathew et al. (2007) に基づくモデルは、半径を秒角 ($r_{\text{arcsec}}$) で表し、
+Kiess et al. (2014) に基づくモデルは、半径をメガメートル ($r_{\text{Mm}}$) で表し、それぞれ以下の式で与えられる。
+
+\begin{align}
+  I_{\text{core}} (r_{\text{arcsec}}) &= C_{\text{core}} \cdot r_{\text{arcsec}}^{\alpha_{\text{core}}} 
+    \label{eq:mathew_core} \\
+  I_{\text{mean}} (r_{\text{arcsec}}) &= C_{\text{mean}} \cdot r_{\text{arcsec}}^{\alpha_{\text{mean}}} 
+    \label{eq:mathew_mean} \\
+  I_{\text{linear}} (r_{\text{arcsec}}) &= A_{\text{core}} \cdot r_{\text{arcsec}} + B_{\text{core}} 
+    \label{eq:mathew_linear} \\
+  I_{\text{min}} (r_{\text{Mm}}) &= C_{\text{min}} \cdot r_{\text{Mm}}^{\alpha_{\text{min}}} 
+    \label{eq:kiess_min}
+\end{align}
+
+% \begin{align}
+%   I_{\text{core}} (r_{\text{arcsec}}) &= C_{\text{core}} \cdot r_{\text{arcsec}}^{\alpha_{\text{core}}} 
+%     \label{eq:mathew_core} \\
+%   I_{\text{mean}} (r_{\text{arcsec}}) &= C_{\text{mean}} \cdot r_{\text{arcsec}}^{\alpha_{\text{mean}}} 
+%     \label{eq:mathew_mean} \\
+%   I_{\text{linear}} (r_{\text{arcsec}}) &= A_{\text{core}} \cdot r_{\text{arcsec}} + B_{\text{core}} 
+%     \label{eq:mathew_linear}
+% \end{align}
+
+% また、Kiess et al. (2014) に基づくモデルは、半径をメガメートル ($r_{\text{Mm}}$) で表し、以下の式で与えられる。
+
+% \begin{align}
+%   I_{\text{min}} (r_{\text{Mm}}) &= C_{\text{min}} \cdot r_{\text{Mm}}^{\alpha_{\text{min}}} 
+%     \label{eq:kiess_min}
+% \end{align}
+
+ここで、$C, \alpha, A, B$ は各モデルのフィットパラメータである。
+
+
+% 前のセクションの数式の記述...\)
+本研究で使用した各パラメータの具体的な値を \tablename~\ref{tab:model_params} に示す。
+
+\begin{table}[h!]
+  \centering
+  \caption{黒点相対強度の計算に用いたモデルパラメータ}
+  \label{tab:model_params}
+  \begin{tabular}{lccc}
+    \hline\hline
+    モデル & パラメータ & 値 & 出典 \\
+    \hline
+    Mathew (core)   & $C_{\text{core}}$   & 1.8598   & \multirow{3}{*}{Mathew et al. (2007)} \\
+                    & $\alpha_{\text{core}}$ & -1.0679  & \\
+    \hline
+    Mathew (mean)   & $C_{\text{mean}}$   & 0.8297   & \multirow{3}{*}{Mathew et al. (2007)} \\
+                    & $\alpha_{\text{mean}}$ & -0.3052  & \\
+    \hline
+    Mathew (linear) & $A_{\text{core}}$   & -0.0552  & \multirow{3}{*}{Mathew et al. (2007)} \\
+                    & $B_{\text{core}}$   & 0.6515   & \\
+    \hline
+    Kiess (min)     & $C_{\text{min}}$    & 0.830    & \multirow{2}{*}{Kiess et al. (2014)} \\
+                    & $\alpha_{\text{min}}$  & -0.958   & \\
+    \hline
+  \end{tabular}
+\end{table}
+本研究では、式 \eqref{eq:mathew_core} から式 \eqref{eq:kiess_min} を用いて得られた相対強度から、黒点温度の推定を行った。
+算出された相対強度 $I_{\text{rel}}$ から黒点温度 $T_{\text{spot}}$ への換算は、プランクの法則に基づいて行った。
+波長 $\lambda$ における温度 $T$ の黒体からの放射輝度 $B_{\lambda}(T)$ は、以下のプランク関数で与えられる。
+
+\begin{equation}
+  B_{\lambda}(T) = \frac{2hc^2}{\lambda^5} \frac{1}{\exp\left(\frac{hc}{\lambda k_B T}\right) - 1}
+  \label{eq:planck}
+\end{equation}
+
+ここで、$h$ はプランク定数、$c$ は光速、$k_B$ はボルツマン定数である。
+まず、観測波長 $\lambda=670$ nm における静穏光球の放射輝度を、その有効温度を $T_{\text{QS}} = 5770$ K として $B_{\lambda}(T_{\text{QS}})$ を計算した。
+次に、モデルから得られた相対強度 $I_{\text{rel}}$ を用いて、黒点の放射輝度を $B_{\lambda}(T_{\text{spot}}) = I_{\text{rel}} \cdot B_{\lambda}(T_{\text{QS}})$ として求めた。
+最終的に、この $B_{\lambda}(T_{\text{spot}})$ の値から、式 \eqref{eq:planck} を $T_{\text{spot}}$ について数値的に解くことで、黒点の有効温度を算出した。
+
+
+
+本研究で対象とした黒点の面積に関しては
+スケッチ(参考文献)から面積を推定したため、得られた面積に対して
+約15％の誤差を見積もった。以下\ref{table4}においてその結果を示す。
+\begin{table}[h]
+ \caption{面積から推定された黒点暗部の温度}
+  \centering
+   \begin{tabular}{ccccc} \hline\hline
+   &暗部コア & 暗部平均 & 暗部コア & 暗部min\\  
+   &(power-law) &  & (linear) & \\ \hline
+   温度(K)&3913 & 4685 & 3703 & 3741\\ 
+    1$\sigma$ range&3787-4051 & 4658-4717 & 3467-3913 & 3663-3821\\ 
+   2$\sigma$ range &3667-4187 & 4633-4752 & 3175-4098 & 3593-3912\\ \hline
+   \end{tabular}
+  \label{table4}  %ラベルをつけることにより参照できるようになります。
+\end{table}
+また(参考文献Mattew)では暗部コアではlinearな式に比べ、power-law式が観測をよく説明する
+と述べている。
+% \cite{table3}から特に、
+% 暗部のコア、暗部の最小温度において
+% 本研究で推定した温度と近い温度になり、暗部平均の温度は比較的高くなることがわかる。
+% これに関して、
+% 本研究で用いた黒点スペクトルは分光観測により得られたものであるため、
+% 黒点領域として、暗部のコアに近くなると考えらえる。
+% また、暗部のコアは周辺領域に比べ強い磁場を持っており、温度が低い。
+% よって本研究で推定された温度が暗部コア、暗部の最小温度と近くなることは有意な結果であると考える。
+
+本研究のスペクトルシミュレーションから得られた再現性の高い温度は $3500 \text{ K} \sim 4000 \text{ K}$  であった。
+\tablename~\ref{table4} を見ると、Mathew (mean) モデルを除く3つのモデル（Mathew core, linear, Kiess min）は、3700 K から 4000 K の範囲に集中しており、**我々の主要な測定結果と非常によく一致している**。
+
+特に、Mathew et al. (2007) が観測を最もよく説明するとした power-law モデルによる推定値 $3913^{+138}_{-126}$ K は、我々の測定値の誤差範囲内に完全に収まっている。
+分光観測ではスリット光を暗部中心に通しているため、黒点全体の「平均」強度よりも、暗い「コア」や「最低」温度領域の物理状態を反映すると考えられる。面積から推定した温度が、これらコア領域に対応するモデルと良い一致を示したことは、我々の主要な測定結果の妥当性を強く支持するものである。
+
+% \subsubsection{磁場の強度を用いた推定}
+
+% =================================================================
+% "検証"という目的を明確にしたセクション
+% =================================================================
+
+% \subsection{面積-強度関係モデルを用いた温度推定による妥当性の検証1}
+
+% 本研究の主要な手法（分光観測など）から得られた温度測定の妥当性を評価するため、独立した別のアプローチとして、黒点の面積から温度を推定する検証を行った。この手法は、黒点の半径とその中心部の相対的な暗さ（強度）の間に経験的な関係が成り立つことを利用するものである (Mathew et al. 2007; Kiess et al. 2014)。
+
+% \subsubsection{面積測定と温度換算の手法}
+% まず、白色光画像から黒点の面積を算出した。テンプレートマッチング法で対象黒点群を同定後、ハフ変換で太陽円を検出し、HSV色空間でのしきい値処理によって黒点領域を抽出した。得られた見かけの面積は、太陽面上の位置に応じた射影効果を補正し、真の面積 $A_{\text{true}}$ を算出した。この面積測定の不確かさ $\sigma_A$ は、抽出のしきい値を変動させる感度分析に基づき、測定値の約XX\%と見積もった。
+
+% 次に、この面積から有効半径 $r$ を求め、先行研究で報告されている4つの経験則モデル \eqref{eq:mathew_core}～\eqref{eq:kiess_min} を用いて、静穏光球に対する相対強度 $I_{\text{rel}}$ へと変換した。
+
+% \begin{align}
+%   I_{\text{core}} (r_{\text{arcsec}}) &= C_{\text{core}} \cdot r_{\text{arcsec}}^{\alpha_{\text{core}}} 
+%     \label{eq:mathew_core} \\
+%   % ... (他3つの数式、変更なし) ...
+%   I_{\text{min}} (r_{\text{Mm}}) &= C_{\text{min}} \cdot r_{\text{Mm}}^{\alpha_{\text{min}}} 
+%     \label{eq:kiess_min}
+% \end{align}
+
+% 各モデルのパラメータは \tablename~\ref{tab:model_params} に示す先行研究の値を採用した。
+% 最終的に、得られた相対強度 $I_{\text{rel}}$ をプランクの法則 \eqref{eq:planck} に基づいて有効温度 $T_{\text{spot}}$ へと換算した。この一連の計算における誤差伝播を評価するため、$N=10,000$ 回のモンテカルロ・シミュレーションを実施し、温度の信頼区間を算出した。
+
+% % パラメータの表とプランク関数の式は、ここにまとめて配置
+% % \begin{table} ... \end{table}
+% % \begin{equation} ... \end{equation}
+
+% \subsubsection{結果と主要な測定結果との比較}
+% 上記の手法で推定した温度の統計結果を \tablename~\ref{tab:validation_temps} に示す。
+
+% \begin{table}[h!]
+%  \centering
+%  \caption{面積-強度関係モデルから推定された検証用の黒点温度}
+%  \label{tab:validation_temps}
+%  \begin{tabular}{lcccc}
+%    \hline\hline
+%    モデル & Mathew (core) & Mathew (mean) & Mathew (linear) & Kiess (min) \\
+%    単位: K & (power-law) & & (core) & \\
+%    \hline
+%    推定温度 (中央値) & 3913 & 4685 & 3703 & 3741 \\ 
+%    68\% 信頼区間 & 3787 -- 4051 & 4658 -- 4717 & 3467 -- 3913 & 3663 -- 3821 \\ 
+%    95\% 信頼区間 & 3667 -- 4187 & 4633 -- 4752 & 3175 -- 4098 & 3593 -- 3912 \\
+%    \hline
+%  \end{tabular}
+% \end{table}
+
+% 本研究の主要な手法である分光観測から得られた温度は **XXXX ± XXX K** であった。
+% \tablename~\ref{tab:validation_temps} を見ると、Mathew (mean) モデルを除く3つのモデル（Mathew core, linear, Kiess min）は、3700 K から 4000 K の範囲に集中しており、**我々の主要な測定結果と非常によく一致している**。
+
+% 特に、Mathew et al. (2007) が観測を最もよく説明するとした power-law モデルによる推定値 $3913^{+138}_{-126}$ K は、我々の測定値の誤差範囲内に完全に収まっている。
+% 分光観測ではスリット光を暗部中心に通しているため、黒点全体の「平均」強度よりも、暗い「コア」や「最低」温度領域の物理状態を反映すると考えられる。面積から推定した温度が、これらコア領域に対応するモデルと良い一致を示したことは、我々の主要な測定結果の妥当性を強く支持するものである。
+
+
+% \subsection{面積-強度関係モデルを用いた温度推定による妥当性の検証2}
+
+% 本研究の主要な手法である分光観測から得られた温度の妥当性を評価するため、独立したアプローチとして、黒点の面積から温度を推定する検証を行った。この手法は、黒点の半径とその中心部の相対的な暗さ（強度）の間に経験的な関係が成り立つことを利用するものである (Mathew et al. 2007; Kiess et al. 2014)。
+
+% \subsubsection{面積測定と温度換算の手法}
+% まず、白色光画像から対象黒点の面積を測定した。テンプレートマッチング法で対象黒点群を同定後、ハフ変換で太陽円を検出し、HSV色空間でのしきい値処理によって黒点領域を抽出した。得られた見かけの面積 $A_{\text{app}}$ は、太陽面上の位置に応じた射影効果を補正し、真の面積 $A_{\text{true}}$ を算出した \eqref{eq:projection_correction}。
+% \begin{align}
+%     \cos \rho &= \sqrt{1 - \left(\frac{d}{R}\right)^2} \\
+%     A_{\text{true}} &= \frac{A_{\text{app}}}{\cos \rho} \label{eq:projection_correction}
+% \end{align}
+% この面積測定の不確かさ $\sigma_A$ は、抽出のしきい値を変動させる感度分析に基づき、測定値の約15\%と見積もった。
+
+% 次に、この面積から有効半径 $r$ を求め、先行研究で報告されている4つの経験則モデル \eqref{eq:mathew_core}～\eqref{eq:kiess_min} を用いて、静穏光球に対する相対強度 $I_{\text{rel}}$ へと変換した。
+% \begin{align}
+%   I_{\text{core}} (r_{\text{arcsec}}) &= C_{\text{core}} \cdot r_{\text{arcsec}}^{\alpha_{\text{core}}} 
+%     \label{eq:mathew_core} \\
+%   I_{\text{mean}} (r_{\text{arcsec}}) &= C_{\text{mean}} \cdot r_{\text{arcsec}}^{\alpha_{\text{mean}}} 
+%     \label{eq:mathew_mean} \\
+%   I_{\text{linear}} (r_{\text{arcsec}}) &= A_{\text{core}} \cdot r_{\text{arcsec}} + B_{\text{core}} 
+%     \label{eq:mathew_linear} \\
+%   I_{\text{min}} (r_{\text{Mm}}) &= C_{\text{min}} \cdot r_{\text{Mm}}^{\alpha_{\text{min}}} 
+%     \label{eq:kiess_min}
+% \end{align}
+% 各モデルのパラメータは \tablename~\ref{tab:model_params} に示す先行研究の値を採用した。最終的に、得られた相対強度 $I_{\text{rel}}$ をプランクの法則 \eqref{eq:planck} に基づいて有効温度 $T_{\text{spot}}$ へと換算した。
+% \begin{equation}
+%   B_{\lambda}(T) = \frac{2hc^2}{\lambda^5} \frac{1}{\exp\left(\frac{hc}{\lambda k_B T}\right) - 1}
+%   \label{eq:planck}
+% \end{equation}
+% この一連の計算における誤差伝播を評価するため、測定誤差とモデルパラメータの不確かさを考慮した $N=10,000$ 回のモンテカルロ・シミュレーションを実施し、温度の信頼区間を算出した。
+
+% % (パラメータの表 \tablename~\ref{tab:model_params} はここに配置)
+
+% \subsubsection{結果と主要な測定結果との比較}
+% 上記の手法で推定した温度の統計結果を \tablename~\ref{tab:validation_temps} に示す。
+
+% \begin{table}[h!]
+%  \centering
+%  \caption{面積-強度関係モデルから推定された検証用の黒点温度}
+%  \label{tab:validation_temps}
+%  \begin{tabular}{lcccc}
+%    \hline\hline
+%    モデル & Mathew (core) & Mathew (mean) & Mathew (linear) & Kiess (min) \\
+%    単位: K & (power-law) & & (core) & \\
+%    \hline
+%    推定温度 (中央値) & 3913 & 4685 & 3703 & 3741 \\ 
+%    68\% 信頼区間 & 3787 -- 4051 & 4658 -- 4717 & 3467 -- 3913 & 3663 -- 3821 \\ 
+%    \hline
+%  \end{tabular}
+% \end{table}
+
+% 本研究の主要な手法である分光観測から得られた温度は **XXXX ± XXX K** であった。
+% \tablename~\ref{tab:validation_temps} に示されるように、黒点暗部のコアや最低温度に対応するモデル（Mathew core, linear, Kiess min）は、3700 K から 4000 K の範囲の温度を示し、我々の主要な測定結果と非常によく一致している。Mathew et al. (2007) が観測を最もよく説明するとした power-law モデルによる推定値 $3913^{+138}_{-126}$ K は、我々の測定値の誤差範囲内に完全に収まっている。
+
+% 分光観測ではスリット光を暗部中心に通すため、黒点全体の「平均」強度（Mathew (mean)モデル）よりも、より低温な「コア」領域の物理状態を反映すると考えられる。面積から推定した温度が、これらコア領域に対応するモデルと良い一致を示したことは、我々の主要な測定結果の妥当性を強く支持するものである。
+
+
+
+\section{Conclusion}
+本研究は、一水素化カルシウム（CaH）分子の電子遷移A-Xスペクトルシミュレーションを通じて、太陽黒点スペクトルにおける未帰属遷移の特定と、黒点スペクトルの高精度な再現を試みた。
+主な成果として、まずCaHのA-X遷移に関して、先行研究で未帰属であったA-X(3,3)遷移を新たに75本帰属することに成功した 。さらに、既存の(0,0), (1,1), (2,2)バンドにおいても、高回転量子数を持つ遷移の帰属を行った。
+これらの新たに帰属された遷移を含む精密なラインリストを用いることで、CaHおよびTiO分子が支配的な太陽黒点の観測スペクトルを、先行研究の帰属のみで構成されたラインリストを用いた場合と比較して、より精度良く再現できることを示した。
+
+スペクトルシミュレーションと観測スペクトルとの比較に基づき、
+黒点の有効温度が3500 Kから4000 Kの範囲で最もよく観測スペクトルを再現できることを推定した 。
+この推定温度は、一般的に引用される黒点の平均温度とされる約4400 Kよりも低温であり、
+CaHやTiO分子による強い吸収線が、黒点全体の平均的な温度領域ではなく、
+より低温な分子形成領域に由来することを強く示唆している。
+このスペクトルシミュレーションから推定された温度は、
+先行研究で報告されているCaH分子の回転温度（Behere et al. (2020)による4164±164 K）と近い値を示しました 。
+さらに、本研究では太陽黒点の面積を用いて
+放射伝達モデルに基づく温度の推定を行った。
+Mathew (core)モデル、Mathew (linear)モデル、Kiess (min)モデルを用いた推定値（それぞれ3913 K、3703 K、3741 K）は、
+本研究のスペクトルシミュレーションによる推定温度（3500 K～4000 K）と非常によく一致している。
+特に、Mathew et al. (2007)が観測を最もよく説明するとしたpower-lawモデルによる推定値は、
+本研究のスペクトル解析結果の範囲内に収まっており、
+主要な測定結果の妥当性を強く支持するものと考えられる。
+この一致は、分光観測が黒点全体の平均ではなく、暗い「コア」や「最低」温度領域の物理状態を反映しているという解釈とも整合している。
+これらの成果は、CaH分子の物理定数に関する新たな知見を提供するとともに 、太陽黒点の物理モデルの検証と化学組成のより深い理解に貢献するものである 。
+また、本研究で確立された手法と得られた知見は、恒星の有効温度や絶対光度、金属量の正確な決定、および近年急速に発展している系外惑星大気のモデリングの精度向上といった、
+より広範な天文学的応用への貢献が期待される。
+特に、TiO分子がホットジュピター型系外惑星で検出されていることから、
+CaH分子の存在も期待でき、
+その分光研究は系外惑星大気の検出や組成・量の推定に不可欠であると考えられる。
+
+% \subsection{Subsection}\label{ssec:21}
+
+% In the theory \citep{key-2} .......... 
+% \citet{key-5} found .......... 
+
+
+% \subsubsection{Subsubsection}\label{sssec:211}
+
+
+
+
+% \section{Section3}\label{sec:3}
+
+% Figure captions should always begin with a declarative title, followed by a brief description (see figure \ref{fig:sample}). 
+% In each table, a declarative title should be given in \verb/\tbl{ }/ or \verb/\caption{ }/. 
+% Any notes applying to the table and specific parts appear immediately below the table with symbols.   
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+% \begin{figure}
+%  \begin{center}
+%   %\includegraphics[width=8cm]{fig1.eps} 
+%  \end{center}
+% \caption{ Declarative title of figure. Give a brief description to understand the figure.  
+%  {Alt text: Line graph... } 
+% }\label{fig:sample}
+% \end{figure}
+
+% See the instraction below for "Alt text"
+% https://academic.oup.com/pasj/pages/General_Instructions#Figures%20and%20Illustrations
+
+% \begin{table}
+%   \tbl{First tabular.\footnotemark[$*$] }{%
+%   \begin{tabular}{cccc}
+%       \hline
+%       Name & Value1 & Value2 & Value3\footnotemark[$\dag$]  \\ 
+%       \hline
+%       aaa & bbb & ccc & ddd \\
+%       eee & fff & ggg & hhh \\
+%       ....\\
+%       \hline
+%     \end{tabular}}\label{tab:first}
+% \begin{tabnote}
+% \footnotemark[$*$] Brief explanation of this table.  \\ 
+% \footnotemark[$\dag$] Explanation of value 3. 
+% %\footnotemark[$\ddag$]  ... \\ 
+% %\footnotemark[$\S$]  ... \\ 
+% %\footnotemark[$\|$]  ... \\
+% %\footnotemark[$\sharp$]  ... \\  
+% %\footnotemark[$**$]  ... \\ 
+% %\footnotemark[$\dag\dag$]  ... \\ 
+% \end{tabnote}
+% \end{table}
+
+% \begin{longtable}{cccc}
+%   \caption{Sample of ``longtable.'' }\label{tab:LTsample}  
+% \hline\noalign{\vskip3pt} 
+%   Name & Value1 & Value2 & Value3\footnotemark[$*$] \\   [2pt] 
+% \hline\noalign{\vskip3pt} 
+% \endfirsthead      
+% \hline\noalign{\vskip3pt} 
+%   Name & Value1 & Value2 & Value3 \\  [2pt] 
+% \hline\noalign{\vskip3pt} 
+% \endhead
+% \hline\noalign{\vskip3pt} 
+% \endfoot
+% \hline\noalign{\vskip3pt} 
+% \multicolumn{2}{@{}l@{}}{\hbox to0pt{\parbox{160mm}{\footnotesize
+% \hangindent6pt\noindent
+% \hbox to6pt{\footnotemark[$*$]\hss}\unskip% 
+%   Brief explanation of value3. 
+% }\hss}} 
+% \endlastfoot 
+%   aaaaa & bbbbb & ccccc & ddddd \\
+%   ...... & ..... & ..... & ..... \\
+%   ...... & ..... & ..... & ..... \\
+%   ...... & ..... & ..... & ..... \\ 
+%   wwwww & xxxxx & yyyyy & zzzzz \\
+% \end{longtable}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% \section*{Supplementary data} 
+
+% The following supplementary data is available at PASJ online.
+
+% E-table 1  
+
+
+% \begin{ack}
+% Acknowledgement should be placed at end of main text.
+% (NOT after the Appendix.)
+% \end{ack}
+
+% \section*{Funding}
+%  This research was supported by ...
+
+% \section*{Data availability} 
+%  The data underlying this article are available ...  
+% % Sample Data Availability Statements 
+% % https://academic.oup.com/pages/open-research/research-data#Data%20Availability%20Statements
+
+
+% \appendix %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \section*{Case of single paragraph}
+%  No section number is necessary. Add ``*'' after \verb/\section/.
+
+% %%%% 
+% \section{Case of two or more paragraphs}
+
+%  Text of appendix
+
+% \section{Case of two or more paragraphs}
+
+%  Text of appendix
+
+
+% % Any journal's BST file (e.g., apj.bst) can be used as PASJ's BST is unavailable.    
+% % \bibliographystyle{****}
+% % \bibliography{****}
+\begin{thebibliography}{}
+% Journals(e.g. A\&A,ApJ,AJ,NMRAS,PASP ...)
+% Authors, Year, Journal, Vol#, Page# 
+\bibitem[Olmsted(1908)]{key-1}
+  Olmsted, C.M.\ 1908 , Contributions from the Solar Observatory of the Carnegie Institution of Washington,  ,21 1-4
+\bibitem[Reid et al(1997)]{key-2}
+  Reid, I. N., Gizis, J. E., Cohen, J. G, Pahre, M. A., Hogg, D. W., Cowie, L., Hu, E., Songaila, A.\ 1997, \pasp, 109, 559 
+\bibitem[Barbuy et al(1993)]{key-3}
+  Barbuy, B., Schiavon, R. P.,Gregorio-hetem, J., Singh, P.D., \& Batalha, C.\ 1993b, \aaps, 101, 409-413 
+\bibitem[Barbuy et al(2021)]{key-4}
+  Barbuy\ 2021, \apjs, 254, 34
+\bibitem[Nugroho et al(2017)]{key-5}
+ Stevanus K. Nugroho, Hajime Kawahara, Kento Masuda, Teruyuki Hirano, Takayuki Kotani, \& Akito Tajitsu.\ 2017, \aj, 154, 221  
+\bibitem[Shayesteh et al(2013)]{key-6}
+ Shayesteh, A., Ram, R.S., \&  Bernath,P. F.\ 2013, J.Mol. Spectrosc, 288, 46-51  
+\bibitem[Ram et al(2011)]{key-7}
+ Ram, R.S., Tereszchuk,K.,  Gordon,I.E., Walker,K.A. \&  Bernath, P.F.\ 2011,J.Mol. Spectrosc , 266, 20
+\bibitem[Bell et al(1979)]{key-8}
+ Bell,G.D., Herman, M.,Johns,J, W, C. \& Peck,E.R \ 1979, Physica Scripta, 609, 20
+\bibitem[Wallace et al(1999)]{key-9}
+ Wallace,L., Livingston,W.C., Bernath, P. F.\& Ram, R. S.\  An atlas of the sunspot umbral spectrum in the red and infrared from 8900 to 15,050
+ cm(-1) (6642 to 11,230 [angstroms]), revised. 1999.  
+\bibitem[Barbuy et al(2021)]{key-10}
+  Barbuy\ 2021, \apjs, 254, 34  
+% Books
+\bibitem[Aauthor \& Eauthor(2003b)]{key-41}
+  Aauthor, A., \& Euthor, E.\ 2003b, Name of Book (Tokyo: Publisher) ch.0    
+% Editorial Books
+\bibitem[Dauthor(2001)]{key-51}
+  Dauthor A.~A.\ 2001, in Name of Book, ed.\  D.~Editor (Tokyo: Publisher), 00 
+\end{thebibliography}
+
+\end{document}
+
+=== Frequently used abbreviation of journal names === 
+\aj         AJ
+\araa       ARA\&A
+\apj        ApJ
+\apjl       ApJL
+\apjs       ApJS 
+\apss       Ap\&SS
+\aap        A\&A
+\aapr       A\&AR
+\aaps       A\&AS 
+\baas       BAAS
+\icarus     ICARUS 
+\mnras      MNRAS 
+\prd        Phys.\ Rev.\ D 
+\prl        Phys.\ Rev.\ Lett.
+\pasp       PASP
+\pasj       PASJ 
+\solphys    Sol.\ Phys. 
+\ssr        Space\ Sci.\ Rev. 
+\nat        Nature
+\iaucirc    IAU\ Circ. 
+\gca        Geochim.\ Cosmochim.\ Acta 
+\jgr        J.\ Geophys.\ Res.  
+\nphysa     Nucl.\ Phys.\ A 
+\procspie   Proc.\ SPIE
+\aip        AIP Conf.\ Proc.
+\asp        ASP Conf.\ Ser. 
+=====================================================

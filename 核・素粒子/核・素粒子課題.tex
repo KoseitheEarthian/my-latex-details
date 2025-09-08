@@ -1,0 +1,45 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+
+% 数式
+\usepackage{amsmath,amsfonts}
+\usepackage{bm}
+% 画像
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{here} %画像の表示位置調整用
+\usepackage{type1cm}
+
+%A4: 21.0 x 29.7cm
+
+
+\begin{document}
+
+\title{核・素粒子第15回課題}
+\author{}
+\date{\today}
+\maketitle
+\section{問1}
+TOV方程式を書き下し。非相対論的極限でどうなるか示す\\
+TOV方程式(一般相対論を考慮した静水圧平衡の式)は
+\begin{equation}
+  \frac{dP(r)}{dr}=-\frac{G}{r^2}\Bigl(\rho(r)+\frac{P(r)}{c^2}\Bigr)
+  \Bigl(m(r)+4\pi r^3\frac{P(r)}{c^2}\Bigr)\Bigl(1-\frac{2Gm(r)}{c^2r}\Bigr)^{-1}
+\end{equation}
+と表せる。ここで$\mathrm{P(r),\rho(r),m(r),c,G}$はそれぞれ
+圧力、質量密度、質量、光速、万有引力定数である。
+ここで非相対論的極限を考えると、
+(1)式の右辺の3つの括弧内の第2項はそれぞれ無視できるので、
+\begin{equation}
+  \frac{P(r)}{dr}=-\frac{G}{r^2}\rho(m)m(r)
+\end{equation}
+となり、ニュートン力学の静水圧平衡の式に帰着する。
+
+\section{問2}
+原子核の状態方程式を選別する上で有用な中性子星の観測を二つ挙げる。\\
+原子核の状態方程式を選別するためには、質量-半径の関係を観測によって
+求める必要があり、そのために
+有用な中性子星の観測として
+連星軌道の観測、中性子星連星合体の重力波波形の観測が挙げられる。
+
+\end{document}

@@ -1,0 +1,55 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+
+% 数式
+\usepackage{amsmath,amsfonts}
+\usepackage{bm}
+% 画像
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{here} %画像の表示位置調整用
+\usepackage{type1cm}
+\usepackage{physics}
+%A4: 21.0 x 29.7cm
+
+
+\begin{document}
+
+\title{量子力学Cレポート}
+\author{12140105 宇佐美　昂成}
+\date{\today}
+\maketitle
+\section{問1}
+ボーア・ゾーンマーフェルトの量子条件を使って
+1次元調和振動子のエネルギー固有値を求める。\\
+　1次元調和振動子のハミルトニアンは
+\begin{equation}
+  H=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+\frac{1}{2}m\omega^2x^2
+\end{equation}
+で与えられる。
+離散的エネルギー固有値を$\mathrm{E_n}$としたとき、
+局所的な運動量は
+\begin{equation}
+  p(x)=\sqrt{2m(E_n-V(x))}=\sqrt{2m(E_n-\frac{1}{2}m\omega^2x^2)}\nonumber
+\end{equation}
+で表され、p(x)=0となるxが
+$\mathrm{a=-(\frac{2E_n}{m\omega^2})^{\frac{1}{2}},
+b=(\frac{2E_n}{m\omega^2})^{\frac{1}{2}}}$
+となり、
+p(x)についてxをaからbまで積分するが、ここで
+$\mathrm{x=(\frac{2E_n}{m\omega^2})^{\frac{1}{2}}y}$
+と変数変換を行うと、$\mathrm{p(x)=(2mE_n)^\frac{1}{2}(1-y^2)^{\frac{1}{2}}}$から
+\begin{eqnarray}
+  \int_{a}^{b}p(x)dx&=&\frac{2E_n}{\omega}\int_{-1}^{1}(1-y^2)^{\frac{1}{2}}dy\nonumber\\
+                    &=&\frac{\pi E_n}{\omega}
+\end{eqnarray}
+が得られ、ボーア・ゾーンマーフェルトの量子条件より
+\begin{equation}
+  \frac{\pi E_n}{\omega}=(n+\frac{1}{2})\pi\hbar\nonumber
+\end{equation}
+すなわち、エネルギー固有値として
+\begin{equation}
+  E_n=(n+\frac{1}{2})\hbar\omega
+\end{equation}
+が求まる。
+\end{document}

@@ -1,0 +1,1015 @@
+ \documentclass[a4paper,11pt]{ltjsarticle}
+ 
+ 
+ % 数式
+ \usepackage{amsmath,amsfonts}
+ \usepackage{bm}
+ % 画像
+ \usepackage{graphics}
+ \usepackage{graphicx}
+ \usepackage{here} %画像の表示位置調整用
+ \usepackage{type1cm}
+ \usepackage{float}
+\usepackage{wrapfig}
+%table
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{subcaption} 
+%pdfの挿入
+\usepackage{pdfpages}
+\usepackage{textpos}
+%A4: 21.0 x 29.7cm
+ %A4: 21.0 x 29.7cm
+\usepackage{cite}
+\usepackage{url}
+\usepackage{hyperref}
+
+\begin{document}
+ 
+ \title{太陽黒点におけるCaHのA-Xの振動励起状態の研究\\および電子励起状態のマイクロ波分光}
+ \author{宇佐美昂成\\   Kosei the Earthian}
+ \date{\today}
+ \maketitle
+ \newpage
+
+ \tableofcontents
+ \clearpage
+ \part{太陽黒点におけるCaHのA-Xの振動励起状態の研究}
+ \section{序論}
+ \subsection{研究背景}
+ 一水素化カルシウム（CaH）は太陽黒点やM型矮星などの低温度の恒星\cite{Olmsted1908} \cite{Reid1997}
+ といった天体の可視光領域のスペクトルで観測されている。
+ CaHは恒星のHR図上での位置（有効温度・絶対光度）を決定することに利用される\cite{Barbuy1993}ほか、
+ 近年では系外惑星大気の検出やその組成・量の推定のためにCaH等の分子を含む大気モデルの構築\cite{Gharib-Nezhad2021}も行われている。
+ このようにCaHは天文学的な研究で重要な分子である。
+ CaH分子におけるline listの精密化といった分光研究は恒星の温度や光度、
+ 金属量の存在量の正確な決定や、ここ四半世紀で急速に発展している系外惑星大気のモデリングの正確性改善に不可欠であると考えられる。\\
+　またCaHの電子励起状態$\mathrm{B^2\Sigma ^+}$は他の電子励起状態との相互作用によってダブルミニマム(二重井戸のような)ポテンシャル曲線を
+持つことが知られている。
+電子励起状態$\mathrm{B^2\Sigma ^+}$以外にも様々な先行研究が行われており、\cite{SHAYESTEH201346,RAM201186,GDBell1979}(v=4は富山大学での測定のものを用いた。)
+分光学においてもCaH分子はとても興味深い分子である。
+我々、富山大学においても電子状態$\mathrm{A^2\Pi,B^2\Sigma ^+,D^2\Sigma ^+,I^2\Delta}$に関する研究が行われている。
+富山大学ではCaHの回転構造まで分離した電子遷移の分光測定を精力的に実施してきた。
+このデータを活用した、可視光や紫外の天文観測への応用が期待される。
+これまでにKitt-Peakの太陽黒点観測\cite{Wallace1999AnAO}ではCaHのA-X(0,0), (1, 1), (2,2)のスペクトル線が報告されているが、
+温度を考慮すると(3,3)や(4,4)の観測の可能性も考えられる。
+本学ではA-X (4,0)の遷移を測定しており(今後論文も投稿される予定である。)、(4,4)バンドも含めたの観測結果の解析を可能にすることである。
+
+
+\subsection{研究目的}
+そこで、本研究では
+$\mathrm{A^2\Pi}$(v =0-3)と$\mathrm{X^2\Sigma ^{+}}$(v =0-4)\cite{SHAYESTEH201346}の先行研究も含めたシミュレーションを行い、
+太陽黒点におけるCaHの電子遷移A-Xのスペクトルの再現と、これまでに黒点で帰属されていない(3,3)や(4,4)の遷移と
+先行研究で帰属付けがされていない(0,0),(1,1),(2,2)の回転量子数の高い遷移
+を帰属することを目的として研究を実施している。実験室分光のデータは回転量子数Jの範囲が比較的低いが、
+太陽黒点での同定ができれば、実験室分光のデータとあわせて解析することが期待できる。また上でも述べた通り、
+line listの改良を行うことは天文学において系外惑星大気モデルの正確性改善などに繋がると考えられる。
+以下では本研究において帰属付けを行ったCaH分子の電子状態$\mathrm{A^2\Pi}$と$\mathrm{X^2\Sigma ^{+}}$
+のポテンシャル曲線を示す。\cite{SHAYESTEH2017345}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\linewidth,height=9.5cm]{potential of A-X.png}
+  \caption{電子状態$\mathrm{A^2\Pi}$と$\mathrm{X^2\Sigma ^{+}}$のポテンシャル曲線\cite{SHAYESTEH2017345}}
+  \label{fig:sample}
+\end{figure}
+
+\newpage
+\section{理論とシミュレーション}
+\subsection{スペクトルの強度}
+スペクトルの強度について、観測される吸収スペクトルの強度$I$は
+Beer-Lambert則を用いて
+\begin{equation}
+  I=I_0 e^{-\sigma (N_0-N_1)l} 
+\end{equation}
+と表される\cite{bernath2016spectra}。(1)式において$\sigma$は2つの状態間の吸収係数(吸収断面積)である。
+また、$l$,$N_0,N_1$はそれぞれ光路長、下の状態の分子密度、上の状態の分子密度を表している。
+($I_0$は吸収がない時の強度)
+また(1)式は各状態においてエネルギー縮退は考慮されていない。よって、縮退を考慮した場合、
+下、上の状態の回転量子数$J'',J'$と縮重度$g_i=2J_i+1$(状態iの縮重度)を用いて
+(1)式は
+\begin{equation}
+  I=I_0 e^{-\sigma (N_0-N_1\frac{2J'+1}{2J''+1})l}
+\end{equation}
+となる。
+上の(1),(2)式をみると、吸収スペクトルの強度は吸収係数、光路長、分子量(分子密度)に依存していることがわかる。
+また(引用から)
+吸収係数$\sigma$は状態J''から状態J'への発光の遷移双極子モーメント
+$S_{J''\rightarrow J'}(\mathrm{C^2 m^2)}$に比例することがわかっている。
+さらに、$S_{J''\rightarrow J'}$は状態J''から状態J'への遷移に関する
+アインシュタインA係数$A_{J''\rightarrow J'}$を用いて、
+\begin{equation}
+  S_{J''\rightarrow J'}=\frac{3\varepsilon_0 hc^3(2J''+1)}{16\pi^3 \nu^3}A_{J''\rightarrow J'}
+\end{equation}
+と表せる。\cite{bernath2016spectra}ここで$\varepsilon_0,h,c,\nu$はそれぞれ真空の誘電率(F/m)、プランク定数(J・s)、
+光速(m/s)、遷移周波数(Hz)である。よって(3)式は$\tilde{\nu}(cm^{-1})$を用いて
+\begin{equation}
+  S_{J''\rightarrow J'}=\frac{3\varepsilon_0 h(2J''+1)}{16\pi^3 \tilde{\nu}^3\times10^6}A_{J''\rightarrow J'}
+\end{equation}
+と書き換えられる。
+また太陽黒点からのスペクトルにおいて、光路長は一定であると考えると、
+相対的な強度に関連するのは吸収係数と各エネルギー準位における分子量になることがわかる。
+
+\subsection{シミュレーションソフト}
+\subsubsection{pgopher}
+帰属付けにおいてはシミュレーションソフト、
+pgopherを用いた。pgopherは分光学の分野において使用されるシミュレーションソフトで、
+分子定数をパラメータとして代入することでスペクトルを出力する。pgopherに代入する遷移の強度に関しては
+遷移双極子モーメントのルートを取ったものであるため、先行研究の量子化学計算で得られた
+アインシュタインA係数と(4)式を用いて得られた
+$\mathrm{S_{J''\rightarrow J'}}$のルートを取ったものを用いる。
+
+CaH分子の電子遷移の強度においては上で述べたことや(4)式からわかるように強度はボルツマン因子や
+アインシュタインA係数に依存する。
+すなわちpgopherは分子量や光路長などの強度に関わる他のパラメータや
+太陽黒点下における他の分子などの考慮は含んでいない一方で、ボルツマン因子とアインシュタインA係数
+を考慮した吸収係数が出力される。
+表1は状態iの振動準位を$v_i$とした際に
+シミュレーションで用いたCaH分子のv''からv'への遷移についてのアインシュタインA係数\cite{SHAYESTEH2017345}と実際に代入した
+$\sqrt{S_{J''\rightarrow J'}}$である。
+また表2はCaH分子の電子基底状態$X^2\Sigma ^{+}$における各振動準位の振動準位v''=0
+を1とした際のボルツマン因子の比である。
+これらから
+振動準位の変化$\Delta v=0$の遷移のスペクトルの強度が
+比較的強くなることがわかる。例えば、基底状態の振動量子数をv'',励起状態の振動量子数をv'とした際に
+$v''\rightarrow v'$が$0\rightarrow 0,1\rightarrow 1$
+といった遷移である。
+pgopherでは電子遷移のスペクトルを回転構造まで分離したスペクトルとして出力される。
+図2における色分けは各振動ごとの遷移であり、各スペクトルの振動準位、遷移前の基底状態の回転量子数、
+回転量子数の変化(P,Q,R)、遷移に伴う他の量子数(スピン軌道相互作用、$\mathrm{\lambda}$タイプダブリング)
+の変化まで出力される。
+pgopherによるスペクトルは赤、黄、緑、青、紫、黒がそれぞれ
+0-0,1-1,2-2,3-3,4-4,全体の遷移のスペクトルとなっている。
+
+\begin{table}[H]
+\centering
+  \begin{tabular}{|c|c|c|c|c|c|}
+      \hline
+       & A係数($s^{-1}$) & $\mathrm{\sqrt{S_{J''\rightarrow J'}}}$ & & A係数($s^{-1}$) & $\mathrm{\sqrt{S_{J''\rightarrow J'}}}$ \\ \hline
+      0-0 & 2.41E+7 & 5.0543 &3-0 & 4.59E+2 & 0.0342 \\ \hline
+      0-1 & 2.81E+5 & 0.4807 & 3-1 & 3.55E+4 & 0.2465 \\ \hline
+      0-2 & 1.19E+3 & 0.0279 & 3-2 & 1.15E+6 & 1.2448 \\ \hline
+      0-3 & 9.44E+1 & 0.0071 & 3-3 & 2.08E+7 & 4.6530 \\ \hline
+      0-4 & 4.01E+1 & 0.0042 & 3-4 & 8.52E+5 & 0.8383 \\ \hline
+      1-0 & 4.26E+5 & 0.7711 & 4-0 & 3.53E+1 & 0.0112 \\ \hline
+      1-1 & 2.29E+7 & 4.9091 & 4-1 & 1.22E+3 & 0.0546 \\ \hline
+      1-2 & 4.94E+5 & 0.6371 & 4-2 & 7.25E+4 & 0.3579 \\ \hline
+      1-3 & 4.38E+3 & 0.0537 & 4-3 & 1.41E+6 & 1.3707 \\ \hline
+      1-4 & 6.84 & 0.0019 & 4-4 & 1.98E+7 & 4.5239 \\ \hline
+      2-0 & 1.11E+4 & 0.1441 &\multicolumn{3}{c}{} \\ 
+      \cline{1-3}
+      2-1 & 8.23E+5 & 1.0627&\multicolumn{3}{c}{} \\ 
+      \cline{1-3}
+      2-2 & 2.17E+7 & 4.7666&\multicolumn{3}{c}{} \\ 
+      \cline{1-3}
+      2-3 & 6.82E+5 & 0.7492&\multicolumn{3}{c}{} \\ 
+      \cline{1-3}
+      2-4 & 5.55E+3 & 0.0607&\multicolumn{3}{c}{} \\ 
+      \cline{1-3}
+  \end{tabular}
+  \caption{強度に関連するパラメータ\cite{SHAYESTEH2017345}}
+  \label{tab:sample_table}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{ccc}
+      \toprule
+      v'' & ボルツマン因子の比  \\ \midrule
+      0 & 1  \\ % 空白セルでも乱れない
+      1& 0.597 \\
+      2& 0.362 \\
+      3& 0.223\\
+      4 & 0.139 \\ \bottomrule
+  \end{tabular}
+  \caption{3500Kにおける基底状態を1とした際のボルツマン因子の比}
+\end{table}
+
+
+以下の図2では、先行研究と本学で得られた分子定数\cite{SHAYESTEH2017345}を用いて、3500 KでのCaH分子の電子遷移スペクトル
+のシミュレーションを示す。波数範囲は14000 $\mathrm{cm^{-1}}$から15000 $\mathrm{cm^{-1}}$とした。
+シミュレーションのスペクトルからも上で述べたように遷移の強度が
+アインシュタインA係数とボルツマン因子に依存していることから振動準位の低い
+遷移の強度が比較的強くなることがわかる。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\linewidth,height=9.5cm]{pgopher14000-15000.pdf}
+  \caption{CaHの電子遷移スペクトル by pgopher}
+  \label{fig:sample}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\linewidth,height=9.5cm]{spectrum14000-15000.png}
+  \caption{CaHの電子遷移スペクトル by spectrum}
+  \label{fig:sample}
+\end{figure}
+
+\subsubsection{spectrum}
+本研究では太陽黒点におけるCaHの電子遷移スペクトルの再現に関して、
+シミュレーションソフトとしてspectrumを用いた。spectrumの特徴としては、
+line list,大気の条件を指定することでそのline listに含まれている分子の吸収スペクトルを出力するソフトである。
+ここで大気の条件には温度、表面重力、太陽と比較した場合の金属量などのパラメータが含まれている。
+さらに、対象とする天体に含まれる原子の量も指定することが可能である。(分子の量も指定できるというフォーマットではあるが、
+実際に行ったシミュレーションではその結果は反映されない。)
+図3はline listをCaH分子のみとした場合のスペクトルのシミュレーションを示している。
+ここで大気の条件は温度が3500 K、表面重力log4.5、太陽との金属量比が0である。
+波数範囲はpgopherと同様に14000 $\mathrm{cm^{-1}}$から15000 $\mathrm{cm^{-1}}$である。
+spectrumでは指定した横軸(波長だが図では出力後に波数に変換)範囲でのスペクトルを上で述べたような考慮を含んで出力が可能な一方で、
+各遷移スペクトルの詳細な情報は出力には含まれていない。
+
+
+ \newpage
+\section{研究方法}
+以下の図4は実際に観測された太陽黒点のスペクトルである。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\linewidth,height=10cm]{sunspot-obs.png}
+  \caption{太陽黒点の観測スペクトル\cite{Wallace1999AnAO}}
+  \label{fig:sample}
+\end{figure}
+
+\subsection{シミュレーションと観測スペクトルの比較}
+本研究ではシミュレーションのスペクトルと実際に太陽黒点において
+観測されたスペクトルとを比較することで、太陽黒点におけるCaH分子の新たな遷移の帰属を行う.
+扱う波数範囲は14400 $\mathrm{cm^{-1}}$から14900 $\mathrm{cm^{-1}}$である。
+
+
+
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\linewidth,height=8cm]{huhuhu1.png}
+  \caption{太陽黒点スペクトル　拡大図\\
+  縦軸：透過率　横軸：波数($\mathrm{cm^{-1}}$)}
+  \label{fig:sample}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\linewidth,height=8cm]{huhuhu2.png}
+  \caption{シミュレーション　拡大図\cite{Wallace1999AnAO}\\
+  縦軸：相対強度　横軸：波数($\mathrm{cm^{-1}}$)}
+  \label{fig:sample}
+\end{figure}
+図5,6はそれぞれ実際の太陽黒点のスペクトルと、pgopherによるシミュレーションの結果である。
+波数の範囲が14598$\mathrm{cm^{-1}}$から14627$\mathrm{cm^{-1}}$のものを比較することができる。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\linewidth,height=10cm]{huhuhu3.png}
+  \caption{観測値とシミュレーションの比較図}
+  \label{fig:sample}
+\end{figure}
+図7は図5,6をさらに拡大した図である。
+図7の上図は太陽黒点のスペクトルの縦軸の透過率のlogを取ったもので上図で示されている
+0-0,1-1は既に帰属が付いている遷移である。
+下図はpgopherでのシミュレーションである。
+
+実際に帰属をつけた方法としては、図7のように上図の既に帰属がついている遷移を下図のpgopherによって
+再現できていることを確認し、図7の赤枠で囲まれた3-3,2-2のような
+未帰属の遷移に帰属をつけていくという手順である。
+帰属を付けた遷移において、本研究で扱う遷移は上で述べたような
+比較的強度が強い振動準位の変化$\mathrm{\Delta v=0}$の遷移である。
+また、spectrumを用いたCaHの遷移スペクトルのシミュレーションから
+太陽黒点温度の推定を行う。
+\newpage
+\section{結果}
+本研究においては、
+14400 $\mathrm{cm^{-1}}$から14900 $\mathrm{cm^{-1}}$の範囲で帰属付けを行った。
+各遷移に関しては付録に掲載する。
+\begin{table}[h]
+  \centering
+  \centering
+      \caption{帰属遷移の本数と回転量子数の最大値}
+      \label{tab:lefttable}
+      \begin{tabular}{ccccccc}
+      % ここに表の中身を書く
+      \toprule
+         & 本研究 & 先行研究*$^1$ &合計&本研究 &先行研究*$^1$& 先行研究*$^2$\\ 
+         &  & (太陽黒点観測) &　&　　 & (太陽黒点観測)& (実験室分光)\\ \midrule 
+      0-0 & 45 &150 &195&49.5&47.5&53.5\\ \midrule 
+      1-1 & 29 &148 &177&49.5& 43.5& 45.5\\ \midrule 
+      2-2 & 75 &71 &146&49.5& 32.5& 38.5\\ \midrule 
+      3-3 & 75 &0  &75&30.5& なし& 26.5 \\ \midrule 
+      4-4 & 検討中 & 0& 検討中&検討中& なし& なし\\ \bottomrule
+      \end{tabular}
+\end{table}\\
+*$^1$・・・太陽黒点における先行研究のもの\cite{Wallace1999AnAO}\\
+*$^2$・・・実験室分光による先行研究のもの\cite{SHAYESTEH201346}
+\subsection{新たな遷移の帰属}
+本研究において新たに帰属が付けられた遷移の本数を表3に示す。
+太陽黒点スペクトルにおける先行研究\cite{Wallace1999AnAO}では0-0,1-1,2-2の遷移においての帰属が既に付けられており、
+本研究では先行研究では帰属が付けられていない回転量子数の大きい遷移や小さい遷移を
+扱った。そして新たに3-3,4-4の遷移の帰属も行っている。
+\subsection{回転量子数} 
+また表3には太陽黒点における先行研究*$^1$\cite{Wallace1999AnAO}、
+実験室分光における先行研究*$^2$\cite{SHAYESTEH201346}によるCaH電子遷移の回転量子数の最大値と
+本研究における回転量子数の最大値の比較を示す。先行研究*$^2$では実験条件として
+$T\sim 1000K$で行われており、
+太陽黒点の温度は4000 K$\sim$5500 Kと言われている。\cite{CiteDrive2022}
+よって太陽黒点において比較的回転量子数の高い状態が見られることは
+納得できる結果である。
+%ここに回転量子数による遷移の強度について書く
+
+\newpage
+\section{解析}
+
+
+\subsection{帰属のobs-calc}
+以下では帰属を付けた遷移の精度について議論を行う。
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=1.0\linewidth,height=.7\linewidth]{o-c0-0.png}
+\end{center}
+\caption{0-0のobs-calcの相関}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=1.0\linewidth,height=.7\linewidth]{o-c1-1.png}
+\end{center}
+\caption{1-1のobs-calcの相関}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=1.0\linewidth,height=.7\linewidth]{o-c2-2.png}
+\end{center}
+\caption{2-2のobs-calcの相関}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=1.0\linewidth,height=.7\linewidth]{o-c3-3.png}
+\end{center}
+\caption{3-3のobs-calcの相関}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.5\linewidth,height=6cm]{o-c of refer.png}
+  \caption{先行研究\cite{1976A&AS...24..111B}の帰属がされている0-0遷移のo-c}
+  \label{fig:sample}
+\end{figure}
+図8-11は本研究で帰属をつけた遷移のobs-calcの相関であり
+図12は先行研究で既に帰属\cite{1976A&AS...24..111B}が付いている0-0の遷移のobs-calcの相関である。
+各obs-calc相関の平均値と標準偏差を以下の表で示す。
+\begin{table}[H]
+  \centering
+  \caption{帰属遷移のばらつき}
+  \begin{tabular}{ccc}
+  % ここに表の中身を書く
+  \toprule
+     & 平均($\mathrm{cm^{-1}}$) & 標準偏差($\mathrm{cm^{-1}}$) \\ \midrule
+  先行研究 & -0.0248 & 0.0667\\ \midrule   
+  0-0 & -0.0259 & 0.0833\\ \midrule 
+  1-1 & -0.0216 & 0.0639\\ \midrule 
+  2-2 & -0.0253 & 0.0691\\ \midrule 
+  3-3 & -0.0181 & 0.0718\\ \bottomrule
+  \end{tabular}
+\end{table}
+表5から、本研究においてobs-calcの分散が先行研究と同程度であることがわかる。
+すなわち太陽黒点における新たな遷移の帰属は良い精度で行われていると考えられる。
+ここで
+先行研究と各振動準位の遷移の標準偏差の精度について考える。
+表5から各振動準位ごとの平均は負の値になり、帰属を付けた全遷移についての
+平均は-0.0229である。
+ここから、全体的にobs-calcが負の値となっており、
+観測値の遷移周波数が理論値に比べ、小さな値となっている。
+これについてはドップラーシフトの効果が考えられる。
+\begin{equation}
+  \tilde{\nu'}=(1+\frac{v}{c})\tilde{\nu}
+\end{equation}
+(5)式\cite{quantumchemicalcalculation}を用いると、
+太陽の自転を考慮した際の
+太陽の視線速度は最大で$\mathrm{\pm 2km/s}$であるので
+最大でおおよそ$\mathrm{\pm0.1cm^{-1}}$のシフトが生じる。
+よってobs-calcが自転を考慮した際のドップラーシフトの範囲内の値を持つことから、
+観測スペクトルは全体としてレッドシフト(波長が長くなる方向にドップラーシフト)している
+ことが考えれる。
+一方で、
+全遷移を含めた標準偏差は0.0715となり、
+帰属を付けた遷移のobd-calcの分布を考えると
+平均値+$\mathrm{\pm} 3\sigma$を用いて
+-0.0944$\sim$0.0486の範囲に分布すると考えられる。
+これは散らばりとしては大きくobs-calcが正の値を持つものも存在することを意味する。
+よってドップラーシフトについて考えるには
+より多くの帰属データと飛び値を外すなどの操作が必要になると考える。
+
+
+
+\subsection{太陽黒点スペクトルの再現}
+\subsubsection{太陽黒点における分子の存在量}
+上で述べたようにspctrumでは分子の存在量が指定しても反映されないが
+原子の存在量を変えることで分子の存在量も変わるため原子の存在量で太陽黒点における物量を調節する。
+(spectrumのマニュアルによると、スペクトル計算の際に非線形の平衡方程式が計算されている)
+
+
+
+spectrumでシミュレーションする際、
+spectrumのデフォルトの原子の存在量は太陽光球のもの\cite{1996ASPC...99..117G}
+になっている。
+太陽黒点における原子の存在量はGaur,V.P.ら(1973)\cite{1973BAICz..24..138G}によるものを用いた。
+原子量における先行研究によると太陽黒点では太陽光球に比べ、水素原子(H)の存在量に対する
+カルシウム(Ca)とチタン(Ti)の存在量が小さくなっている。
+
+
+\subsubsection{シミュレーション}
+以下では、CaH分子の電子遷移スペクトルを用いて
+太陽黒点スペクトルの再現、黒点の温度の推定について述べる。
+シミュレーションソフトを用いて図4の太陽黒点スペクトルの再現を試みた。
+図3はspectrumでCaH分子のみを考慮した場合のシミュレーションである。
+先行研究において、実際のスペクトルにはCaHだけでなくTiOも含まれているため
+CaHとTiOを考慮したシミュレーションを行った。
+
+先ず、先行研究\cite{Wallace1999AnAO},本研究で帰属が付いた遷移を含むline listでの
+spectrumによるシミュレーションの比較図を示す。
+以下、先行研究、本研究より作成したline listをそれぞれline list①、line list②と記載する。
+line listの違いについては、line list①では
+回転量子数の最大値が表3のようになるため、
+line list作成時に回転量子数の上限値を表3の6列目の値に設定した。
+またTiOに関して同様な操作でline listを作成した。
+一方でline list②では回転量子数の上限値を100として作成した。
+加えて、電子遷移の際に考慮する振動準位について
+line list①では
+CaHの
+$\mathrm{A^2\Pi}$(v =0-2)と$\mathrm{X^2\Sigma ^{+}}$(v =0-2)
+TiOの
+$\mathrm{A^3\Phi}$(v =0-3)と$\mathrm{X^3\Delta}$(v =0-2)
+を含んだものになっている。
+一方で
+line list②ではCaH$\mathrm{A^2\Pi}$(v =3,4)と$\mathrm{X^2\Sigma ^{+}}$(v =3,4)
+TiOの
+$\mathrm{A^3\Phi}$(v =0-3)と$\mathrm{X^3\Delta}$(v =0-2)
+を考慮して作成した。
+
+\begin{figure}[H]
+  \begin{center}
+  \begin{tabular}{c}
+  \begin{minipage}{0.5\hsize}
+  \begin{center}
+  \includegraphics[width=1.0\linewidth,height=.65\linewidth]{CaH&TiO3500-limitedbyspectrum.png}
+  \end{center}
+  \caption{line list①でのシミュレーション(3500K)}
+  \label{}
+  \end{minipage}
+  \begin{minipage}{0.5\hsize}
+  \begin{center}
+  \includegraphics[width=1.0\linewidth,height=.65\linewidth]{CaH&TiO3500byspectrum.png}
+  \end{center}
+  \caption{line list②でのシミュレーション(3500K)}
+  \label{}
+  \end{minipage}
+  \end{tabular}
+  \end{center}
+\end{figure}
+
+\begin{figure}[H]
+  \begin{center}
+  \begin{tabular}{c}
+  \begin{minipage}{0.5\hsize}
+  \begin{center}
+  \includegraphics[width=1.0\linewidth,height=.65\linewidth]{CaH&TiO3750-limitbyspectrum.png}
+  \end{center}
+  \caption{line list①でのシミュレーション(3750K)}
+  \label{}
+  \end{minipage}
+  \begin{minipage}{0.5\hsize}
+  \begin{center}
+  \includegraphics[width=1.0\linewidth,height=.65\linewidth]{CaH&TiO3750byspectrum.png}
+  \end{center}
+  \caption{line list②でのシミュレーション(3750K)}
+  \label{}
+  \end{minipage}
+  \end{tabular}
+  \end{center}
+\end{figure}
+上の比較図を見ると全体としての概形に大きな違いは見られないが、
+line list②を用いたシミュレーションが
+14600$\mathrm{cm^{-1}}$から15000$\mathrm{cm^{-1}}$
+にかけて図4の太陽黒点スペクトルに近いスペクトル強度を持つことがわかる。
+
+以下ではline list②を用いて
+観測時の太陽黒点温度の推定を試みた結果を示す。
+ここでシミュレーションを行った大気の条件は表面重力がlog4.5、太陽との金属比が0として
+温度を変化させた結果を以下に示す。波数範囲は14000$\mathrm{cm^{-1}}$から15000$\mathrm{cm^{-1}}$である。
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=1.0\linewidth,height=.65\linewidth]{CaH&TiO3500byspectrum.png}
+\end{center}
+\caption{3500K}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=1.0\linewidth,height=.65\linewidth]{CaH&TiO3750byspectrum.png}
+\end{center}
+\caption{3750K}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=1.0\linewidth,height=.65\linewidth]{CaH&TiO4000byspectrum.png}
+\end{center}
+\caption{4000K}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=1.0\linewidth,height=.65\linewidth]{CaH&TiO4250byspectrum.png}
+\end{center}
+\caption{4250K}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=1.0\linewidth,height=.65\linewidth]{CaH&TiO4500byspectrum.png}
+\end{center}
+\caption{4500K}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=1.0\linewidth,height=.65\linewidth]{sunspot-obs.png}
+\end{center}
+\caption{太陽黒点観測スペクトル}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+図18から22はシミュレーションを行った範囲における太陽黒点の観測スペクトルになっている。
+実測値とシミュレーションを比較すると、
+3500Kから3750Kにおいて太陽黒点スペクトルと似た概形のスペクトルになることがわかる。
+また温度に伴ったCaH分子とTiO分子のスペクトルのシミュレーションから
+実際に観測されたスペクトルを放つ分子は3500～3750K付近に存在していたのではないかと
+考えられる。
+実際の太陽黒点は4500K程度\cite{CiteDrive2022}と言われているため観測時、
+これらの分子は黒点の大気上層の存在したと予想される。
+
+さらに本研究で扱った波数範囲では他の原子も含まれるため、
+今後他の原子の考慮も入れることで太陽黒点スペクトルをよりよく再現できると考えられる。
+以下現在議論中である原子を含めたシミュレーションの結果を示す。
+原子を入れたline listを用いると黒点スペクトルでは見られない強いスペクトルが
+現れる。これについてはTi原子によって温度の推定をし、
+原子と分子で異なる温度領域に存在しているのではないかと考えている。
+%横に3枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.33\hsize}
+\begin{center}
+\includegraphics[width=5cm]{including atom3500.png}
+\end{center}
+\caption{原子を含んだシミュレーション3500K}
+\label{}
+\end{minipage}
+\begin{minipage}{0.33\hsize}
+\begin{center}
+\includegraphics[width=5cm]{including atom3750.png}
+\end{center}
+\caption{原子を含んだシミュレーション3750K}
+\label{}
+\end{minipage}
+\begin{minipage}{0.33\hsize}
+\begin{center}
+\includegraphics[width=5cm]{including atom4000.png}
+\end{center}
+\caption{原子を含んだシミュレーション4000K}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=8cm]{Ti-13573.png}
+\end{center}
+\caption{温度変化によるTi原子のスペクトル①\cite{Wallace1999AnAO}}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=8cm]{Ti-13785.png}
+\end{center}
+\caption{温度変化によるTi原子のスペクトル②\cite{Wallace1999AnAO}}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+\part{電子励起状態のマイクロ波分光}
+\section{序論}
+本項においては、福井大学赤外線開発センターにおいて
+測定を行った酸素分子の電子励起状態のマイクロ波領域におけるスペクトルの確認と
+実験装置、実験条件の最適化について述べる。
+\subsection{研究背景}
+酸素分子($\mathrm{O_2}$)は地球大気の中で2番目に存在量が多い分子である。
+酸素は永久双極子モーメントがないため、その環境下において電磁波を通した反応がしにくい特徴をもつ。
+そのため、第1、第2電子励起状態は安定状態にある。さらに、いくつかの同位体は対称性、多重度、核スピン状態の変化
+から異なるタイプのスペクトルを持つなど酸素の大気のみでなく化学的な重要性から多くの研究が行われている。\\
+　また、本測定では酸素分子($\mathrm{O_2}$)の電子励起状態を扱うが
+今後炭素分子($\mathrm{C_2}$)の電子励起状態のスペクトル観測を目指している。
+
+\subsection{研究目的}
+本研究の目的は酸素分子の$\mathrm{a^1\Delta _g}$電子励起状態の回転遷移スペクトルの確認を行うこと。
+さらに、電子励起状態のマイクロ波分光を高精度で行うための$\mathrm{H_2O}$分子を用いた最適な実験条件の
+決定を行うことを目的として研究を行った。
+
+\newpage
+\section{研究方法}
+\subsection{電子励起状態の$\mathrm{O_2}$の生成}
+励起状態の$\mathrm{O_2}$分子の生成方法としては、
+セル内に$\mathrm{O_2}$分子を流入し、セル内を放電することで生成することができる。
+本測定では先行研究\cite{DROUIN20101167}\cite{article}を参考にし、
+セル内の圧力を35Pa、温度を20deg、電流150mAで行った。
+また測定において積算回数は64回とした。
+
+
+
+\subsection{装置概要}
+実験装置の原理を示す。
+先ず、シンセサイザー(図のSynth)から14167MHz程度の波を送り、増幅器(図のMultiplier)によって
+その波を18倍し実際に入射したい255018MHz程度の波として
+分子が入ったセルに入射する。ここでシンセサイザーでは内部において50kHzのFM変調を行っており、
+ロックインアンプにはシンセサイザーから50kHzで基準信号を入れている。これは、
+検出時にロックインアンプの2f検波機能を使って検出することで
+同様の信号を得られるようにするためである。
+
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\linewidth,height=8cm]{equipment.png}
+  \caption{実験装置概要図}
+  \label{fig:sample}
+\end{figure}
+
+
+\newpage
+\section{結果}
+
+\subsection{$\mathrm{O_2}$分子の励起状態スペクトル}
+以下に測定で得られた$\mathrm{O_2}$分子のスペクトルを示す。
+図29からわかるように電流を印加していない場合は
+スペクトルが見られず、電流を印加した場合にスペクトルが見られることが分かる。
+また測定において、青色とオレンジ色のスペクトルでは地磁気を補正する磁場が印加されている。
+本測定では地磁気を補正した場合と補正していない場合で測定を行ったが、
+スペクトルに大きな変化は見られなかった。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\linewidth,height=10cm]{O2spectrum.png}
+  \caption{$\mathrm{O_2}$分子の励起状態スペクトル}
+  \label{fig:sample}
+\end{figure}
+
+\clearpage
+\subsection{$\mathrm{H_2O分子を用いたFMによるスペクトルの変化}$}
+\subsubsection{変調振動の変化によるスペクトル}
+下図は周波数範囲325149MHz-325157MHzにおける
+変調振動を変えた場合の$\mathrm{H_2O}$スペクトルである。
+変調は10kHzから150kHzで変化させた。
+
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\linewidth,height=16cm]{H2OFM.png}
+  \caption{各変調における$\mathrm{H_2 O}$スペクトル　圧力3Pa、積算回数16回、}
+  \label{fig:sample}
+\end{figure}
+
+\clearpage
+\subsection{ロックインアンプにおける参照信号の位相変化によるスペクトル}
+\subsubsection{測定信号と参照信号の位相差}
+ロックインアンプでは測定信号と参照信号の位相差で
+異なる出力信号を見ることができる。下図では異なる位相差における
+PSD(Phase Sensitive Detecter)、LPF(ロックインアンプによる計測値)出力を表している。\cite{CiteDrive2022-1}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\linewidth,height=8cm]{lockinanp.png}
+  \caption{測定信号と参照信号の位相差\cite{CiteDrive2022-1}}
+  \label{fig:sample}
+\end{figure}
+
+\subsubsection{位相変化におけるスペクトル}
+下図は周波数範囲325150MHz-325156MHzにおける$\mathrm{H_2 O}$のスペクトルである。
+下図において、参照信号の位相以外の条件は全て同じである。
+図のスペクトルでは、参照信号の位相が229.00degの場合に下向きに強いスペクトルが見られ、
+この時に位相差が$\pi$となることがわかる。
+位相が約$\frac{\pi}{2}$大きい319.00degでは
+信号の強度が小さくなっていることがわかる。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\linewidth,height=16cm]{H2Odeg.png}
+  \caption{位相変化における$\mathrm{H_2 O}$スペクトル}
+  \label{fig:sample}
+\end{figure}
+
+\newpage
+\section{考察}
+本研究で行った酸素分子の電子励起状態のマイクロ波分光にいおいて
+先行研究\cite{suzuki}によると$\mathrm{O_2}$の基底状態$\mathrm{X^3\Sigma^{-}_{g}}$では
+ゼーマン効果によりスペクトルの分裂が見られる。図29にゼーマン効果の吸収スペクトルを示す。
+これから、電子励起状態の$\mathrm{O_2}$ではスペクトルの分裂が見られなかった理由について、
+図33のような基底状態での分裂は長微細構造間の遷移によるものである一方で、
+図29では純回転での遷移のため、磁場による効果が相対的に小さくなっていることが考えられる。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\linewidth,height=14cm]{O2spectrum-2.png}
+  \caption{$\mathrm{O_2}$のゼーマン効果,縦軸が電流で横軸が周波数\\
+　　　40mAの時に地軸と印加した磁場が打ち消しあい分裂が消える\cite{suzuki}}
+  \label{fig:sample}
+\end{figure}
+
+また、変調振動の変化によるスペクトルについて
+実験条件としてはスペクトル半値幅程度の変調を用いることが多い。
+本実験においては変調振動が40kHzから70kHの場合のスペクトル強度が
+比較的線幅が細く、強度をもつことがわかる。
+そのため同じ信号であっても変調50kHz付近の場合が
+観測に適していることがわかる。
+%@online{CiteDrive2022,
+ %   title = {国立科学博物館～宇宙の質問箱～},
+  %  author = {国立科学博物館},
+   % year={},
+    %url = {https://www.kahaku.go.jp/exhibitions/vm/resource/tenmon/space/sun/sun03.html},
+    %urldate      = {2025-1-30}
+%}
+%@online{CiteDrive2022-1,
+ %   title = {雑音に埋もれた信号の測定.},
+  %  author = {株式会社エヌエフ回路設計ブロック},
+   % year={},
+    %url = {https://www.nfcorp.co.jp/techinfo/keisoku/noise/#2B1},
+    %urldate      = {2025-1-30}
+\clearpage
+\addcontentsline{toc}{section}{参考文献}
+\bibliography{ref,Kit,Bernath,online}  %bibファイルの名前
+\bibliographystyle{unsrt}
+
+\clearpage
+\section*{謝辞}
+本論文を執筆するにあたり、多大なるご指導とご助言を賜りました小林かおり先生、
+前原裕之先生、古屋岳先生、榎本勝成先生に心より感謝申し上げます。\\
+　小林先生には学部2年の頃から天文学についての知見を広げて頂きました。
+国立天文台で行われたスプリングスクールでは、参加のために推薦書を書いて下さり
+とても貴重な体験をすることができました。また進学予定の総合研究大学院大学、
+天文科学コースに進学することになったのはこの時の体験が決め手となりました。
+大学院入試での願書の添削や、分からない問題の解説もして頂きました。
+卒業研究では、自分の希望した天文学に関連した研究をすることができ、
+分光学の側面から天文学を考えるという経験ができました。小林先生には
+心より感謝申し上げます。
+古屋先生には福井大学との共同研究の際に
+私の質問に対し、何度も丁寧に説明して頂きました。そこで卒業研究ではあまり触れていなかった
+装置に関する学びを得ることができました。心より感謝申し上げます。
+前原先生には卒業研究を天文学的な視点でご指導頂きました。心より感謝申し上げます。
+榎本先生には洋書の際に私の細かい質問を丁寧に解説して頂きました。心より感謝申し上げます。
+また研究室の先輩方には居心地の良い学生部屋作りをして頂き、
+心地よく研究を行うことができました。誠にありがとうございます。
+後半期にかけて行われた小林君や中野さんがお菓子を買ってきて、息抜きでの
+お菓子パーティーはとても楽しかったです。また小林先輩には研究のお助けをしてもらい、
+太陽黒点スペクトルの再現において、TiO分子を取り入れる案を頂き、かなり再現性が
+上がりました。とても感謝しています。
+また、覚田さんには物理学だけでなく「恋愛心理学」、「進化心理学」を
+ご教授して頂き、生命とは、人間とは、繁殖とは、性別とは、自然淘汰とはなどの
+考えを教えて頂きました。また覚田さんの携帯電話のメモに記載されていた
+恋愛心理学のテクニックには圧倒されるものがありました。
+そして研究室の同期にも大変お世話になり、楽しい研究室生活を送ることができました。
+井上君とは公私で付き合いがあり、大学生活ではとてもお世話になりました。
+井上君は好きなことに心を奪われ、時間を忘れるほど熱中する。
+彼にとって趣味は単なる娯楽ではなく、生きがいや自己表現の手段であり、
+日々の活力の源となっていました。
+彼は、周囲の評価や流行に左右されることなく、
+自分の好きなものをとことん追求する。知識を深め、技術を磨くことに喜びを感じ、
+その世界に没入することで、自らの感性や創造力を高めていく。
+たとえ他人には理解されなくとも、自分にとっての楽しみを大切にし、
+妥協することなく探求し続ける人物でした。
+研究室に配属されてからは
+お互い研究に熱心に取り組み切磋琢磨して研究が行えました。また疲れが溜まった時には
+学校が終わった後に温泉に行ったり、井上君の母親からもらったはちみつは研究の糧となりました。
+中川君とも公私ともに交友がありました。
+中川君は誰とでもコミュニケーションができ、
+文化、人種、性別、価値観、ライフスタイルなどの違いを尊重し、
+自分と異なる考えに対しても好奇心を持ち、対話を通じて理解しようとする人で
+世間の目を気にせず、多様性の世の中を自分の信念を持って生き、
+自らの価値観を大切にしながらも、他者の違いを尊重し、共存を意識して行動する
+その信念が偏見や排他性に基づくものではなく、広い視野を持った人という印象があります。
+中川君は平性と正義を重んじ、不平等や偏見に対して黙って見過ごすことはない。
+必要な場面では勇気をもって声を上げ、よりよい社会の実現に貢献しようとする。
+自らの信念を守りながらも、多様な価値観を受け入れることで、違いを力に変え、
+調和のとれた未来を築いていく。その姿は、多様性の時代において、
+新しい可能性を切り拓く希望の象徴となると考えさせられました。
+院試勉強を共に取り組み、お互い第一志望の研究室に進学することができました。
+院試期間の中川君の自分の意思を書き込んだノートや、中川君の祖母の人生観を説くお話には自分も励まされました。
+外掘君は
+卒業研究を決める際に私の意見を尊重してくれて、楽しい卒業研究ができました。
+また、同じグループで切磋琢磨できました。
+外堀君は
+時代に逆らう人物で、流行や常識にとらわれず、自らの信じる道を突き進む強い意志を持つ。
+世の中の変化がどれほど速くとも、彼は自分の価値観や理想を貫き、
+周囲と違う道を選ぶことを恐れない。大勢が同じ方向へと進む中で、あえて逆流し、
+自らの信念を証明しようとする人物でした。
+彼は、既存のルールや社会の枠組みに疑問を抱き、
+それが本当に正しいのかを自らの目で確かめようとする。
+時には周囲から奇異の目で見られ、反発を受けることもある。
+しかし、その反応すらも彼にとっては挑戦の一部であり、逆境に屈することはなかったと思います。
+木詫君は研究室配属後に交友関係を持つようになり、研究室でご飯を共に食べたり、V-drugやローソンに
+買い物に行ったりとてもいい思い出になりました。
+(彼女ができてからは朝早い時間に来ることはなくなったのが残念だったけど。。)
+木田君は睡眠が好きな印象があります。
+木田君は、心地よい休息を大切にし、夢の世界に安らぎを感じる人です。
+忙しい日常の中でも自分のペースを守り、質の良い眠りを求めます。
+ふかふかの布団やお気に入りの枕に包まれ、まどろむ時間に幸せを感じることも多かったです。
+また、リラックスすることの大切さを知っており、無理に夜更かしをするよりも、
+心と体の健康を優先する傾向がありました。夢の中で自由に想像を巡らせたり、
+朝の目覚めを心地よく迎えたりすることに喜びを感じるのです。
+そんなゆったりとした時間を楽しみ、
+自分を労わることができる人で穏やかでマイペースな一面を持ちながら、
+しっかり休息をとることで日々を前向きに生きるエネルギーを蓄えるという
+生き方を学びました。DJ横山君には通年で席を使用させてもらってとても感謝しています。
+
+謝謝
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=16cm]{koseitheearthian.png}
+  \caption{Kosei The Earthian}
+  \label{fig:sample}
+\end{figure}
+
+
+\clearpage
+\addcontentsline{toc}{section}{付録}
+\section*{付録}
+\subsection{帰属付けした遷移}
+以下に本研究において帰属を付けた遷移を各振動準位ごとで表にまとめたものを示す。
+表において1列目の「calculation」はpgopherで得られた遷移周波数の計算値で単位は$\mathrm{cm^{-1}}$である。
+2,5列目「J(upper)」,「J(lower)」はそれぞれ励起状態、基底状態における回転量子数の値である。
+3,6列目e/fは$\mathrm{\lambda}$タイプラブリング、4,7列目F1/F2はスピン軌道相互作用であり、
+小さい数字の列が励起状態のものである。
+そして8列目は実際に帰属を付けた遷移周波数から1列目の理論値を引いたobs-calcである。
+
+
+\begin{table}[H]
+  \centering
+  \caption{遷移0-0の帰属①}
+  \begin{tabular}{c}
+      \includegraphics[width=.8\textwidth]{0-0label.png} \\
+  \end{tabular}
+  \label{fig:example}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{遷移0-0の帰属②}
+  \begin{tabular}{c}
+      \includegraphics[width=.8\textwidth]{0-0label-2.png} \\
+  \end{tabular}
+  \label{fig:example}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{遷移1-1の帰属}
+  \begin{tabular}{c}
+      \includegraphics[width=.8\textwidth]{1-1label.png} \\
+  \end{tabular}
+  \label{fig:example}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{遷移2-2の帰属①}
+  \begin{tabular}{c}
+      \includegraphics[width=.8\textwidth,height=21cm]{2-2label-1.png} \\
+  \end{tabular}
+  \label{fig:example}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{遷移2-2の帰属②}
+  \begin{tabular}{c}
+      \includegraphics[width=.8\textwidth,height=21cm]{2-2label-2.png} \\
+  \end{tabular}
+  \label{fig:example}
+\end{table}
+\begin{table}[H]
+  \centering
+  \caption{遷移3-3の帰属①}
+  \begin{tabular}{c}
+      \includegraphics[width=.8\textwidth]{3-3label-1.png} \\
+  \end{tabular}
+  \label{fig:example}
+\end{table}
+\begin{table}[H]
+  \centering
+  \caption{遷移3-3の帰属②}
+  \begin{tabular}{c}
+      \includegraphics[width=.8\textwidth]{3-3label-2.png} \\
+  \end{tabular}
+  \label{fig:example}
+\end{table}
+
+\subsection{spectrumマニュアル}
+以下にspectrum使用方法を記載する。説明が不十分な箇所もあるため、
+実際のspectrumの説明書も参照を推奨。
+\subsubsection{spectrumにおける大気条件(modファイル)の作成方法}
+spectrumでは大気の条件のファイルとして「〇〇〇.mod」形式のファイルを使用する。
+modファイルの作成方法の1つは、
+http://kurucz.harvard.edu/grids.htmlにおける
+「supermodels(〇〇〇.dat形式のもので様々な温度、重力、金属量のファイル)」から
+自分が使用する大気条件を指定して作成する方法である。
+spectrumのシミュレーションはWindowsのショートカットを用いるものと、
+コマンドプロンプトを用いる2通りがあるが、modファイルの作成は後者でしかできない(多分)
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=14cm,height=4cm]{spectrum-manual1.png}
+  \caption{実行するコマンド}
+  \label{fig:sample}
+\end{figure}
+図35において、警告表示は気にしなくてもよいと思われる。\\
+①「selectmod」はspectrumの中のmodファイルを作成するプログラム。\\
+②「ap00ak2odfnew.dat」はsupermodels。\\③「huhuhu.mod」は作成した
+modファイルの出力ファイル。(.mod形式なら名前はなんでもOK)\\
+④「4500」は指定する温度(3500Kから13000Kまで250Kごと指定可能)
+⑤「0」は扱う大気におけるlog$g$の値。(太陽なら「0」)\\
+である。注意点として②はspectrumと同じディレクトリ内にある必要がある。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=16cm,height=1cm]{spectrum-manual2.png}
+  \caption{作成されたmodファイル}
+  \label{fig:sample}
+\end{figure}
+作成されたmodファイルが図36のようにspectrumが存在するディレクトリに出力される。
+
+\subsubsection{spectrumにおける原子の存在量(大気の物量)}
+spectrumはシミュレーションを行う大気の原子量を指定することができる。
+spectrumをダウンロードするとデフォルトとして、「atom.dat」、「stdatom.dat」、
+「stdalpha.dat」の3つの大気の物量を指定するファイルがある。
+ここでWindowsのショートカットを用いると「atom.dat」、コマンドプロンプトを用いると
+「stdatom.dat」の物量が反映される。(spectrumの説明書では「stdatom.dat」のみが反映されると
+記載されていたが、実際は上のようなシステムだった。)
+本研究ではコマンドプロンプトでのシミュレーションを行い、
+「stdatom.dat」を用いて物量を指定した。
+物量は用いる大気の金属量などの論文から各自探し、水素の存在量に対する量として
+「stdatom.dat」ファイルに記載する。また、「stdatom.dat」には分子に関する
+記載もあるが分子の存在量を変えてもシミュレーションには変化はない。
+あくまでも推測だが、spectrum内に原子の物量を変えることで
+原子と分子の割合を考慮して分子の量も変えてくれるようなプログラムが含まれていると思われる。
+(実際のシミュレーションでは原子の物量を変えると分子の強度が変化した。)
+
+
+
+
+\end{document}

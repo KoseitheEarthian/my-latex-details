@@ -1,0 +1,424 @@
+\documentclass[a4paper,12pt]{ltjsarticle}
+
+
+% 数式
+\usepackage{amsmath,amsfonts}
+\usepackage{bm}
+% 画像
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{here} %画像の表示位置調整用
+\usepackage{type1cm}
+\usepackage{float}
+\usepackage{wrapfig}
+%pdfの挿入
+\usepackage{pdfpages}
+\usepackage{textpos}
+%A4: 21.0 x 29.7cm
+\begin{document}
+\includepdf[pages=1,pagecommand={\input{innner3.tex}}]{pdftolatex.pdf}
+
+
+\section{概要}
+核磁気共鳴は資料に定常的に電磁波を照射し、共鳴吸収を観測する定常法(CW法)
+と電磁波をパルス的に照射するパルス法がある。個体の核磁気共鳴ではパルス法で
+得られるスピンエコー信号を観察することにより、NMRスペクトルを得るのが一般的である。
+今実験ではスピンエコー法を利用して強磁性体Co金属中の$\mathrm{^{59}Co}$のNMRスペクトルを設定し、
+これよりパルスNMRの基本原理を理解する。
+
+
+\section{実験原理}
+\subsection{核磁気共鳴}
+原子核を構成要素とする原子や結晶において外部磁場をかけた状態、
+あるいはかけない状態において高周波磁場と核スピンとの相互作用によって
+角のエネルギーレベル間の転移が起こる共鳴現象を核磁気共鳴と呼ぶ。
+原子核の磁気モーメントを$\mathrm{\bm{\mu_I}}$とすると、それはスピン角運動量$\mathrm{\bm{I}\hbar}$
+を用いて、
+\begin{equation}
+  \bm{\mu_{I}}=g\mu_{N}\bm{I}\hbar=\gamma \bm{I}\hbar
+\end{equation}
+と表せれる。
+ここでgは核のg因子、$\mathrm{\gamma}$は核磁気回転比で原子核固有の値を持っている。
+$\mathrm{\mu_{N}}$は核磁子$\mathrm{\mu_{N}=\frac{e\hbar}{2M}}$
+(e:電子の電荷、M:用紙の質量)であり、これはボーア磁子に対応している。
+
+\subsection{磁場中での孤立スピンの運動}
+\subsubsection{}
+孤立したスピンの運動を古典的に扱う。静磁場$\bm{H}$をかけた状態では
+磁気モーメント$\bm{\mu_{I}}$は$\bm{\mu_I\times H}$のトルクを受け、
+この時の運動方程式は
+\begin{equation}
+\frac{d(\bm{I}\hbar)}{dt}=\bm{\mu_I}\times \bm{H}
+\end{equation}
+となり、
+\begin{equation}
+  \frac{d\bm{\mu_I}}{dt}=\bm{\mu_I}\times\gamma\bm{H}
+\end{equation}
+と書き換えができる。
+(3)式から、
+$\bm{\mu_{I}}$の時間変化は$\bm{H}$に垂直であり、
+$\bm{\mu}_{I}$が磁場とある傾きをなしているとき、
+$\bm{\mu}_{I}$は磁場$\bm{H}$を軸として
+歳差運動をする。
+
+ここでz軸を$\mathrm{\bm{H}}$と同じ向きにとり、歳差運動の角速度
+$\mathrm{\omega}$に等しい角速度でz軸回りに回転する座標系から
+$\mathrm{\bm{\mu_{I}}}$の運動を見ると、$\mathrm{\bm{\mu_{I}}}$は静止して見えることから
+(3)式を任意の角速度$\mathrm{\Omega}$で回転する座標系を用いるて書き換えると
+\begin{equation}
+  \frac{\delta}{\delta t}\bm{{\mu_{I}}}=\bm{{\mu_{I}}}\times
+  (\gamma\bm{H}+\bm{\Omega})
+\end{equation}
+となる。ここで$\mathrm{\frac{\delta}{\delta t}}$は回転座標系での
+時間微分を意味する。(4)の$(\gamma\bm{H}+\bm{\Omega})$を0
+つまり、$\bm{\Omega}=-\gamma\bm{H}$
+にするような$\bm{\Omega}$で回転する座標系では
+$\bm{\mu_{I}}$は静止して見える。この時の角速度
+$\gamma\bm{H}$
+はラーモア角振動数と呼ばれる。\\
+練習1.${\bm{H}=(0,0,H)},\bm{\mathrm{\mu_I}=(\mu_x,\mu_y,\mu_z)}$
+として(3)式を解き、$\bm{\mathrm{\mu_{I}}}$が歳差運動していることを
+示す。また、$\bm{\Omega}=(0,0,\Omega)$
+の回転座標系でのスピンの振る舞いを考え、(4)式が成り立つことを
+確かめる。\\
+与えられた条件を(2)式へ代入すると、
+\begin{eqnarray}
+  \frac{d}{dt}\bm{\mu}_I&=&\bm{\mu}_I\times\gamma\bm{H}\nonumber\\
+  &=&(\mu_x,\mu_y,\mu_z)\times\gamma(0,0,H)\nonumber\\
+  &=&\gamma H(\mu_y,\mu_x,0)\nonumber
+\end{eqnarray}
+が得られる。得られた微分方程式を各成分について解くと、
+\begin{equation}
+  \mu_x=\gamma H\mu_{y}t,　　\mu_y=\gamma H\mu_{x}t,　　\mu_z=const\nonumber
+\end{equation}
+と求まり、$\bm{\mu_{I}}$の時間変化は$\bm{H}$に垂直であり、
+$\bm{\mu}_{I}$が磁場とある傾きをなしているとき、
+$\bm{\mu}_{I}$は磁場$\bm{H}$を軸として
+歳差運動をしていることが分かる。さらに、
+$\bm{\Omega}=(0,0,\Omega)$の回転座標系での
+$\bm{\mu_I}\mathrm{=(\mu_i,\mu_j,\mu_k)}$
+とおくき$\mathrm{e_i,e_j,e_k}$をその単位ベクトルとして、
+この$\bm{\mu_{I}}$の時間変化を考えると、
+\begin{eqnarray}
+  \frac{d\bm{\mu_I}}{dt}&=&\frac{d\mu_i}{dt}e_i+\frac{d\mu_j}{dt}e_j+\frac{d\mu_k}{dt}e_k+
+                           \mu_i\frac{de_i}{dt}+\mu_j\frac{de_j}{dt}+\mu_k\frac{de_k}{dt}\nonumber\\
+                        &=&\frac{\delta}{\delta t}\bm{{\mu_{I}}}+\mu_i(\bm{\Omega}\times e_i)
+                           +\mu_j(\bm{\Omega}\times e_j)+\mu_k(\bm{\Omega}\times e_k)\nonumber\\
+                        &=&\frac{\delta}{\delta t}\bm{{\mu_{I}}}+\bm{\Omega}\times\bm{\mu_I}\nonumber
+\end{eqnarray}
+である。ここで$\mathrm{\frac{\delta}{\delta t}\bm{{\mu_{I}}}}$は回転座標系での
+$\bm{\mu_{I}}$の時間微分である。1行目から2行目において、$\mathrm{\frac{d\mu_i}{dt}}=\bm{\Omega}\mathrm{\times e_i}$
+(j,kについても同様)を用いた。
+さらに(3)式を用いて書き換えると
+\begin{eqnarray}
+  \frac{\delta}{\delta t}\bm{{\mu_{I}}}&=&\bm{\mu_I}\times\gamma\bm{H}-\bm{\Omega}\times\bm{\mu_I}\nonumber\\
+                                       &=&\bm{\mu_I}\times\gamma\bm{H}+\bm{\mu_I}\times\bm{\Omega}\nonumber\\
+                                       &=&\bm{{\mu_{I}}}\times(\gamma\bm{H}+\bm{\Omega})\nonumber
+\end{eqnarray}
+が得られる。(4)式と一致する。
+
+
+\subsubsection{}
+次に静磁場をかけた状態で、この静磁場に直角に振動磁場をかける場合を
+考える。静磁場を$\bm{H}=\mathrm{(0,0,H_0)}$,振動磁場を
+$\bm{H}=\mathrm{(H_1cos(\omega t),H_1sin(\omega t),0)}$とする。
+この時のスピン運動を考える弐は式(4)のようにz軸回りに回転する座標系
+からスピンの運動を見ることで、$\bm{H_1}$は
+静止した磁場になる。
+ここで回転軸はz軸、$\bm{H_1}$の方向をx軸にとると
+静止座標系での(3)式は
+\begin{equation}
+  \frac{d\bm{\mu_I}}{dt}=\bm{\mu_I}\times\gamma[\bm{H}+\bm{H_1(t)}]
+\end{equation}
+となる。さらに、これを回転座標系で書き表すと
+\begin{eqnarray}
+  \frac{\delta}{\delta t}\bm{{\mu_{I}}}&=&\bm{{\mu_{I}}}\times
+  [e_z(\omega+\gamma\bm{H})+e_x\gamma\bm{H_1}]\nonumber\\
+  &=&\bm{{\mu_{I}}}\times\gamma
+  [e_z(\frac{\omega}{\gamma}+\bm{H})+e_x\bm{H_1}]\nonumber
+\end{eqnarray}
+となり、回転座標系で核スピンの運動を見ると、核スピンは
+\begin{equation}
+  \bm{H}_\mathrm{eff}=\bm{{\mu_{I}}}\times\gamma
+  [e_z(\frac{\omega}{\gamma}+\bm{H})+e_x\bm{H_1}]
+\end{equation}
+の静磁場を受けているとみなすことができる。核スピンは$\bm{H}_{\mathrm{eff}}$の
+回りを歳差運動しているように見える。\\
+練習2.$\bm{H,H_{1}}$が存在するときの核スピンの運動を回転座標系
+と実験室系で見たときの様子をそれぞれ次の図に示す。\\
+　回転座標系における核スピンの運動の様子は
+上で求めた式(8)を用いると明瞭であり、
+図1左側の図のように振動磁場と同じ角速度で回転している回転座標系では
+有効磁場$\bm{H}_\mathrm{{eff}}$の周りを歳差運動する様子になる。
+対して実験室系では静磁場が要因の回転と振動磁場が原因の回転
+が生じ、図1右の図からも分かるように複雑な様子になる。
+実験室系から見た核スピンの運動の様子は
+分かりやすい図として\cite{1}を参照した。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.8\linewidth,height=8cm]{hohoho4.jpg}
+  \caption{練習2概要図}
+  \label{fig:sample}
+\end{figure}
+
+
+
+\subsection{スピン・エコー法}
+式(8)nioite
+$\mathrm{H_0=-\omega_0/\gamma}$のときのスピンは$\mathrm{H_1}$
+の回りを角速度$\omega_1=\gamma H_1$
+で歳差運動することになる。これは静磁場と振動磁場をかけること
+によって核スピンの向きを反転させることを示している。
+ここで、最初核スピンが静磁場の向きを向いていたとする。
+この状態で振動磁場をx軸の方向にスピンがx-y平面に倒れるまでの時間かけたとする。
+核スピンはx-y平面内でz軸の回りを歳差運動することになる。ここでx-y平面内に
+検出コイルをおけばそのコイルには誘導起電力が生じる。\\
+　次にN個の核スピンからなる核磁化$\bm{M}$の運動を考える。
+静磁場中ではN個の核スピンはボルツマン分布則に従って
+磁化$\bm{M}$を生じ、$\bm{M}$を磁場の方向にそろう。
+この状態で静磁場に垂直に高周波磁場$\bm{H}_\mathrm{1}$を$\mathrm{t_W}$
+だけかける。
+($\bm{M}$がx-y平面に倒れるまでの時間)
+このままでは$\bm{M}$を形成する個々のスピンの歳差運動の角振動数に僅かな違いが
+あるために時間の経過に伴って打ち消しあって全体としてx-y平面内での磁化が現れなくなる。
+もし、回転座標系から各スピンを見たとき、遅れているスピンは
+時間が経つにつれどんどん遅れ、進んでいるスピンは
+どんどん進んでいく。つまり、$\mathrm{\omega_0}$で回転する軸を境に
+どんどん広がっていくようになる。
+磁化の減衰に対応して検出コイルに誘起される起電力もある時定数で
+減衰する。ここで現れる検出する信号の減衰を自由減衰と呼ぶ。
+磁性体の場合この減衰が早い場合、信号そのものを観測できなくなる。
+このような自由減衰が早い場合でも信号が検出可能にするのがスピン・エコー法であり
+その模式図を図2で示す。\cite{4}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\linewidth,height=8cm]{hohoho3.jpg}
+  \caption{スピン・エコー図}
+  \label{fig:sample}
+\end{figure}
+図2のA-Bにおいて高周波パルスによって核スピンをz軸からx-y平面に倒す。
+このときのパルスをかけた時間を上で$\mathrm{t_w}$としている。
+$\mathrm{\gamma H_1\cdot t_w}$=90°であることから、このパルスを90°パルスと呼ぶ。
+次に図2においてt時間後(本実験ではt=$\mathrm{\tau}$としている。)に
+振動磁場$\mathrm{H_1}$を2$\mathrm{t_w}$時間かける(図2のC-Dに対応。)。
+このパルスを180°パルスと呼ぶ。
+180°回転した後も同じ角速度で歳差運動をし、さらにt秒後には図2のFのように
+磁化$\bm{M}$を作る。本実験ではこの磁化をスピンエコー強度、パルスの間隔$\mathrm{\tau}$
+を測定する。
+
+\subsection{核スピン緩和}
+スピンエコー法の説明で核磁化{M}はボルツマン分布に従っているとした。90°パルスによって倒れた
+スピンはz軸回りを歳差運動するが、時間の経過とともにある時定数でz軸に向きをそろえる。
+この時定数を核スピン一格子緩和時間と呼び、{M}で表す。
+核磁化$\mathrm{M}$は熱平衡状態での磁化$\mathrm{M}_0$
+に指数関数を用いて次のように表される。
+\begin{equation}
+  M=M_0[1-\exp(-\frac{t}{T_1})]
+\end{equation}
+また、90°パルスによって倒れたスピンのそれぞれが受ける磁場に時間の変動が無ければ
+180°パルスによって生じるスピンエコー信号の強度は時間が経っても
+減衰しないはずである。しかし、実際には90°と180°パルスの時間間隔$\mathrm{\tau}$
+の変化にともなってスピンエコー信号の強度は減衰する。
+その時定数を$\mathrm{T_2}$で表し、スピン-スピン緩和時間と呼ぶ。スピンエコーの強度Iは
+\begin{equation}
+  I=I_0\exp(-\frac{2\tau}{T_2})
+\end{equation}
+で与えられる。
+
+\subsection{磁性体のNMR}
+Co金属は$\mathrm{T_c=1359K}$で強磁性体に転移する。
+このような磁性体の中では磁気モーメントは秩序状態にあるため、
+原子核は磁気点移転以下の温度では外部磁場をかけなくてもある磁場$\mathrm{H_{int}}$
+「見る」。よって$\mathrm{\omega=\gamma H_{int}}$
+の角振動数で共鳴する。この磁場を内部磁場あるいは超微細磁場と呼ぶ。
+磁性体のNMRでは外部磁場を変化させて共鳴信号を観測する代わりに
+周波数を変化させ、共鳴信号を観測する。この時得られる
+NMRスペクトルは内部磁場の分布に対応している。
+
+練習3:強磁性体の内部磁場の原因をあげて簡単に説明する。\\
+　強磁性体の内部磁場の原因はとして電子のスピンの向きの偏りが挙げれる。
+本来、電子はK殻,L殻,M殻...と順に逆向きのスピンがペアになるように
+内側から埋まっていくが、原子番号21(Sc)以降では21~25番,26~30番までで
+スピンがそれぞれ同方向の電子が順に入ることで、
+スピンモーメントがアンバランスになり、これが内部磁場を生じさせる
+要因となる。本実験で用いるCoも原子番号27で強磁性の性質があることも理解できる。\cite{3}
+
+\section{実験方法}
+本実験ではまず$\mathrm{^{59}Co}$のNMRスペクトルを外部磁場をかけないで測定する。
+この時のスペクトルをゼロ磁場スペクトルと呼ぶ。次にスピン-スピン緩和時間を図3の3つの↓矢印
+のように(1)最も強い共通信号が得られた周波数,(2)その両脇の強度の振幅が$\mathrm{\frac{1}{2}}$
+の周波数を観測する。
+装置の概観は次の図4で示す通りである。
+実験では
+周波数カウンター、パルスタイマーによって周波数を変化させ、
+その変化に対するスピンエコー信号の強度をオシロスコープに
+電圧として出力する。
+
+
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth,height=6cm]{hohoho1.jpg}
+\end{center}
+\caption{}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth,height=8cm]{hohoho2.jpg}
+\end{center}
+\caption{}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+
+
+
+\subsection{実験1:ゼロ磁場スペクトル測定}
+実験1では上で述べたように外部磁場をかけずにスピンエコー強度を測定する。
+パルスタイマーで周波数を200MHzから230MHzまで変化させ、オシロスコープによって
+スピンエコー信号の強度を電圧で読み取る。
+得られたデータを縦軸スピンエコー強度(電圧単位)、横軸を周波数でグラフ化する。
+この時の最大となる周波数が本実験で用いる
+Coの共鳴周波数となる。
+
+\subsection{実験1 測定結果}
+得られたデータをグラフにしたものが以下の図5のようになる。
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.6\linewidth,height=7cm]{kokoko0.png}
+  \caption{周波数-スピンエコー強度グラフ}
+  \label{fig:sample}
+\end{figure}
+グラフより、共鳴周波数は219MHzとなった。
+さらに実験2で用いる強度が最大の周波数の$\mathrm{\frac{1}{2}}$
+になる周波数は、共鳴周波数219MHzでの出力電圧の値は
+4.6Vであったため、強度が2.3Vとなるような周波数として
+215MHzで2.5V,214MHzで1.4Vより、214.5MHzを、
+222MHzで3.2V,223MHzで1.8Vより、222.5MHzを用いる。
+
+\subsection{実験2:スピン-スピン緩和時間$\mathrm{T_2}$の測定}
+ゼロ磁場スペクトルの測定で求めた強度が最大になる周波数および強度が1/2になる周波数の
+計3箇所においてスピン-スピン緩和時間の測定を行う。
+測定方法としては、周波数を固定しパルスタイマーのT2つまみでスピンエコー信号
+をオシロスコープ上で180°パルスの信号の終わりから5$\mathrm{\mu s}$のところから
+2$\mathrm{\mu s}$ごとに変えスピンエコー信号の強度の最大値と時間$\mathrm{\tau}$
+を測定する。3つの周波数で測定を行い、
+測定結果を横軸時間、縦軸をスピンエコー強度の対数にとってグラフ化する。
+理想的には得られたグラフは直線となるが実際は必ずしもそうはならないため、
+直線部分を取り出し、
+その部分の傾きから
+式(8)を用いてスピン緩和時間$\mathrm{T_2}$を求め、
+備え付けの資料の値と比較する。
+
+\subsection{実験2 測定結果}
+実験1から219MHz,214.5MHz,222.5MHzの3つの周波数で
+周波数を固定して得られたグラフが以下の図6,7,8である。
+グラフ上の強度はスピンエコー信号の強度を電圧として
+出力したものである。横軸$\mathrm{\tau}$
+は上の説明の通り緩和時間ではなく単に時間である。
+%横に3枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.33\hsize}
+\begin{center}
+\includegraphics[width=5cm]{kokoko1.png}
+\end{center}
+\caption{219MHz 強度-時間グラフ}
+\label{}
+\end{minipage}
+\begin{minipage}{0.33\hsize}
+\begin{center}
+\includegraphics[width=5cm]{kokoko2.png}
+\end{center}
+\caption{214.5MHz  強度-時間グラフ}
+\label{}
+\end{minipage}
+\begin{minipage}{0.33\hsize}
+\begin{center}
+\includegraphics[width=5cm]{kokoko3.png}
+\end{center}
+\caption{222.5MHz  強度-時間グラフ}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+
+
+
+%横に3枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.33\hsize}
+\begin{center}
+\includegraphics[width=5cm]{kokoko4.png}
+\end{center}
+\caption{\\219MHz,$\mathrm{11\mu s-33\mu s}$, \\強度-時間グラフ}
+\label{}
+\end{minipage}
+\begin{minipage}{0.33\hsize}
+\begin{center}
+\includegraphics[width=5cm]{kokoko5.png}
+\end{center}
+\caption{\\214.5MHz,$\mathrm{5\mu s-13\mu s}$,\\強度-時間グラフ}
+\label{}
+\end{minipage}
+\begin{minipage}{0.33\hsize}
+\begin{center}
+\includegraphics[width=5cm]{kokoko6.png}
+\end{center}
+\caption{\\222.5MHz,$\mathrm{5\mu s-15\mu s}$,\\強度-時間グラフ}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+図6,7,8から直線部分のみを取り出したものが以下の図9,10,11となる。
+ここで取り出した直線は備え付けの資料の値に最も近くなるような
+傾きを持つ範囲を抽出した。
+グラフ下に示されている時間は取り出した$\mathrm{\tau}$の範囲である。
+固定したそれぞれの周波数から最小二乗法を用いて
+傾きが単位を(1/$\mathrm{\mu}$s)として、
+-0.0818,-0.0757,-0.0879と求まる。
+(8)式の両辺自然対数をとることで$\mathrm{-\frac{2}{T_2}}$
+が傾きに対応していることがわかるので
+それぞれの周波数における$\mathrm{T_2}$は
+$\mathrm{24.45\mu s,26.42\mu s,22.75\mu s}$となる。
+備え付けの資料において、
+$\mathrm{^{50}Co}$
+の$\mathrm{T_2}$は0.025ms$\mathrm{\simeq25\mu s}$
+であり、共鳴周波数の219MHzで最も近い値となることが分かる。
+
+
+\section{考察}
+以上の結果から、
+スピン緩和時間$\mathrm{T_2}$について、スピンエコー強度が
+最大となる共鳴周波数において資料の値と最も近い値となった。しかし
+実際にはパルス間の$\mathrm{\tau}$については資料の値と近くなるよう範囲を
+選んだため、実験の精度としては良いと言えず、
+このスピン-スピン緩和時間$\mathrm{T_2}$が
+どのように周波数と関連があるのかは明確には分からなかった。
+
+\section{まとめ}
+今回の実験を通して
+スピンエコー法を利用し、強磁性体であるCo金属のNMRスペクトルを測定し、
+パルスNMRの基礎原理を理解できた。
+
+\begin{thebibliography}{9}
+  \bibitem{1}NMRノート/第三章　スピンの運動/引地　邦男(2023.12.20参照)\\
+  https://www.nda.ac.jp/~asanoa/lectures/hikichi/index.html
+  \bibitem{2}物理学実験C　講義資料
+  \bibitem{3}アイアール技術者研究所/記事・コラム/金属/3分でわかる磁性体の基礎知識(2023.12.20参照)\\
+  https://engineer-education.com/magnetic-material/
+  \bibitem{4}Wikipedia/スピンエコー法/(2023.12.20参照)\\
+  https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%94%E3%83%B3%E3%82%A8%E3%82%B3%E3%83%BC%E6%B3%95
+\end{thebibliography}
+\end{document}

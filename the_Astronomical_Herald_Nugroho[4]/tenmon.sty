@@ -1,0 +1,1362 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%% tenmon.sty (天文月報・著者投稿用 LaTeX2e用スタイル）Ver 1.00
+%% July 5, 2010
+%%
+%% (c) 2010 International Academic Printing Co. Ltd.
+%% Takadanobaba 3-8-8, Shinjuku-ku Tokyo 169-0075, Japan
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+\NeedsTeXFormat{pLaTeX2e}
+\ProvidesPackage{tenmon}[2010/07/05]
+%
+\newif\if@ctpmode\@ctpmodefalse
+\newif\if@papersize\@papersizefalse
+\newif\if@LatexOld\@LatexOldfalse
+\newif\if@jisfont\@jisfontfalse
+\newif\if@junfont\@junfontfalse
+\DeclareOption{papersize}{\@papersizetrue}
+\DeclareOption{jisfont}{\@jisfonttrue}
+\DeclareOption{jun}{\@junfonttrue}
+%
+%
+\ProcessOptions
+
+%
+\topmargin=0pt%
+\textwidth=150.75mm%
+\textheight=205mm%
+\headsep5mm
+
+\oddsidemargin\paperwidth
+  \advance\oddsidemargin -\textwidth
+  \divide\oddsidemargin\tw@
+  \evensidemargin\oddsidemargin
+\topmargin\paperheight \advance\topmargin -\textheight
+  \advance\topmargin -\headheight \advance\topmargin -\headsep
+  \divide\topmargin\tw@
+
+\ifnum\c@@paper=4\relax
+\hoffset-.5in
+\voffset-.5in
+\else
+\hoffset-1in
+\voffset-1.25in
+\fi
+
+
+%%\textheight=205mm%% 38行 x 15.5pt (582.75pt=204.77mm)
+%%\columnwidth = 203.5pt%% 9.25pt x 22字 (203.5pt = 203.9pt) 71.5mm
+\columnseprule =\z@%
+\columnsep = 22pt%
+\@twosidetrue
+\fboxsep 0mm%% 3pt 
+\fboxrule .1mm%%% .25mm
+\skip\footins=6pt plus 9pt
+\skip\@mpfootins=\skip\footins
+\raggedbottom
+
+%
+\long\def\@ifempty#1{\@xifempty#1@@..\@nil}
+\long\def\@xifempty#1#2@#3#4#5\@nil{%
+  \ifx#3#4\@xp\@firstoftwo\else\@xp\@secondoftwo\fi}
+\long\def\@ifnotempty#1{\@ifempty{#1}{}}
+
+\def\sec@setskips#1{\setbox0\hbox{\large\bf#1}\setbox1\hbox{#1}
+	\@tempdima3\baselineskip
+	\advance\@tempdima-\ht0 \advance\@tempdima-\dp0
+	\advance\@tempdima-\ht1 \advance\@tempdima-\dp1
+	\divide\@tempdima\tw@ \advance\@tempdima-\baselineskip
+	\@tempdimb\@tempdima
+	\advance\@tempdima\ht0 \advance\@tempdima\dp1
+	\advance\@tempdimb\ht1 \advance\@tempdimb\dp0
+	\edef\sec@aboveskip{\the\@tempdima}
+	\edef\sec@belowskip{\the\@tempdimb}}
+
+\def\@normalsize{\@setsize\normalsize{15.5pt}\xpt\@xpt}
+\def\small{\@setsize\small{14pt}\ixpt\@ixpt}
+\def\footnotesize{\@setsize\footnotesize{12pt}\viiipt\@viiipt}
+\def\scriptsize{\@setsize\scriptsize{8pt}\viipt\@viipt}
+\def\tiny{\@setsize\tiny{6pt}\vpt\@vpt}
+\def\large{\@setsize\large{17pt}\xiipt\@xiipt}
+\def\Large{\@setsize\Large{21pt}\xivpt\@xivpt}
+\def\LARGE{\@setsize\LARGE{25pt}\xviipt\@xviipt}
+\def\huge{\@setsize\huge{28pt}\xxpt\@xxpt}
+
+
+\if@LatexOld
+\@normalsize
+\else
+\let\normalsize\@normalsize
+\normalsize
+\DeclareMathSizes{9}{9}{6}{5}
+\fi
+%%%\sec@setskips{あ}
+\sec@setskips{\char\euc"A1A1}%
+%
+%
+\lineskip\z@\lineskiplimit\z@\normallineskip\z@\normallineskiplimit\z@%
+\parskip\z@\jot\z@%
+\abovedisplayskip\z@\abovedisplayshortskip\z@
+\belowdisplayskip\abovedisplayskip
+\belowdisplayshortskip\abovedisplayshortskip 
+\def\@listi{\leftmargin\leftmargini\topsep\z@\partopsep\z@\parsep\z@\itemsep\parsep}
+\@listi
+
+%% フロート間グルーも行送りにする%% [2010.6.7]
+\floatsep \baselineskip \textfloatsep \baselineskip \intextsep \baselineskip 
+\dblfloatsep \baselineskip \dbltextfloatsep \baselineskip
+\@fptop 0pt plus 1fil \@fpsep 0pt plus 2fil \@fpbot 0pt plus 1fil 
+\@dblfptop 0pt plus 1fil \@dblfpsep 0pt plus 2fil \@dblfpbot 0pt plus 1fil
+
+%%　図表の割合（できるだけ出しやすくする）
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{4}
+\setcounter{totalnumber}{8}
+\setcounter{dbltopnumber}{4}
+%
+\renewcommand\topfraction{.9}
+\renewcommand\bottomfraction{.9}
+\renewcommand\textfraction{.1}
+\renewcommand\floatpagefraction{.9}
+\renewcommand\dbltopfraction{.9}
+\renewcommand\dblfloatpagefraction{.9}
+
+%%%
+%%% -------------------------------------------
+%%% item:	J	: E		(size)
+%%% -------------------------------------------
+%%% jtitle	=	18.09 : 20.66	(\huge)
+%%% jauthor	=	13.94 : 14.35	(\Large)
+%%% section	=	13.94 : 14.35	(\large)
+%%% body	=	9.3 : 9.96		(\normalsize)
+%%% footnote=	7.75: 7.97		(\footnotesize)
+%%%
+\expandafter\let\csname JY1/mc/m/n/10\endcsname\relax
+\expandafter\let\csname JY1/gt/m/n/10\endcsname\relax
+\if@jisfont
+    \DeclareFontShape{JY1}{mc}{m}{n}{
+			<5><6><7><8><9> s* [1.01] jis
+			<10> s * [0.97] jis
+			<10.95> s * [0.97] jis
+			<12> s * [1.04] jis
+			<14.4> s * [1.01] jis
+			<17.28> s * [1.01] jis
+			<20.74> s * [0.91] jis
+			<24.88> s * [0.97] jis
+	}{}
+    \DeclareFontShape{JY1}{gt}{m}{n}{
+			<5><6><7><8><9> s* [1.01] jisg
+			<10> s * [0.97] jisg
+			<10.95> s * [0.97] jisg
+			<12> s * [1.04] jisg
+			<14.4> s * [1.01] jisg
+			<17.28> s * [1.01] jisg
+			<20.74> s * [0.91] jisg
+			<24.88> s * [0.97] jisg
+	}{}
+  \else
+    \DeclareFontShape{JY1}{mc}{m}{n}{
+			<5><6><7><8><9> s* [1.01] min10
+			<10> s * [0.97] min10
+			<10.95> s * [0.97] min10
+			<12> s * [1.04] min10
+			<14.4> s * [1.01] min10
+			<17.28> s * [1.01] min10
+			<20.74> s * [0.91] min10
+			<24.88> s * [0.97] min10
+	}{}
+    \DeclareFontShape{JY1}{gt}{m}{n}{
+			<5><6><7><8><9> s* [1.01] goth10
+			<10> s * [0.97] goth10
+			<10.95> s * [0.97] goth10
+			<12> s * [1.04] goth10
+			<14.4> s * [1.01] goth10
+			<17.28> s * [1.01] goth10
+			<20.74> s * [0.91] goth10
+			<24.88> s * [0.97] goth10
+	}{}
+\DeclareFontShape{JY1}{mc}{m}{it}{<->ssub*mc/m/n}{}
+\DeclareFontShape{JY1}{mc}{m}{sl}{<->ssub*mc/m/n}{}
+\DeclareFontShape{JY1}{mc}{m}{sc}{<->ssub*mc/m/n}{}
+\DeclareFontShape{JY1}{gt}{m}{it}{<->ssub*gt/m/n}{}
+\DeclareFontShape{JY1}{gt}{m}{sl}{<->ssub*gt/m/n}{}
+\DeclareFontShape{JY1}{mc}{bx}{it}{<->ssub*gt/m/n}{}
+\DeclareFontShape{JY1}{mc}{bx}{sl}{<->ssub*gt/m/n}{}
+\DeclareFontShape{JY1}{mc}{bx}{sc}{<->ssub*gt/m/n}{}
+\DeclareFontShape{JT1}{mc}{m}{it}{<->ssub*mc/m/n}{}
+\DeclareFontShape{JT1}{mc}{m}{sl}{<->ssub*mc/m/n}{}
+\DeclareFontShape{JT1}{mc}{m}{sc}{<->ssub*mc/m/n}{}
+\DeclareFontShape{JT1}{gt}{m}{it}{<->ssub*gt/m/n}{}
+\DeclareFontShape{JT1}{gt}{m}{sl}{<->ssub*gt/m/n}{}
+\DeclareFontShape{JT1}{mc}{bx}{it}{<->ssub*gt/m/n}{}
+\DeclareFontShape{JT1}{mc}{bx}{sl}{<->ssub*gt/m/n}{}
+\DeclareFontShape{JT1}{mc}{bx}{sc}{<->ssub*gt/m/n}{}
+\fi
+%%%%\DeclareFontShape{OT1}{cmr}{bx}{sc}{<->sub*cmr/bx/n}{}
+\DeclareFontShape{OT1}{cmr}{bx}{sc}
+   {%
+      <5><6><7><8><9><10><10.95>cmbcsc10%
+      <12><14.4><17.28><20.74><24.88>cmbcsc10%
+      }{}
+
+\if@junfont
+\DeclareKanjiFamily{JY1}{jun}{}
+\DeclareKanjiFamily{JT1}{jun}{}
+\DeclareFontShape{JY1}{jun}{m}{n}{<-> s * [0.93] jun101-l}{}
+\DeclareFontShape{JY1}{jun}{bx}{n}{<->ssub*jun/m/n}{}
+\DeclareFontShape{JT1}{jun}{m}{n}{<-> s * [0.93] jun101-l-v}{}
+\DeclareFontShape{JT1}{jun}{bx}{n}{<->ssub*jun/m/n}{}
+\newcommand{\mgdefault}{jun}
+\DeclareRobustCommand\mgfamily{%
+\not@math@alphabet\mgfamily\textmg
+\romanfamily\bfdefault
+\kanjifamily\mgdefault
+\selectfont}
+\DeclareTextFontCommand{\textmg}{\mgfamily}
+\else
+\fi
+
+\let\@vol\relax
+\let\@vnum\relax
+\let\@vyear\relax
+\let\@vmonth\relax
+%
+\def\vol#1{\gdef\@vol{#1}}
+\def\vnum#1{\gdef\@vnum{#1}}
+\def\vyear#1{\gdef\@vyear{#1}}
+\def\vmonth#1{\gdef\@vmonth{#1}}
+
+%% pagestyle
+\def\ps@tenmon{\let\@mkboth\markboth%
+  \def\@oddhead{\vrule width\textwidth height.1mm}
+  \def\@evenhead{\vrule width\textwidth height.1mm}
+  \def\@evenfoot{\hbox to\textwidth{\rm\footnotesize\thepage\hfill%
+  	\hbox to\z@{\hss%
+		\hbox{天文月報}\quad%
+		\@ifundefined{@vyear}{}{\@vyear 年}%
+		\@ifundefined{@vmonth}{}{\@vmonth 月}}%
+  }}%
+  \def\@oddfoot{\hbox to\textwidth{\rm\footnotesize%
+	\hbox to\z@{%
+		\@ifundefined{@vol}{}{第\@vol 巻\quad}%
+		\@ifundefined{@vnum}{}{第\@vnum 号\quad}\hss}%
+  \hfill\thepage}}%
+  }
+
+
+\let\jaddress\relax
+\let\eaddress\relax
+\newif\if@packmode\@packmodefalse
+\let\@jtitle\@empty
+\let\@jabst\@empty
+\let\@jauthor\@empty
+\let\@jshozoku\@empty
+\let\@email\@empty
+\let\@jaddress\@empty
+\let\@aclist\@empty
+
+\let\@etitle\@empty
+\let\@eauthor\@empty
+\let\@eshozoku\@empty
+\let\@eabst\@empty
+\let\@edatalist\@empty
+
+
+\def\jtitle#1{\gdef\@jtitle{#1}}
+\def\jabstract#1{\gdef\@jabst{#1}}
+\def\etitle#1{\gdef\@etitle{#1}}
+\def\eauthor#1{\gdef\@eauthor{#1}}
+\def\eshozoku#1{\gdef\@eshozoku{#1}}
+\def\eabstract#1{\gdef\@eabst{#1}}
+
+
+\newcount\@photocnt \global\@photocnt\z@
+\newdimen\@photowidth \global\@photowidth=26mm%
+\newdimen\@titlewidth \global\@titlewidth\textwidth
+\let\@photolist\@empty
+\let\@jauthorlist\@empty
+\let\@eauthorlist\@empty
+\let\@jshozokulist\@empty
+\let\@emaillist\@empty
+\let\@jaddresslist\@empty
+\let\@tmplist\@empty
+
+
+\def\photoface{\@testopt\@photoface{}}
+\def\@photoface[#1]#2{%
+	\global\advance\@photocnt\@ne
+	\def\@tempa{#1}%
+	\ifx\@tempa\@empty
+		\@cons\@photolist{{}{#2}}%
+	\else
+	\@cons\@photolist{{#1}{#2}}%
+	\fi
+	}
+
+\def\jauthor{\@testopt\@jauthor{}}
+\def\@jauthor[#1]#2{%
+	\def\@tempa{#1}%
+	\@ifnotempty{\and}{\@namedef{and}{,}}
+	%
+	%
+	\ifx\@tempa\@empty
+		\@cons\@jauthorlist{{}{#2}}%
+	\else
+	\@cons\@jauthorlist{{#1}{#2}}%
+	\fi
+	}
+
+
+\def\jshozoku{\@testopt\@jshozoku{}}
+\long\def\@jshozoku[#1]#2{%
+\let\\\relax
+	\def\@tempa{#1}%
+	\ifx\@tempa\@empty
+		\@cons\@jshozokulist{{}{#2}}
+	\else
+		\@cons\@jshozokulist{{#1}{#2}}
+	\fi
+	}
+
+\def\email{\@testopt\@email{}}
+\long\def\@email[#1]#2{%
+\let\\\relax
+	\def\@tempa{#1}%
+	\ifx\@tempa\@empty
+		\@cons\@emaillist{{}{#2}}
+	\else
+		\@cons\@emaillist{{#1}{#2}}
+	\fi
+	}
+
+
+
+\def\jaddress{\@testopt\@jaddress{}}
+\def\@jaddress[#1]#2#3#4{\let\\\relax
+	\@ifnotempty{\and}{\@namedef{and}{,}}
+	\def\@tempa{#1}%
+	\ifx\@tempa\@empty
+		\@cons\@jaddresslist{{}{#2}{#3}{#4}}
+	\else
+		\@cons\@jaddresslist{{#1}{#2}{#3}{#4}}
+	\fi
+	}
+	
+
+
+
+%%%%% 体裁
+\def\@put@photo@elt#1#2{%
+	\def\next{#2}%
+	\vbox to33.5mm{\hsize26mm%
+		\noindent
+		\hskip3mm\relax
+			\ifx\next\@empty
+				\vbox{%
+					\hsize23mm\hrule height.1mm\hbox to23mm{%
+						\vrule width.1mm height28mm\hss\vrule width.1mm height28mm}\hrule height.1mm}%
+			\else%
+				\includegraphics[width=23mm,height=28mm]{#2}%
+			\fi%
+		\vss%
+			\@ifnotempty{#1}{\hbox to26mm{\kern3mm\hss#1\hss}}\ignorespaces%
+		}%
+}
+ 
+\def\@put@jauthor@elt#1#2{%
+\begingroup
+\edef\reserved@a{#2}
+	\let\xx\@empty
+	\expandafter\@for\expandafter\reserved@b\expandafter:=\reserved@a%
+	\do {
+		\ifx\@empty\xx%
+			\def\xx{\reserved@b}%
+			\ignorespaces\kintou{7zw}{\gt\reserved@b}\unskip%
+		\else%
+			\hbox to.75zw{\normalsize\raise.35ex\hbox{$\bullet$}\hss}\ignorespaces\kintou{7zw}{\gt\reserved@b}\unskip%
+		\fi%
+	}%
+	\ignorespaces\@ifnotempty{#1}{$^{\bf#1}$}\unskip\par
+\endgroup
+	}
+
+\def\emailname{e-mail:\enspace}
+%
+\long\def\@put@jshozoku@elt#1#2{\leavevmode%
+	$\langle\!\!$\@ifnotempty{#1}{$^{#1}$}#2$\rangle$\unskip\par}
+%
+\long\def\@put@email@elt#1#2{\leavevmode%
+	\emailname\ignorespaces\@ifnotempty{#1}{$^{#1}$}\,#2\par}
+%
+%
+\long\def\@put@jaddress@elt#1#2#3#4{\leavevmode%
+\begingroup\Large
+	\edef\reserved@a{#2}
+	\let\yy\@empty
+	\noindent\kern-.35zw\relax
+	\expandafter\@for\expandafter\reserved@b\expandafter:=\reserved@a%
+	\do{%
+		\ifx\@empty\yy%
+			\def\yy{\reserved@b}%
+			\ignorespaces\noindent\kintou{7zw}{\gt\reserved@b}\unskip%
+			\else%
+			\hbox to.75zw{\normalsize\hss\raise.35ex\hbox{$\bullet$}\hss}%
+			\ignorespaces\kintou{7zw}{\gt\reserved@b}\unskip%
+		\fi%
+	}
+	\ignorespaces\@ifnotempty{#1}{$^{#1}$}\vskip-.35\baselineskip\relax%
+	{\footnotesize\baselineskip10pt$\langle$#3$\rangle$}\\%
+	{\footnotesize\baselineskip10pt\emailname#4\unskip\par}
+	\endgroup
+	\vskip3mm\relax}
+
+
+\newbox\jabstractbox
+\newbox\newjabst@box
+\newdimen\height@abst \height@abst\z@
+\newdimen\height@new \height@new\z@
+\newdimen\width@abst \width@abst\z@
+\def\setjabstract{%
+\global\setbox\jabstractbox\hbox\bgroup\begin{minipage}{144mm}%% 
+\parindent1zw%
+}
+\def\endsetjabstract{\end{minipage}\egroup
+\height@abst\ht\jabstractbox
+\advance\height@abst\dp\jabstractbox
+\advance\height@abst by 6.8mm%
+\vbox to\height@abst{\hrule
+\colorbox[cmyk]{0.1,0,0,0}{\hbox{\vbox{
+\hbox to\textwidth{\vrule\vbox to3mm{\null\vss}\hss\vrule}
+\hbox to\textwidth{\vrule\kern3mm\box\jabstractbox\hss\vrule}
+\hbox to\textwidth{\vrule\vbox to3.8mm{\vss\null}\hss\vrule}
+}}}
+\vss
+\hrule}
+}
+
+
+%% 均等割り
+\def\kintou#1#2{%
+\setbox1\hbox{#2}\settowidth\@tempdimb{あ}%
+\leavevmode
+\ifdim\wd1>5.5\@tempdimb #2
+\else
+		\hbox to#1{%
+			\kanjiskip=0pt plus 1fill minus 1fill%%
+			\xkanjiskip\kanjiskip%
+			#2}
+\fi
+}
+
+\def\footnoterule{\kern-3\p@
+  \hrule \@width\textwidth \kern 5.6\p@}
+
+\def\maketitle{%
+   \par
+   \begingroup
+   \if@twocolumn
+      \ifnum \col@number=\@ne \@maketitle
+      \else                   \twocolumn[\@maketitle]%
+      \fi
+   \else
+      \newpage
+      \global\@topnum\z@
+      \@maketitle
+   \fi
+   \@thanks
+   \endgroup
+   \setcounter{footnote}{0}%
+   \global\let\maketitle\relax
+   \pagestyle{tenmon}}
+
+
+\newbox\@maketitlebox
+\newbox\edatabox
+\newdimen\height@edata \height@edata\z@
+\newdimen\width@edata \width@edata\z@
+%
+\def\@maketitle{%
+\setbox\@maketitlebox\vbox{%
+\null\hrule height\z@ depth\z@%\vspace*{-\topskip}%
+   \begingroup
+   \flushleft\normalsize
+   \leavevmode
+     \ifx\@photolist\@empty\else
+         \let\@elt\@put@photo@elt
+         \hfill\@photolist\unskip\par
+      \fi%
+%%%%%%
+\vskip-\prevdepth\prevdepth\z@
+\vspace*{-29.5mm}
+%
+%
+\advance\@titlewidth -\@photowidth%
+\begin{minipage}{\@titlewidth}
+\huge\bfseries 
+\hangindent1zw\hangafter1\ignorespaces
+\@jtitle
+\end{minipage}
+\par
+%
+%
+%
+\ifx\@jaddresslist\@empty\relax
+	\ifx\@jauthorlist\@empty\else
+	\vskip7mm\relax
+	{\Large
+		\let\@elt\@put@jauthor@elt
+		\@jauthorlist
+	\par}
+	\fi
+	\ifx\@jshozokulist\@empty\else
+	\vskip1mm\relax
+	{\footnotesize\baselineskip10pt
+		\let\@elt\@put@jshozoku@elt
+		\@jshozokulist
+	\par}
+	\fi
+	\ifx\@emaillist\@empty\else
+	\vskip1mm\relax
+	{\footnotesize\baselineskip10pt
+		\let\@elt\@put@email@elt
+		\@emaillist
+	\par}
+	\fi
+%%%%%
+\else
+         \let\@elt\@put@jaddress@elt
+         \@jaddresslist
+\fi
+%%%%
+\ifx\@jabst\@empty
+\else\vskip4mm plus 2mm minus2mm\relax\begin{setjabstract}\@jabst\end{setjabstract}\fi
+%%
+%%
+\global\setbox\edatabox=\vbox\bgroup\hsize\columnwidth
+\leftskip.5em\rightskip.5em
+% sloppy
+  \tolerance 9999%
+  \emergencystretch 2em%
+  \hfuzz .25\p@
+  \vfuzz\hfuzz
+\leavevmode%
+\ifx\@etitle\@empty\else{\bf\normalsize\strut\@etitle\par}\fi
+\ifx\@eauthor\@empty\else{\bf\small\strut\@eauthor\par}\fi
+\ifx\@eshozoku\@empty\else{\small\it\strut\@eshozoku\par}\fi
+\ifx\@eabst\@empty\else\vskip2mm\relax{\small\baselineskip10.5pt\eabstractname:\enspace\@eabst\strut\par}\fi
+\egroup
+	\global\height@edata\ht\edatabox
+	\global\width@edata\columnwidth
+	\advance\width@edata by-.3mm%
+	\advance\height@edata \dp\edatabox
+\endgroup
+\vskip-\prevdepth \nointerlineskip\vskip\baselineskip
+}
+%%%
+%%%
+	\@tempdimb\ht\@maketitlebox \advance\@tempdimb\dp\@maketitlebox
+	\@tempcnta\@tempdimb \@tempcntb\baselineskip
+	\divide\@tempcnta\@tempcntb \@tempdima\@tempcnta\baselineskip
+	\advance\@tempdima-\@tempdimb
+	\box\@maketitlebox
+	\ifdim\@tempdima=\z@\else\advance\@tempdima\baselineskip\vskip\@tempdima\fi
+\@twocolumntrue
+}
+
+
+\setbox2\hbox{\char\euc"A1A1}%
+\setlength\Cht{\ht2}
+\setlength\Cdp{\dp2}
+\setlength\Cwd{\wd2}
+\setlength\Cvs{\baselineskip}
+\setlength\Chs{\wd2}
+
+\newskip\afterbiblineskip
+\def\eabstractname{Abstract}
+%
+\AtEndDocument{%
+\ifvoid\edatabox
+\else
+\advance\height@edata by 7mm%
+\vbox{\noindent\colorbox[cmyk]{0.1,0,0,0}{%
+\hbox to\hsize{\hss\vbox to\height@edata{\kern3mm\box\edatabox\vss}\hss}%
+}}
+\fi}
+
+
+
+\def\sec@section@postfix{.}
+
+\newdimen\@mojihaba \@mojihaba\parindent
+\newcount\nn
+\def\gyouline#1{\setbox0\vbox{#1}\setbox1\hbox{あ}
+\dimen0\ht0 \advance\dimen0\dp0
+\divide\dimen0\baselineskip \nn\dimen0 \advance\nn\@ne%%\tw@
+%%
+	\@tempdima\nn\baselineskip
+	\advance\@tempdima-\ht0 \advance\@tempdima-\dp0
+	\advance\@tempdima-\ht1 \advance\@tempdima-\dp1
+	\divide\@tempdima\tw@ \advance\@tempdima-\baselineskip
+	\@tempdimb\@tempdima
+	\advance\@tempdima\ht0 \advance\@tempdima\dp1
+	\advance\@tempdimb\ht1 \advance\@tempdimb\dp0
+	\xdef\sec@aboveskip{\the\@tempdima}
+	\xdef\sec@belowskip{\the\@tempdimb}
+	}
+
+
+
+\def\@startsection#1#2#3#4#5#6{\if@noskipsec \leavevmode \fi
+	\par \@tempskipa #4\relax
+	\@afterindenttrue
+	\ifdim\@tempskipa<\z@ \@tempskipa-\@tempskipa \@afterindentfalse\fi
+	\if@nobreak \everypar{}\else \addpenalty{\@secpenalty}\fi
+	\ifdim\@tempskipa>\z@
+% Here is the trick for \section.
+		\vskip-\prevdepth \prevdepth\z@ \vskip\baselineskip
+		\vspace*{-\baselineskip}\vskip\@tempskipa\fi
+	\@ifstar
+	{\@ssect{#3}{#4}{#5}{#6}}{\@dblarg{\@sect{#1}{#2}{#3}{#4}{#5}{#6}}}}
+
+% \@sect is modified to cope with `.' for \section and 文字取り
+%
+% \@sect{NAME}{LEVEL}{INDENT}{BEFORESKIP}{AFTERSKIP}{STYLE}[TITLE]{TITLE}
+\def\@sect#1#2#3#4#5#6[#7]#8{\ifnum #2>\c@secnumdepth
+	\def\@svsec{}\else 
+	\refstepcounter{#1}
+								% 2.00(1)>>
+	\let\@@protect\protect \def\protect{\noexpand\protect\noexpand}
+	\edef\@svsec{\csname the#1\endcsname \csname sec@#1@postfix\endcsname
+		\hskip\@mojihaba} \let\protect\@@protect\fi	% 2.00(1)<<
+	\@tempskipa #5\relax
+	\ifdim \@tempskipa<\z@ 
+        	\def\@svsechd{#6\hskip #3\relax\@svsec #8}	% 2.00(1)
+	\else
+        	\begingroup #6\relax
+		\@hangfrom{\hskip #3\relax\@svsec}%
+			{\interlinepenalty\@M \sec@mojidori{#8}\par}%
+		\endgroup
+	\fi \@xsect{#5}}
+
+% \@ssect is modified to cope with 文字取り
+%
+% \@sect{INDENT}{BEFORESKIP}{AFTERSKIP}{STYLE}{TITLE}
+\def\@ssect#1#2#3#4#5{\@tempskipa #3\relax
+	\ifdim \@tempskipa<\z@ \def\@svsechd{#4\hskip #1\relax #5}%
+	\else \begingroup #4%
+		\@hangfrom{\hskip #1}{\interlinepenalty\@M
+			\sec@mojidori{#5}\par}\endgroup
+	\fi \@xsect{#3}}
+
+%% Modify \@xsect to avoid (buggy) \clubpenalty=10000. (H.N.)
+\def\@xsect#1{\@tempskipa #1\relax
+	\ifdim \@tempskipa<\z@
+		\glboal\@nobreakfalse \global\@noskipsectrue
+		\everypar{\global\@noskipsecfalse \hskip-\parindent
+			\begingroup \@svsechd \endgroup \unskip
+			\hskip -#1\everypar{}}%
+	\else
+		\par \nobreak
+		\vskip \@tempskipa 
+		\global\@nobreaktrue
+		\everypar{\global\@nobreakfalse
+			\if@afterindent\else {\setbox0\lastbox}\fi %\everypar{}
+			\everypar{\everyparhook}%
+			}
+	\fi\ignorespaces}
+
+\def\sec@mojidori#1{#1}
+
+
+
+
+%%%%%%%%%%% セクション関係 %%%%%%%%%
+%% sectionは別に考える
+%%%%\def\section{\@startsection{section}{1}{\z@}{\sec@aboveskip}{\sec@belowskip}{\normalfont\large\bf}}
+%%%
+\newif\if@nonumbersection\@nonumbersectionfalse
+\def\section{\@ifstar{\@nonumbersectiontrue\@section}{\@section}}
+\long\def\@section#1{\par%
+\if@nonumbersection\else
+\refstepcounter{section}\protected@edef\@svsec{\csname thesection\endcsname.\hskip1zw\relax}%
+\fi%
+\setbox0\vbox{\large\bf\noindent%
+\if@nonumbersection\else\@hangfrom{\@svsec}\fi\kintou{5zw}{\@inhibitglue#1}}
+\dimen0\ht0 \advance\dimen0\dp0
+\setbox1\hbox{あ}\dimen1\ht1 \advance\dimen1\dp1
+\@tempdimb\baselineskip%
+\@tempdimc\baselineskip \advance\@tempdimc-\dimen1
+\divide\dimen0\@tempdimb \@tempcnta\dimen0
+\advance\@tempcnta\@ne
+\@tempdimb=\@tempcnta\@tempdimb
+\advance\@tempdimb\dimen1
+%%
+\vskip-\prevdepth\prevdepth\z@
+\vskip\@tempdimc\relax
+%%%%%\vbox to\@tempdimb{\hrule\vss\noindent\box0\vss\hrule}\nobreak%
+\vbox to\@tempdimb{\vss\noindent\box0\vss}\nobreak%
+%\vbox to\@tempdimb{\vss\noindent\box0\vss}\nobreak
+%\divide\dimen0\baselineskip%
+%\nn\dimen0\advance\nn\thr@@%
+%\@tempdima\nn\baselineskip%
+%\@tempdimb\@tempdima%
+%\setbox1\hbox{#1}\dimen1\ht1 \advance\dimen1\dp1%
+%\advance\@tempdima-\dimen1%
+%\dimen2\ht1%
+%\vskip-\prevdepth\prevdepth\z@%
+%\vbox to\@tempdimb{\kern-\dimen2\vfil\vbox to\@tempdima{\hrule\vss\box0\vss\hrule}\vfil}%
+%\vskip-\prevdepth\prevdepth\z@\vspace*{-\baselineskip}%
+\@nonumbersectionfalse
+}
+
+\def\subsection{\@startsection
+	{subsection}{2}{\z@}{\z@}{\z@}{\normalfont\normalsize\bf}}
+\def\subsubsection{\@startsection
+	{subsubsection}{3}{\z@}{\z@}{\z@}{\normalfont\normalsize\bf}}
+
+
+
+
+
+%% list環境
+\def\labelenumi{\theenumi)} 
+\def\theenumi{\arabic{enumi}} 
+\def\labelenumii{(\theenumii)}
+\def\theenumii{\alph{enumii}}
+\def\p@enumii{\theenumi}
+\def\labelenumiii{(\theenumiii)}
+\def\theenumiii{\roman{enumiii}}
+\def\p@enumiii{\theenumi(\theenumii)}
+
+\def\enumerate{\ifnum \@enumdepth >3 \@toodeep\else
+	\advance\@enumdepth \@ne 
+	\edef\@enumctr{enum\romannumeral\the\@enumdepth}
+	\list{\hfill\csname label\@enumctr\endcsname}{\usecounter
+		{\@enumctr}\def\makelabel##1{##1\hss}%
+		\leftmargin3zw\labelwidth1.75zw\labelsep.5zw%
+		\topsep\z@\parsep\z@\partopsep\z@\itemsep\z@}\fi}
+\let\endenumerate\endlist
+%
+\def\labelitemi{\scriptsize$\bullet$}
+\def\labelitemii{---}
+%
+\def\itemize{\ifnum \@itemdepth >3 \@toodeep\else \advance\@itemdepth \@ne
+	\edef\@itemitem{labelitem\romannumeral\the\@itemdepth}%
+	\list{\csname\@itemitem\endcsname}{\def\makelabel##1{\hss##1\hss}%
+		\labelwidth1.25zw \labelsep\z@
+		\ifnum\@itemdepth=\tw@ \leftmargin1zw\fi
+		\topsep\z@\parsep\z@\partopsep\z@\itemsep\z@}\fi}
+\let\enditemize\endlist
+%
+\def\description{\list{}{%
+	\labelwidth\z@
+	\itemindent-\leftmargin \labelsep1zw
+	\topsep\z@\parsep\z@\partopsep\z@\itemsep\z@
+	\def\makelabel##1{\bf ##1}}}
+\let\enddescription\endlist
+%
+%
+
+\def\verse{\let\\=\@centercr 
+	\list{}{\itemindent-1zw \listparindent\itemindent 
+	\rightmargin\leftmargin \advance\leftmargin1zw
+	\topsep\z@\parsep\z@\partopsep\z@\itemsep\z@}\item[]}
+\let\endverse\endlist
+\def\quotation{\list{}{\listparindent1zw \itemindent\listparindent
+	\rightmargin\leftmargin
+	\topsep\z@\parsep\z@\partopsep\z@\itemsep\z@}\item[]}
+\let\endquotation\endlist
+\def\quote{\list{}{\rightmargin\leftmargin}\item[]}
+\let\endquote\endlist
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%  2段組中の1段組脚注     %%%%%%%
+%%%%%  その２を採用           %%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% その１
+\long\def\fakefootnote#1#2{%
+	\begin{figure}[b]
+		\vspace*{-\textfloatsep}
+		\vskip\skip\footins
+		\hbox to\z@{\begin{minipage}{\textwidth}
+			\footnoterule
+			\xdef\@thefnmark{#1}%
+			\reset@font
+			\footnotesize
+			\@makefntext{#2}%
+			\end{minipage}\hss}
+	\end{figure}%
+}
+
+
+%% その２
+\long\def\footnote#1{\par%
+\stepcounter{footnote}%
+\protected@xdef\@thefnmark{\hbox{*}\thefootnote\ }%
+\@makefntext{\rule\z@\footnotesep\ignorespaces#1\hangindent2zw\hangafter1\@finalstrut\strutbox}%
+\par
+}
+
+
+%%%%%%%%%%%%% caption %%%%%%%%%%%%%%
+%
+\newdimen\captionwidth \captionwidth=194pt
+%%\advance\captionwidth-2zw
+\renewcommand{\figurename}{図}
+\renewcommand{\fnum@figure}{\figurename~\thefigure.}
+\renewcommand{\tablename}{表}
+\renewcommand{\fnum@table}{\tablename~\thetable}
+\def\cap@afterskip{\vskip8pt\relax}
+\def\cap@beforeskip{\vskip8pt\relax}
+%
+\long\def\@caption#1[#2]#3{%
+  \par
+  \begingroup
+    \@parboxrestore
+	\footnotesize
+    \if@minipage
+      \@setminipage
+    \fi
+    \@makecaption{\csname fnum@#1\endcsname}{\ignorespaces #3}\par%
+  \endgroup}
+\long\def\@makecaption#1#2{%
+\cap@beforeskip
+  \setbox\@tempboxa\vbox{\hsize\captionwidth\leavevmode\baselineskip12pt\@hangfrom{#1\hskip1em\relax}#2}
+  	\ifdim\ht\@tempboxa<\baselineskip
+  		\hbox to\hsize{\hss%
+			#1\hskip1em\relax#2\hss}
+	\else
+		\hbox to\hsize{\hss\box\@tempboxa\hss}
+	\fi
+\cap@afterskip}
+
+
+%%%%
+%%%% 以下 ipsjcommon.sty 参照 
+%%%%
+\def\figure{\let\cap@afterskip\relax\footnotesize\@float{figure}}
+\def\endfigure{\end@float}
+\@namedef{figure*}{\let\cap@afterskip\relax\let\captionwidth\textwidth\footnotesize\@dblfloat{figure}}
+\@namedef{endfigure*}{\end@dblfloat}
+
+\def\table{\let\cap@beforeskip\relax\footnotesize\@float{table}}
+\def\endtable{\end@float}
+\@namedef{table*}{\let\cap@beforeskip\relax\let\captionwidth\textwidth\footnotesize\@dblfloat{table}}
+\@namedef{endtable*}{\end@dblfloat}
+
+\let\latex@float\@float
+\let\latex@dbflt\@dbflt
+\def\@float{\hsize\columnwidth \latex@float}
+\def\@dbflt{\hsize\textwidth \latex@dbflt}
+\let\latex@xfloat\@xfloat					% 1.06(3)
+\def\@xfloat#1[#2]{\latex@xfloat#1[#2]\footnotesize}
+								% 1.06(3)
+\def\end@float{\flt@endfloat
+	\ifdim\bib@adjustheight=-\maxdimen\else
+		\advance\bib@adjustheight\@tempdima
+		\global\advance\bib@adjustheight\baselineskip \fi
+	\ifnum\@floatpenalty <\z@
+		\@nameuse{@largefloatcheck}%			% 2.00(2)
+		\@cons\@currlist\@currbox
+	\ifdim \ht\@currbox >\textheight 
+		\ht\@currbox\textheight \fi
+	\ifnum\@floatpenalty < -\@Mii 
+        	\penalty -\@Miv 
+		\@tempdima\prevdepth \vbox{} \prevdepth\@tempdima
+		\penalty\@floatpenalty
+	\else \vadjust{\penalty -\@Miv \vbox{}\penalty\@floatpenalty}\@esphack
+	\fi\fi}
+\def\end@dblfloat{\if@twocolumn \flt@endfloat
+	\ifnum\@floatpenalty <\z@ \@cons\@dbldeferlist\@currbox\fi
+	\ifnum \@floatpenalty =-\@Mii \@esphack\fi\else\end@float\fi}
+\def\flt@endfloat{\par \vskip\z@
+	\global\@minipagefalse \@nameuse{outer@nobreak}\egroup	% 2.00(2)
+	\@nameuse{color@endbox}\@normalsize			% 2.00(2)
+	\@tempdima\ht\@currbox \advance\@tempdima\dp\@currbox
+	\divide\@tempdima\baselineskip \@tempcnta\@tempdima
+	\advance\@tempcnta\@ne \@tempdima\@tempcnta\baselineskip
+	\global\setbox\@currbox\vbox to\@tempdima{\vfil\box\@currbox\vfil}}
+
+
+\def\bibitem{\@ifnextchar[\@lbibitem\@bibitem}
+\def\@lbibitem[#1]#2{\item[]\if@filesw
+      {\let\protect\noexpand
+       \immediate
+       \write\@auxout{\string\bibcite{#2}{#1}}}\fi\ignorespaces}
+\def\@bibitem#1{\item\if@filesw \immediate\write\@auxout
+       {\string\bibcite{#1}{}}\fi\ignorespaces}
+\def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\def\bibcite{\@newl@bel b}
+\let\citation\@gobble
+\let\value\@gobble
+\DeclareRobustCommand\cite{%
+  \@ifnextchar [{\@tempswatrue\@citex}{\@tempswafalse\@citex[]}}
+\def\@citex[#1]#2{\leavevmode
+  \let\@citea\@empty
+  \@cite{\@for\@citeb:=#2\do
+    {\@citea\def\@citea{,\penalty\@m\ }%
+     \edef\@citeb{\expandafter\@firstofone\@citeb\@empty}%
+     \if@filesw\immediate\write\@auxout{\string\citation{\@citeb}}\fi
+     \@ifundefined{b@\@citeb}{\hbox{\reset@font\bfseries ?}%
+       \G@refundefinedtrue
+       \@latex@warning
+         {Citation `\@citeb' on page \thepage \space undefined}}%
+       {\@cite@ofmt{\csname b@\@citeb\endcsname}}}}{#1}}
+\let\bibdata=\@gobble
+\let\bibstyle=\@gobble
+\def\@biblabel#1{[#1]}
+
+
+
+\newif\if@sankoumode\@sankoumodefalse
+%%%
+\def\gyougyou#1{%\par%
+\if@sankoumode
+\setbox0\vbox{\bf\leavevmode\kintou{5zw}{#1}}%
+\else
+\setbox0\vbox{\bf\leavevmode#1}%
+\fi
+\dimen0\ht0 \advance\dimen0\dp0
+\setbox1\hbox{あ}\dimen1\ht1 \advance\dimen1\dp1
+\@tempdimb\baselineskip%
+\@tempdimc\baselineskip \advance\@tempdimc-\dimen1
+\divide\dimen0\@tempdimb \@tempcnta\dimen0
+\advance\@tempcnta\@ne
+\@tempdimb=\@tempcnta\@tempdimb
+\advance\@tempdimb\dimen1
+\vskip-\prevdepth\prevdepth\z@
+\vskip\@tempdimc\relax
+\if@sankoumode%
+\vbox to\@tempdimb{\vss\hbox to\hsize{\hss\hbox{\bf\kintou{5zw}{#1}}\hss}\vss}%
+\else
+\vbox to\@tempdimb{\vss\hbox to\hsize{\bf#1\hss}}%
+\fi
+\nobreak}
+
+\def\shaji{\vskip\baselineskip\relax\noindent\hbox{\gt 謝　辞}\par}
+
+%
+\def\bib@refname{参考文献}
+\def\thebibliography#1{\@sankoumodetrue%
+	\gyougyou{\bib@refname}\nobreak%
+	\list{\arabic{enumi}\rlap{)}}%
+	     {\footnotesize\baselineskip10pt \leftmargin2em \labelwidth\z@
+		\labelsep1em \itemindent0em
+		\usecounter{enumi}\def\makelabel##1{\hss\llap{##1}}}
+	\def\newblock{\hskip .11em plus .33em minus .07em}
+	\sloppy \frenchspacing
+	\def\ {\hskip\z@ plus\fontdimen\thr@@\font \penalty5000\relax}}
+\newdimen\bib@adjustheight \bib@adjustheight-\maxdimen
+\def\endthebibliography{\endlist \par \@normalsize
+	\@tempdima\@colht \advance\@tempdima-\@colroom
+	\advance\@tempdima\pagetotal \advance\@tempdima-\prevdepth
+	\advance\@tempdima-\topskip
+	\@tempdimb\@tempdima \divide\@tempdima\baselineskip
+	\@tempcnta\@tempdima \@tempdima\@tempcnta\baselineskip
+	\advance\@tempdima-\@tempdimb
+	\ifdim\@tempdima<\z@ \advance\@tempdima\baselineskip \fi
+	\vskip-\prevdepth \vskip\@tempdima \prevdepth\z@
+	\bib@adjustheight\@tempdimb \advance\bib@adjustheight\@tempdima
+	\global\advance\bib@adjustheight\topskip
+	\if@firstcolumn\else\global\advance\bib@adjustheight\@M pt\fi
+	\@sankoumodefalse}
+
+
+%%%%%% Box Height Adjustment and Displayed Math %%%%%%
+
+\newbox\adj@boxa \newbox\adj@boxb
+\newdimen\adj@height
+\@tempdima\baselineskip \advance\@tempdima-\topskip
+\edef\adj@minaboveclearance{\the\@tempdima}
+\@tempdima\baselineskip \advance\@tempdima-1ex
+\edef\adj@maxaboveclearance{\the\@tempdima}
+
+\setbox0\hbox{あ}%
+\@tempdima\baselineskip \advance\@tempdima-\ht0 \advance\@tempdima\dp0
+\edef\adj@bhd{\the\@tempdima}
+
+% 2.01(1) >>
+\def\adjustvboxheight{\ifinner \let\@tempa\relax
+	\let\endadjustvboxheight\relax \let\@endadjustvboxheight\relax
+	\else \let\@tempa\@adjustvboxheight \fi \@tempa}
+\def\@adjustvboxheight{\par\penalty\z@
+	\global\setbox\adj@boxa\vbox\bgroup\relax		% 1.01(3)
+	\let\@footnotetext\@mpfootnotetext			% 2.02(1)
+%								% 2.05(1)
+	\hsize\columnwidth}
+% 2.01(1) <<
+\def\endadjustvboxheight{\adj@closebox \adj@putbox
+	\ifvoid\@mpfootins\else\insert\footins{\unvbox\@mpfootins}\fi
+%								% 2.02(1)
+	\global\@ignoretrue\@endparenv}
+\def\adj@closebox{\egroup \normalsize
+	\boxmaxdepth\dp\strutbox			% 1.01(1,3), 2.13(2)
+	\advance\boxmaxdepth-1pt				% 2.13(2)
+	\setbox\adj@boxa\vbox{\unvbox\adj@boxa}			% 1.01(3)
+	\adj@height\ht\adj@boxa
+	\advance\adj@height\adj@minaboveclearance\relax
+	\@tempdima\adj@height \divide\adj@height\baselineskip
+	\@tempcnta\adj@height \adj@height\@tempcnta\baselineskip
+	\ifdim\adj@height<\@tempdima \advance\adj@height\baselineskip\fi}
+\def\adj@putbox{\vskip-\prevdepth \prevdepth\z@ \vskip\baselineskip
+	\vspace*{-\baselineskip}\advance\@tempdima-\adj@height
+	\@tempdima-\@tempdima \advance\@tempdima\adj@minaboveclearance\relax
+	\@tempdimb\dp\adj@boxa
+	\ifdim\@tempdima>\adj@maxaboveclearance\relax
+		\advance\@tempdima-\@tempdimb \advance\@tempdima\adj@bhd\relax
+		\divide\@tempdima\tw@
+		\vbox to\adj@height{\vskip\@tempdima \box\adj@boxa \vss}
+	\else
+	\vbox to\adj@height{\vfil\box\adj@boxa\vskip-\@tempdimb}%
+	\fi}
+
+
+\newcount\adj@deadcycle
+\@namedef{adjustvboxheight*}{\adjustvboxheight}
+\@namedef{endadjustvboxheight*}{\@endadjustvboxheight}
+\def\@endadjustvboxheight{\global\adj@deadcycle10\relax
+	\@iendadjustvboxheight
+	\ifvoid\@mpfootins\else\insert\footins{\unvbox\@mpfootins}\fi
+%								% 2.05(2)
+	\global\@ignoretrue\@endparenv}
+\def\@iendadjustvboxheight{\adj@closebox
+	\ifnum\adj@deadcycle<\@ne
+	\typeout{---I cannot adjust too tall/deep box---}\fi    % 2.00(3)
+	\global\advance\adj@deadcycle\m@ne
+	\ifdim\pagegoal=\maxdimen
+		\@tempdimb\@colht \advance\@tempdimb-\topskip
+		\advance\@tempdimb\baselineskip
+	\else \@tempdimb\pagegoal
+		\advance\@tempdimb-\pagetotal \advance\@tempdimb-\pagedepth
+		\advance\@tempdimb\prevdepth \fi		% 1.01(4a)
+	\let\next\relax
+	\ifdim\adj@height<\@tempdimb \adj@putbox \else
+	\ifdim\adj@height=\@tempdimb \adj@putbox \else
+	\divide\@tempdimb\baselineskip \@tempcnta\@tempdimb	% 1.01(4b)>>
+	\@tempdimb\@tempcnta\baselineskip
+	\advance\@tempdimb-\adj@minaboveclearance\relax		% 1.01(4b)<<
+	\setbox\adj@boxa\vbox{\allowbreak\unvbox\adj@boxa}
+	\vbadness\@M \splittopskip\z@ \splitmaxdepth\@maxdepth	%1.01(1)
+	\setbox\@tempboxa\vsplit\adj@boxa to\@tempdimb
+	\setbox\adj@boxb\copy\adj@boxa
+	\setbox\@tempboxa\vbox{\unvbox\@tempboxa}
+	\@tempdimb\ht\@tempboxa \advance\@tempdimb\dp\@tempboxa
+	\ifdim\@tempdimb>\z@
+		\setbox\adj@boxa\vbox\bgroup\unvbox\@tempboxa
+		\adj@closebox \adj@putbox \newpage
+	\else \newpage \fi
+	\setbox\adj@boxa\vbox\bgroup\unvbox\adj@boxb
+	\let\next\@iendadjustvboxheight \fi\fi \next}
+
+\def\adj@eqindent{\@mojihaba}
+\def\[{\adjustvboxheight%\advance\@totalleftmargin\adj@eqindent\relax
+	\hbox to\hsize\bgroup\hskip\@totalleftmargin$\displaystyle\hfil}
+\def\]{$\hfil\egroup\endadjustvboxheight\@doendpe\ignorespaces} % 2.03(1)
+\def\equation{\refstepcounter{equation}\[}
+\def\endequation{\hfill\@eqnnum$\egroup\endadjustvboxheight}
+\def\theequation{\arabic{equation}}
+\def\@eqnnum{{\rm (\theequation)}}
+
+\renewenvironment{equation*}{\equation}{\let\@eqnnum\relax\endequation}
+
+\def\adj@eqnlineskip{4pt}
+\def\adj@eqnlineskiplimit{3pt}
+\def\eqnarray{\futurelet\@tempa\adj@eqnarray}
+\def\adj@eqnarray{\ifx\@tempa[%]
+	\let\next\adj@ieqnarray\else\let\next\adj@xeqnarray\fi\next}
+\def\adj@ieqnarray[#1]{\@ifundefined{adj@xeqnarray#1}%
+	{\ipsj@warning{Unknown eqnarray option `#1'}\adj@xeqnarray}% 2.00(3)
+	{\@nameuse{adj@xeqnarray#1}}}
+\newdimen\eqarcolsep%
+\eqarcolsep=0.12em
+\def\adj@xeqnarray{\adjustvboxheight
+	\stepcounter{equation}\let\@currentlabel=\theequation
+	\global\@eqnswtrue
+	\global\@eqcnt\z@
+	\tabskip\@centering%\z@
+	\let\\=\@eqncr
+	\lineskip\adj@eqnlineskip \lineskiplimit\adj@eqnlineskiplimit \jot\z@
+	\halign to \hsize\bgroup\@eqnsel\hskip\@totalleftmargin
+	\hskip\@centering%
+		$\displaystyle\tabskip\z@skip{##}$\@eqnsel
+      		&\global\@eqcnt\@ne\hskip \tw@\eqarcolsep \hfil${##}$\hfil
+      		&\global\@eqcnt\tw@ \hskip \tw@\eqarcolsep
+         	$\displaystyle{##}$\hfil\tabskip\@centering
+      		&\global\@eqcnt\thr@@ \hb@xt@\z@\bgroup\hss##\egroup
+         	\tabskip\z@skip\cr
+		}
+
+\def\adj@xeqnarrays{\let\endadjustvboxheight\@endadjustvboxheight
+	\adj@xeqnarray}
+\@namedef{adj@xeqnarrays!}{\par\let\adjustvboxheight\relax
+	\let\endadjustvboxheight\relax \adj@xeqnarray}
+\def\endeqnarray{\@@eqncr \egroup \global\advance\c@equation\m@ne
+	\endadjustvboxheight}
+
+
+%%%%%%%
+\arraycolsep5pt \tabcolsep6pt \arrayrulewidth.4pt \doublerulesep1pt 
+\tabbingsep.5\@mojihaba
+
+\skip\@mpfootins\skip\footins
+
+%% We simply allow (not encourage) club and widow lines. (H.N.)
+\clubpenalty\z@ \widowpenalty\z@ \displaywidowpenalty\z@
+
+% The following redefinition influences \linebreak etc.
+\def\sloppy{\tolerance9999\hbadness9999\hfuzz.5\p@ \vfuzz.5\p@}
+
+
+%% kinsoku.tex
+\prebreakpenalty`!=10000
+\prebreakpenalty`"=10000
+\postbreakpenalty`\#=500
+\postbreakpenalty`\$=500
+\postbreakpenalty`\%=500
+\postbreakpenalty`\&=500
+\postbreakpenalty`\`=10000
+\prebreakpenalty`'=10000
+\prebreakpenalty`)=10000
+\postbreakpenalty`(=10000
+\prebreakpenalty`*=500
+\prebreakpenalty`+=500
+\prebreakpenalty`-=10000
+\prebreakpenalty`.=10000
+\prebreakpenalty`,=10000
+\prebreakpenalty`/=500
+\prebreakpenalty`;=10000
+\prebreakpenalty`?=10000
+\prebreakpenalty`:=10000
+\prebreakpenalty`]=10000
+\postbreakpenalty`[=10000
+\prebreakpenalty`、=10000
+\prebreakpenalty`。=10000
+\prebreakpenalty`，=10000
+\prebreakpenalty`．=10000
+\prebreakpenalty`・=10000
+\prebreakpenalty`：=10000
+\prebreakpenalty`；=10000
+\prebreakpenalty`？=10000
+\prebreakpenalty`！=10000
+\prebreakpenalty\jis"212B=10000
+\prebreakpenalty\jis"212C=10000
+\prebreakpenalty\jis"212D=10000
+\postbreakpenalty\jis"212E=10000
+\prebreakpenalty\jis"2139=10000
+\prebreakpenalty\jis"2144=250
+\prebreakpenalty\jis"2145=250
+\postbreakpenalty\jis"2146=10000
+\prebreakpenalty\jis"2147=10000
+\postbreakpenalty\jis"2148=10000
+\prebreakpenalty\jis"2149=10000
+\prebreakpenalty`）=10000
+\postbreakpenalty`（=10000
+\prebreakpenalty`｝=10000
+\postbreakpenalty`｛=10000
+\prebreakpenalty`］=10000
+\postbreakpenalty`［=10000
+\postbreakpenalty`‘=10000
+\prebreakpenalty`’=10000
+\postbreakpenalty\jis"214C=10000
+\prebreakpenalty\jis"214D=10000
+\postbreakpenalty\jis"2152=10000
+\prebreakpenalty\jis"2153=10000
+\postbreakpenalty\jis"2154=10000
+\prebreakpenalty\jis"2155=10000
+\postbreakpenalty\jis"2156=10000
+\prebreakpenalty\jis"2157=10000
+\postbreakpenalty\jis"2158=10000
+\prebreakpenalty\jis"2159=10000
+\postbreakpenalty\jis"215A=10000
+\prebreakpenalty\jis"215B=10000
+\prebreakpenalty`ー=10000
+\prebreakpenalty`＋=200
+\prebreakpenalty`−=200
+\prebreakpenalty`＝=200
+\postbreakpenalty`＃=200
+\postbreakpenalty`＄=200
+\postbreakpenalty`％=200
+\postbreakpenalty`＆=200
+\prebreakpenalty`ぁ=10000
+\prebreakpenalty`ぃ=10000
+\prebreakpenalty`ぅ=10000
+\prebreakpenalty`ぇ=10000
+\prebreakpenalty`ぉ=10000
+\prebreakpenalty`っ=10000
+\prebreakpenalty`ゃ=10000
+\prebreakpenalty`ゅ=10000
+\prebreakpenalty`ょ=10000
+\prebreakpenalty\jis"246E=10000
+\prebreakpenalty`ァ=10000
+\prebreakpenalty`ィ=10000
+\prebreakpenalty`ゥ=10000
+\prebreakpenalty`ェ=10000
+\prebreakpenalty`ォ=10000
+\prebreakpenalty`ッ=10000
+\prebreakpenalty`ャ=10000
+\prebreakpenalty`ュ=10000
+\prebreakpenalty`ョ=10000
+\prebreakpenalty\jis"256E=150
+\prebreakpenalty\jis"2575=150
+\prebreakpenalty\jis"2576=150
+\xspcode`(=1
+\xspcode`)=2
+\xspcode`[=1
+\xspcode`]=2
+\xspcode``=1
+\xspcode`'=2
+\xspcode`;=2
+\xspcode`,=2
+\xspcode`.=2
+\inhibitxspcode`、=1
+\inhibitxspcode`。=1
+\inhibitxspcode`，=1
+\inhibitxspcode`．=1
+\inhibitxspcode`；=1
+\inhibitxspcode`？=1
+\inhibitxspcode`）=1
+\inhibitxspcode`（=2
+\inhibitxspcode`］=1
+\inhibitxspcode`［=2
+\inhibitxspcode`｝=1
+\inhibitxspcode`｛=2
+\inhibitxspcode`‘=2
+\inhibitxspcode`’=1
+\inhibitxspcode`“=2
+\inhibitxspcode`”=1
+\inhibitxspcode`〔=2
+\inhibitxspcode`〕=1
+\inhibitxspcode`〈=2
+\inhibitxspcode`〉=1
+\inhibitxspcode`《=2
+\inhibitxspcode`》=1
+\inhibitxspcode`「=2
+\inhibitxspcode`」=1
+\inhibitxspcode`『=2
+\inhibitxspcode`』=1
+\inhibitxspcode`【=2
+\inhibitxspcode`】=1
+\inhibitxspcode`—=0
+\inhibitxspcode`〜=0
+\inhibitxspcode`…=0
+\inhibitxspcode`￥=0
+\inhibitxspcode`°=1
+\inhibitxspcode`′=1
+\inhibitxspcode`″=1
+\inhibitxspcode`〒=2
+
+%%% 段落の頭へのグルー禁止(jsarticle.clsより)
+\def\@inhibitglue{%
+  \futurelet\@let@token\@@inhibitglue}
+\def\@@inhibitglue{%
+  \ifx\@let@token「
+    \inhibitglue
+  \else
+    \ifx\@let@token（
+      \inhibitglue
+    \else
+      \ifx\@let@token『
+        \inhibitglue
+      \else
+        \ifx\@let@token［
+          \inhibitglue
+        \fi
+      \fi
+    \fi
+  \fi}
+\let\everyparhook=\@inhibitglue
+\AtBeginDocument{\everypar{\everyparhook}}
+\def\@doendpe{%
+  \@endpetrue
+  \def\par{%
+    \@restorepar\everypar{\everyparhook}\par\@endpefalse}%
+  \everypar{{\setbox\z@\lastbox}\everypar{\everyparhook}\@endpefalse\everyparhook}}
+\def\@item[#1]{%
+  \if@noparitem
+    \@donoparitem
+  \else
+    \if@inlabel
+      \indent \par
+    \fi
+    \ifhmode
+      \unskip\unskip \par
+    \fi
+    \if@newlist
+      \if@nobreak
+        \@nbitem
+      \else
+        \addpenalty\@beginparpenalty
+        \addvspace\@topsep
+        \addvspace{-\parskip}%
+      \fi
+    \else
+      \addpenalty\@itempenalty
+      \addvspace\itemsep
+    \fi
+    \global\@inlabeltrue
+  \fi
+  \everypar{%
+    \@minipagefalse
+    \global\@newlistfalse
+    \if@inlabel
+      \global\@inlabelfalse
+      {\setbox\z@\lastbox
+       \ifvoid\z@
+         \kern-\itemindent
+       \fi}%
+      \box\@labels
+      \penalty\z@
+    \fi
+    \if@nobreak
+      \@nobreakfalse
+      \clubpenalty \@M
+    \else
+      \clubpenalty \@clubpenalty
+      \everypar{\everyparhook}%
+    \fi\everyparhook}%
+  \if@noitemarg
+    \@noitemargfalse
+    \if@nmbrlist
+      \refstepcounter\@listctr
+    \fi
+  \fi
+  \sbox\@tempboxa{\makelabel{#1}}%
+  \global\setbox\@labels\hbox{%
+    \unhbox\@labels
+    \hskip \itemindent
+    \hskip -\labelwidth
+    \hskip -\labelsep
+    \ifdim \wd\@tempboxa >\labelwidth
+      \box\@tempboxa
+    \else
+      \hbox to\labelwidth {\unhbox\@tempboxa}%
+    \fi
+    \hskip \labelsep}%
+  \ignorespaces}
+\def\@afterheading{%
+  \@nobreaktrue
+  \everypar{%
+    \if@nobreak
+      \@nobreakfalse
+      \clubpenalty \@M
+      \if@afterindent \else
+        {\setbox\z@\lastbox}%
+      \fi
+    \else
+      \clubpenalty \@clubpenalty
+      \everypar{\everyparhook}%
+    \fi\everyparhook}}
+\def\@gnewline #1{%
+  \ifvmode
+    \@nolnerr
+  \else
+    \unskip \reserved@e {\reserved@f#1}\nobreak \hfil \break \null
+    \inhibitglue \ignorespaces
+  \fi}
+
+
+\endinput

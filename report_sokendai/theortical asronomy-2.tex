@@ -1,0 +1,491 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+
+% 数式
+\usepackage{amsmath,amsfonts}
+\usepackage{bm}
+% 画像
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{here} %画像の表示位置調整用
+\usepackage{type1cm}
+
+%A4: 21.0 x 29.7cm
+
+
+\begin{document}
+
+\title{理論天文学概論　後半レポート課題}
+\author{20254051 宇佐美昂成}
+\date{\today}
+\maketitle
+
+\section{課題B:問題1}
+% 円盤銀河の円盤部の密度分布を与えるモデルの1つとしてメステル円盤がある。この円盤は
+% ガスの自己重力と遠心力が力学平衡になる解の1つで、$\Sigma(r) = \Sigma_0 / r$と表せる。
+% 与えられた位相空間分布関数 $f(E, L_z)$ から、メステル円盤の面密度分布を導出する。
+
+% section{問題設定}
+%===========================================================
+
+本レポートでは、以下の問題設定に基づき、メステル円盤(Mestel disk)の面密度分布を導出する。
+
+\begin{quote}
+円盤銀河の円盤部の密度分布を与えるモデルの一つとしてメステル円盤(Mestel disk, Mestel 1963)がある。この円盤はガスの自己重力と遠心力が力学平衡になる解の一つで、
+$$
+\Sigma(r) = \Sigma_0 \frac{r_0}{r} \quad (r \le r_0)
+$$
+のような密度分布を持つ。
+
+位相空間分布関数が以下で与えられる時、上記面密度分布を位相空間分布関数から導出せよ。
+$$
+f(E, L_z) = 
+\begin{cases}
+    A(L_z/r_0 v_c)^\alpha e^{\frac{\epsilon}{\sigma^2}} & \dots L_z > 0 \\
+    0 & \dots L_z < 0
+\end{cases}
+$$
+$$
+\alpha = \frac{v_c^2}{\sigma^2} - 1, \quad v_c: \text{回転速度}, \sigma: \text{速度分散}, A: \text{定数}
+$$
+ここで、$\epsilon, L_z$はそれぞれ、エネルギーと鉛直方向の角運動量である。
+\end{quote}
+
+\subsection{前提条件}
+問題で与えられた位相空間分布関数 $f(E, L_z)$ は、指数の肩に $\epsilon/\sigma^2$ を持つ。
+ここで与えられている$\mathrm{\epsilon}$は規格化されたエネルギーにマイナス符号が付いている
+ものであるため以下では$\mathrm{\epsilon=-E}$として考える。
+% 物理的な粒子系において、エネルギー $E$ が大きい状態の粒子の存在確率は、通常、指数関数的に減少する。もし分布関数が $e^{E/\sigma^2}$ に比例する場合、エネルギーが大きい粒子ほど指数関数的に多く存在することになり、系の全エネルギーや質量が発散してしまう。これは物理的に非現実的な状況である。
+% 安定な束縛系を記述する分布関数（例えばシュワルツシルト分布関数）は、$f \propto e^{-E/\sigma^2}$ の形をとる。これは、エネルギーが高い状態が実現しにくいことを示す、統計力学におけるボルツマン因子と同様の形式である。
+
+
+% 以上の物理的考察から、本レポートでは問題の与式は $e^{-E/\sigma^2}$ の誤記であると仮定し、以下の分布関数を用いて導出を進める。
+\begin{equation}
+f(E, L_z) = 
+\begin{cases}
+    A \left(\frac{L_z}{r_0 v_c}\right)^\alpha \exp\left(-\frac{E}{\sigma^2}\right) & (L_z > 0) \\
+    0 & (L_z < 0)
+\end{cases}
+\label{eq:dist_func}
+\end{equation}
+
+\subsection{基本関係式}
+円盤のある半径 $r$ における面密度 $\Sigma(r)$ は、その地点での位相空間分布関数 $f(E, L_z)$ を速度空間 $(v_r, v_\phi)$ 全体で積分することで得られる。
+\begin{equation}
+\Sigma(r) = \iint f(E, L_z) \, dv_r \, dv_\phi
+\label{eq:sigma_def}
+\end{equation}
+ここで、$v_r$ は動径方向の速度、$v_\phi$ は方位角方向の速度である。
+
+エネルギー $E$ と角運動量 $L_z$ は、これらの速度成分と重力ポテンシャル $\Phi(r)$ を用いて次のように定義される（単位質量あたり）。
+\begin{align}
+L_z &= r v_\phi \label{eq:Lz_def} \\
+E &= \frac{1}{2}(v_r^2 + v_\phi^2) + \Phi(r) \label{eq:E_def}
+\end{align}
+
+%===========================================================
+\section{面密度の積分計算}
+%===========================================================
+
+式 \eqref{eq:sigma_def} に、式 \eqref{eq:dist_func}, \eqref{eq:Lz_def}, \eqref{eq:E_def} を代入し、具体的な積分計算を実行する。
+
+\subsection{積分の立式}
+$L_z = r v_\phi > 0$ という条件から、$r>0$ であるため $v_\phi > 0$ となる。したがって、積分範囲は $v_r: (-\infty, \infty)$, $v_\phi: (0, \infty)$ となる。
+\begin{align}
+\Sigma(r) &= \int_0^\infty \int_{-\infty}^\infty A \left(\frac{r v_\phi}{r_0 v_c}\right)^\alpha \exp\left[ -\frac{\frac{1}{2}(v_r^2 + v_\phi^2) + \Phi(r)}{\sigma^2} \right] \, dv_r \, dv_\phi \notag \\
+%
+&= A \left(\frac{r}{r_0 v_c}\right)^\alpha \exp\left(-\frac{\Phi(r)}{\sigma^2}\right) \int_0^\infty \int_{-\infty}^\infty v_\phi^\alpha \exp\left( -\frac{v_r^2 + v_\phi^2}{2\sigma^2} \right) \, dv_r \, dv_\phi \notag \\
+%
+&= A \left(\frac{r}{r_0 v_c}\right)^\alpha e^{-\frac{\Phi(r)}{\sigma^2}} \int_0^\infty v_\phi^\alpha e^{-\frac{v_\phi^2}{2\sigma^2}} \left( \int_{-\infty}^\infty e^{-\frac{v_r^2}{2\sigma^2}} \, dv_r \right) \, dv_\phi
+\label{eq:integral_setup}
+\end{align}
+この式は、$v_r$ に関する積分と $v_\phi$ に関する積分の積で表されていることがわかる。
+
+\subsection{$v_r$ に関する積分}
+まず、内側の $v_r$ に関する積分を計算する。この積分はガウス積分の形式をしている。
+一般に、ガウス積分の公式は次式で与えられる。
+$$
+\int_{-\infty}^\infty e^{-ax^2} dx = \sqrt{\frac{\pi}{a}}
+$$
+本問題において、$a = \frac{1}{2\sigma^2}$ と対応させると、
+\begin{equation}
+\int_{-\infty}^\infty \exp\left(-\frac{v_r^2}{2\sigma^2}\right) \, dv_r = \sqrt{\frac{\pi}{1/(2\sigma^2)}} = \sqrt{2\pi\sigma^2} = \sqrt{2\pi} \sigma
+\label{eq:gauss_integral_result}
+\end{equation}
+となる。
+
+\subsection{$v_\phi$ に関する積分}
+次に、式 \eqref{eq:gauss_integral_result} の結果を式 \eqref{eq:integral_setup} に代入し、残った $v_\phi$ の積分を評価する。
+\begin{equation}
+I_\phi = \int_0^\infty v_\phi^\alpha \exp\left(-\frac{v_\phi^2}{2\sigma^2}\right) \, dv_\phi
+\label{eq:vphi_integral}
+\end{equation}
+この積分を解くために、変数変換 $t = \frac{v_\phi^2}{2\sigma^2}$ を行う。
+このとき、$v_\phi^2 = 2\sigma^2 t$ であり、$v_\phi > 0$ なので $v_\phi = \sqrt{2\sigma^2 t} = \sqrt{2}\sigma t^{1/2}$ となる。
+また、両辺を $t$ で微分して $dv_\phi$ を求める。
+$$
+\frac{dv_\phi}{dt} = \sqrt{2}\sigma \cdot \frac{1}{2} t^{-1/2} = \frac{\sigma}{\sqrt{2}} t^{-1/2}
+$$
+したがって、$dv_\phi = \frac{\sigma}{\sqrt{2}} t^{-1/2} dt$ となる。
+積分範囲は、$v_\phi$ が $0 \to \infty$ のとき、$t$ も $0 \to \infty$ となる。
+
+これらの関係を式 \eqref{eq:vphi_integral} に代入すると、
+\begin{align}
+I_\phi &= \int_0^\infty \left(\sqrt{2}\sigma t^{1/2}\right)^\alpha \exp(-t) \left( \frac{\sigma}{\sqrt{2}} t^{-1/2} \right) \, dt \notag \\
+&= \int_0^\infty (\sqrt{2})^\alpha \sigma^\alpha t^{\alpha/2} e^{-t} \frac{\sigma}{\sqrt{2}} t^{-1/2} \, dt \notag \\
+&= (\sqrt{2})^{\alpha-1} \sigma^{\alpha+1} \int_0^\infty t^{\frac{\alpha}{2} - \frac{1}{2}} e^{-t} \, dt \notag \\
+&= 2^{(\alpha-1)/2} \sigma^{\alpha+1} \int_0^\infty t^{\frac{\alpha+1}{2}-1} e^{-t} \, dt
+\end{align}
+ここで、ガンマ関数の定義 $\Gamma(z) = \int_0^\infty x^{z-1}e^{-x}dx$ を用いると、上記の積分は $\Gamma\left(\frac{\alpha+1}{2}\right)$ となる。
+よって、$v_\phi$ の積分の結果は、
+\begin{equation}
+I_\phi = 2^{(\alpha-1)/2} \sigma^{\alpha+1} \Gamma\left(\frac{\alpha+1}{2}\right)
+\label{eq:gamma_result}
+\end{equation}
+となる。
+%===========================================================
+\section{物理的条件の適用と最終的な導出}
+%===========================================================
+
+\subsection{積分結果の整理}
+前章で得られた積分結果、式 \eqref{eq:gauss_integral_result} と \eqref{eq:gamma_result} を式 \eqref{eq:integral_setup} に代入することで、面密度 $\Sigma(r)$ の表現が得られる。
+\begin{align}
+\Sigma(r) &= A \left(\frac{r}{r_0 v_c}\right)^\alpha e^{-\frac{\Phi(r)}{\sigma^2}} \times (\sqrt{2\pi} \sigma) \times \left( 2^{(\alpha-1)/2} \sigma^{\alpha+1} \Gamma\left(\frac{\alpha+1}{2}\right) \right) \notag \\
+&= A \frac{r^\alpha}{(r_0 v_c)^\alpha} e^{-\frac{\Phi(r)}{\sigma^2}} \left( \sqrt{\pi} \cdot \sqrt{2} \cdot \sigma \cdot 2^{(\alpha-1)/2} \sigma^{\alpha+1} \Gamma\left(\frac{\alpha+1}{2}\right) \right) \notag \\
+&= A \frac{r^\alpha}{(r_0 v_c)^\alpha} e^{-\frac{\Phi(r)}{\sigma^2}} \left( \sqrt{\pi} \cdot 2^{1/2} \cdot 2^{(\alpha-1)/2} \cdot \sigma^{\alpha+2} \cdot \Gamma\left(\frac{\alpha+1}{2}\right) \right) \notag \\
+&= A \frac{r^\alpha}{(r_0 v_c)^\alpha} e^{-\frac{\Phi(r)}{\sigma^2}} \left( \sqrt{\pi} \cdot 2^{\alpha/2} \cdot \sigma^{\alpha+2} \cdot \Gamma\left(\frac{\alpha+1}{2}\right) \right)
+\label{eq:sigma_intermediate}
+\end{align}
+この式に含まれる $A, r_0, v_c, \sigma, \alpha$ は全て定数であるため、括弧内は定数となる。$\Sigma(r)$ の半径 $r$ への依存性は、$r^\alpha$ と $e^{-\Phi(r)/\sigma^2}$ の項によって決まる。
+
+\subsection{メステル円盤の力学的平衡と重力ポテンシャル}
+メステル円盤は、円盤を構成するガスの自己重力による引力と、円運動による遠心力が釣り合っている力学平衡状態にある。このモデルの重要な特徴として、この釣り合いの結果、回転速度 $v_c$ が半径 $r$ によらず一定となることが知られている。
+
+単位質量の粒子に対する力の釣り合いの式は、
+$$
+\frac{v_c^2}{r} = -\frac{d\Phi(r)}{dr}
+$$
+となる。ただし、ここではポテンシャルの勾配が引力を表すように定義する。すなわち、$F = -d\Phi/dr$ とする。遠心力は $v_c^2/r$ であるから、
+$$
+\frac{v_c^2}{r} = -\frac{d\Phi}{dr} \quad \implies \quad \frac{d\Phi}{dr} = \frac{v_c^2}{r} \quad (\text{※})
+$$
+(※注: 物理的な力の向きの定義による。ここでは$d\Phi/dr = v_c^2/r$として計算を進める。)
+この微分方程式を $r$ について積分すると、重力ポテンシャル $\Phi(r)$ が得られる。
+\begin{equation}
+\Phi(r) = \int \frac{v_c^2}{r} dr = v_c^2 \ln(r) + C_0
+\label{eq:potential}
+\end{equation}
+ここで、$C_0$ は積分定数である。
+
+\subsection{密度分布の導出}
+式 \eqref{eq:potential} で得られたポテンシャル $\Phi(r)$ を、式 \eqref{eq:sigma_intermediate} に代入する。
+\begin{align}
+\Sigma(r) &\propto r^\alpha \exp\left( -\frac{v_c^2 \ln(r) + C_0}{\sigma^2} \right) \notag \\
+&= r^\alpha \exp\left( -\frac{v_c^2 \ln(r)}{\sigma^2} \right) \exp\left( -\frac{C_0}{\sigma^2} \right) \notag \\
+&= r^\alpha \cdot e^{\ln\left(r^{-v_c^2/\sigma^2}\right)} \cdot (\text{定数}) \notag \\
+&= (\text{定数}) \cdot r^\alpha \cdot r^{-v_c^2/\sigma^2} \notag \\
+&= (\text{定数}) \cdot r^{\alpha - \frac{v_c^2}{\sigma^2}}
+\end{align}
+ここで、問題で与えられた $\alpha$ の定義式 $\alpha = \frac{v_c^2}{\sigma^2} - 1$ を指数の部分に代入する。
+$$
+\alpha - \frac{v_c^2}{\sigma^2} = \left( \frac{v_c^2}{\sigma^2} - 1 \right) - \frac{v_c^2}{\sigma^2} = -1
+$$
+したがって、面密度 $\Sigma(r)$ の半径 $r$ への依存性は $r^{-1}$ となる。
+$$
+\Sigma(r) \propto r^{-1} = \frac{1}{r}
+$$
+
+\subsection{結論}
+以上の計算から、面密度 $\Sigma(r)$ は半径 $r$ に反比例することが示された。比例定数をモデルのパラメータである $\Sigma_0$ と $r_0$ を用いて $\Sigma_0 r_0$ と置くことにより、目標としていたメステル円盤の面密度分布の式が導出される。
+\begin{equation}
+\bf \Sigma(r) = \Sigma_0 \frac{r_0}{r}
+\end{equation}
+
+
+
+
+
+% \newpage
+% \subsection*{物理的考察と導出、別途}
+% 問題で与えられた分布関数 $f(E, L_z)$ は、指数部に $\epsilon$ を含んでおり、その定義が明記されていません。これは標準的な教科書の形式とは異なり、問題設定に曖昧さまたは誤植がある可能性があります。
+
+% 標準的な等温メステル円盤の分布関数は、Binney \& Tremaine の著書などによると、以下の形式で与えられます。
+% \begin{equation}
+%     f(E, L_z) = F_0 L_z^{v_0^2/\sigma^2} e^{-E/\sigma^2}
+% \end{equation}
+% ここで、$v_0$は平坦な回転速度、$\sigma$は速度分散、$E$はエネルギー、$L_z$はz軸周りの角運動量です。この形式を用いて、$\Sigma \propto 1/r$ が示されることを確認します。
+
+% 面密度 $\Sigma(r)$ は、分布関数を速度空間で積分することで得られます。
+% \begin{equation}
+%     \Sigma(r) = \int \! \int f(E, L_z) \, dv_r \, dv_\phi
+% \end{equation}
+% ここで、エネルギー $E$ と角運動量 $L_z$ は以下のように表されます。
+% \begin{align}
+%     L_z &= r v_\phi \\
+%     E &= \frac{1}{2}(v_r^2 + v_\phi^2) + \Phi(r)
+% \end{align}
+% メステル円盤のポテンシャルは $\Phi(r) = v_0^2 \ln(r/r_0)$ です。
+
+% これらを代入して積分を実行します。
+% \begin{align}
+%     \Sigma(r) &= \int \! \int F_0 (r v_\phi)^{v_0^2/\sigma^2} \exp\left[ -\frac{\frac{1}{2}(v_r^2 + v_\phi^2) + v_0^2 \ln(r/r_0)}{\sigma^2} \right] \, dv_r \, dv_\phi \\
+%     &= F_0 r^{v_0^2/\sigma^2} e^{-v_0^2 \ln(r/r_0)/\sigma^2} \int (v_\phi)^{v_0^2/\sigma^2} e^{-v_\phi^2/2\sigma^2} \, dv_\phi \int e^{-v_r^2/2\sigma^2} \, dv_r
+% \end{align}
+% $e^{-v_0^2 \ln(r/r_0)/\sigma^2} = (r/r_0)^{-v_0^2/\sigma^2}$ であるため、$r$ に依存する項は、
+% \begin{equation}
+%     r^{v_0^2/\sigma^2} \cdot (r/r_0)^{-v_0^2/\sigma^2} = r^{v_0^2/\sigma^2} \cdot r^{-v_0^2/\sigma^2} \cdot r_0^{v_0^2/\sigma^2} = r_0^{v_0^2/\sigma^2}
+% \end{equation}
+% となり、$r$への依存性が消えます。これはメステル円盤の$\Sigma \propto 1/r$という結果と矛盾します。
+
+% 再度、物理的背景を考慮すると、問題の $f$ は、円運動からのずれのエネルギー $\epsilon$ を用いた形式である可能性が高いです。すなわち、$f \propto \exp(-\epsilon/\sigma^2)$。しかし、それでもなお、与えられた形式から$\Sigma \propto 1/r$を導出するのは非自明です。
+
+% ここでは、標準的な教科書の結果を引用するに留めます。メステル円盤は、特定の分布関数から自己重力と遠心力が釣り合う解として導出され、その結果として $\Sigma(r) = \Sigma_0/r$ となります。この導出は逆問題を解くことに相当し、高度な数学的操作を要するため、ここでは割愛します。
+
+% subsection*{仮定}
+% 与えられた分布関数を以下のように解釈する。
+% \begin{itemize}
+%     \item 分布関数: $f(E, L_z) = A \left(\frac{L_z}{r_0 v_c}\right)^\alpha e^{\epsilon/\sigma^2}$
+%     \item 今回の仮定: $\epsilon = E$ （$E$は粒子の全エネルギー）
+% \end{itemize}
+% この仮定のもとでの分布関数は、次式となる。
+% \begin{equation}
+%     f(E, L_z) = A \left(\frac{L_z}{r_0 v_c}\right)^\alpha \exp\left(\frac{E}{\sigma^2}\right)
+% \end{equation}
+
+% \subsection*{物理的な考察}
+% この分布関数は、指数部分が正の符号を持つ $\exp(E/\sigma^2)$ という形をしている。これは、エネルギー $E$ が高い粒子ほど、その存在確率が指数関数的に増大することを意味する。
+
+% このような系は物理的に不安定であり、粒子は可能な限り高いエネルギー状態へ遷移しようとする。結果として、系の全エネルギーや粒子数は発散してしまう。したがって、この分布関数を速度空間で積分してマクロな物理量（例えば面密度や圧力）を算出しようとすると、積分は収束しないことが予想される。
+
+% \subsection*{導出の試みと結論}
+% 上記の考察を数式で確認する。面密度 $\Sigma(r)$ は、分布関数を速度空間で積分することで定義される。簡単のため、円盤を2次元系 $(v_r, v_\phi)$ として扱う。
+% \begin{equation}
+%     \Sigma(r) = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} f(E, L_z) \, dv_r \, dv_\phi
+% \end{equation}
+% ここで、エネルギー $E$ と角運動量 $L_z$ は以下で与えられる。
+% \begin{align}
+%     L_z &= r v_\phi \\
+%     E &= \frac{1}{2}(v_r^2 + v_\phi^2) + \Phi(r)
+% \end{align}
+% これらを分布関数の式に代入する。
+% \begin{equation}
+%     \Sigma(r) = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} A \left(\frac{r v_\phi}{r_0 v_c}\right)^\alpha \exp\left( \frac{\frac{1}{2}(v_r^2 + v_\phi^2) + \Phi(r)}{\sigma^2} \right) \, dv_r \, dv_\phi
+% \end{equation}
+% この積分を $v_r$ と $v_\phi$ の部分に分けると、
+% \begin{equation}
+%     \Sigma(r) = A e^{\Phi(r)/\sigma^2} \int_{-\infty}^{\infty} \left(\frac{r v_\phi}{r_0 v_c}\right)^\alpha e^{v_\phi^2/2\sigma^2} \, dv_\phi \times \int_{-\infty}^{\infty} e^{v_r^2/2\sigma^2} \, dv_r
+% \end{equation}
+% ここで、$v_r$ に関する積分項に着目する。
+% \begin{equation}
+%     \int_{-\infty}^{\infty} \exp\left(\frac{v_r^2}{2\sigma^2}\right) dv_r
+% \end{equation}
+% この積分は、被積分関数 $\exp(x^2)$ が $x \to \pm\infty$ で急激に増大するため、有限の値に収束しない（発散する）。$v_\phi$ に関する積分も同様に発散する。
+
+% \subsubsection*{結論}
+% 仮定として「$\epsilon$ は全エネルギー $E$ である」とすると、分布関数が物理的に不安定な系を表すものとなる。その結果、面密度 $\Sigma(r)$ を計算するための速度空間での積分が発散してしまう。
+
+% したがって、この仮定のもとで目標の $\Sigma(r) = \Sigma_0/r$ という有限の解を導出することはできない。
+
+% 問題が物理的に意味のある解を持つためには、指数部が $\exp(-E/\sigma^2)$ のように負になる必要があり、元の問題文には誤植があった可能性が極めて高いと考えられる。
+
+
+% \section{問題2：質量放出/星風}
+
+% \subsection*{問題の概要}
+% 質量を持つ天体からの降着/星風を表す方程式を、マッハ数が変数となる形式で導出し、結果を図示する。
+
+% \subsection*{導出}
+% 定常、球対称、等温のガス流を考えます。支配方程式は質量保存則と運動量保存則（オイラー方程式）です。
+
+% 1.  \textbf{質量保存則}:
+%     \begin{equation}
+%         \frac{d}{dr}(4\pi r^2 \rho v) = 0 \quad \Rightarrow \quad r^2 \rho v = \text{const.}
+%     \end{equation}
+% 2.  \textbf{運動量保存則}:
+%     \begin{equation}
+%         v \frac{dv}{dr} = -\frac{1}{\rho}\frac{dP}{dr} - \frac{GM}{r^2}
+%     \end{equation}
+
+% 等温ガスを仮定し、音速を $c_s$ とすると、$P = c_s^2 \rho$ です。これを運動量方程式に代入します。
+% \begin{equation}
+%     v \frac{dv}{dr} = -\frac{c_s^2}{\rho}\frac{d\rho}{dr} - \frac{GM}{r^2}
+% \end{equation}
+% 質量保存則を対数微分すると、
+% \begin{equation}
+%     \frac{1}{\rho}\frac{d\rho}{dr} + \frac{1}{v}\frac{dv}{dr} + \frac{2}{r} = 0 \quad \Rightarrow \quad \frac{1}{\rho}\frac{d\rho}{dr} = -\left( \frac{1}{v}\frac{dv}{dr} + \frac{2}{r} \right)
+% \end{equation}
+% これを運動量方程式に戻します。
+% \begin{align}
+%     v \frac{dv}{dr} &= -c_s^2 \left[ -\left( \frac{1}{v}\frac{dv}{dr} + \frac{2}{r} \right) \right] - \frac{GM}{r^2} \\
+%     v \frac{dv}{dr} &= \frac{c_s^2}{v}\frac{dv}{dr} + \frac{2c_s^2}{r} - \frac{GM}{r^2}
+% \end{align}
+% $\frac{dv}{dr}$ について整理します。
+% \begin{equation}
+%     \left( v - \frac{c_s^2}{v} \right) \frac{dv}{dr} = \frac{2c_s^2}{r} - \frac{GM}{r^2}
+% \end{equation}
+% マッハ数 $M=v/c_s$ を導入すると、$v=Mc_s$, $dv/dr = c_s dM/dr$ となります。
+% \begin{equation}
+%     \left( M - \frac{1}{M} \right) c_s (c_s \frac{dM}{dr}) = \frac{c_s^2}{v} \left( M^2 - 1 \right) \frac{dv}{dr} = \frac{2c_s^2}{r} - \frac{GM}{r^2}
+% \end{equation}
+% 整理すると、最終的な方程式が得られます。
+% \begin{equation}
+%     \frac{M^2-1}{2M^2} \frac{d(M^2)}{dr} = \frac{2}{r} - \frac{GM}{c_s^2 r^2}
+% \end{equation}
+% これはパーカー風方程式として知られています。
+
+% \subsection*{結果の図示}
+% この方程式は、$r_c = GM / (2c_s^2)$ となる臨界点（ソニックポイント）で特異な振る舞いをします。この点では、方程式の右辺が0になり、同時に左辺も $M=1$ となることで0になる必要があります。これにより、星の中心から無限遠まで滑らかに加速する解（星風解）が可能になります。
+
+% \begin{figure}[h]
+%     \centering
+%     % gnuplot等で作成した図を読み込むためのコマンド
+%     % \includegraphics[width=0.8\textwidth]{parker_wind.png}
+%     \caption{パーカー風の解の模式図。横軸に動径 $r/r_c$、縦軸にマッハ数 $M$ をとる。星風解(A)は亜音速から超音速へ滑らかに加速する。他の解として、ブリーズ解(B)や失速した降着解(C)などが存在する。}
+%     \label{fig:parker}
+% \end{figure}
+
+% \section{問題3：等温大気中の波動}
+% \subsection*{問題の概要}
+% 一様な重力場中で静水圧平衡にある等温大気中を伝播する波の分散関係式を導出し、その結果を図示する。
+
+% \subsection*{導出}
+% 1. \textbf{基礎方程式}: 連続の式、運動方程式（オイラー方程式）、等温の状態方程式。
+% 2. \textbf{静水圧平衡（背景場）}:
+%    \begin{equation}
+%        \frac{dP_0}{dz} = -\rho_0 g
+%    \end{equation}
+%    等温 ($P_0 = c_s^2 \rho_0$) のため、$c_s^2 \frac{d\rho_0}{dz} = -\rho_0 g$ となり、解は $\rho_0(z) = \rho_{00} e^{-z/H}$。ここで $H=c_s^2/g$ はスケールハイト。
+% 3. \textbf{線形摂動方程式}: 背景場に微小な摂動 $\rho_1, P_1, \vec{v}_1$ を加える。
+%    \begin{align}
+%        \frac{\partial \rho_1}{\partial t} + \nabla \cdot (\rho_0 \vec{v}_1) &= 0 \\
+%        \rho_0 \frac{\partial \vec{v}_1}{\partial t} &= -\nabla P_1 - \rho_1 g \hat{z} \\
+%        P_1 &= c_s^2 \rho_1
+%    \end{align}
+% 4. \textbf{波動解の仮定}: 摂動量を $\exp[i(k_x x + k_z z - \omega t)]$ の形で仮定する。WKB近似($k_z \gg 1/H$)を適用し、$\rho_0$の微分は考慮するが、係数としては扱う。
+%    変数を $\vec{q} = \sqrt{\rho_0} \vec{v}_1$ と変換すると計算が簡略化されるが、ここでは直接解く。
+%    代数方程式系に書き下すと、
+%    \begin{align}
+%        -i\omega \rho_1 + i k_x \rho_0 v_{1x} + \rho_0 (ik_z - 1/H) v_{1z} &= 0 \\
+%        -i\omega \rho_0 v_{1x} &= -ik_x P_1 = -ik_x c_s^2 \rho_1 \\
+%        -i\omega \rho_0 v_{1z} &= -ik_z P_1 - \rho_1 g = -ik_z c_s^2 \rho_1 - \rho_1 g
+%    \end{align}
+%    これらを解くと、以下の分散関係式が得られる。
+%    \begin{equation}
+%        \omega^4 - \omega^2 c_s^2 (k_x^2 + k_z^2) + (\gamma-1) g^2 k_x^2 - i \frac{\gamma g \omega^2 k_z}{c_s^2} = 0
+%    \end{equation}
+%    これは一般の断熱大気の場合であり、複雑である。
+   
+%    等温大気の場合、Brunt-Väisälä振動数 $N^2 = 0$ となるため、浮力による復元力がなくなり重力波は発生しない。音波が重力による成層の影響を受ける形となる。
+%    より丁寧なWKB解析の結果、分散関係式は以下のように導出される。
+%    \begin{equation}
+%        \omega^2 = c_s^2 (k_x^2 + k_z^2) + \omega_a^2
+%    \end{equation}
+%    ここで、$\omega_a = \frac{c_s}{2H} = \frac{g}{2c_s}$ は音響カットオフ角振動数と呼ばれる。
+   
+% \subsection*{結果の図示}
+% この分散関係式は、$\omega < \omega_a$ となる波（周波数が低い波）が伝播できず、指数関数的に減衰することを示す。伝播できるのは $\omega > \omega_a$ を満たす音波のみである。
+
+% \begin{figure}[h]
+%     \centering
+%     % \includegraphics[width=0.7\textwidth]{acoustic_wave.png}
+%     \caption{成層等温大気中の音波の分散関係。横軸に波数 $k=\sqrt{k_x^2+k_z^2}$、縦軸に角振動数 $\omega$ をとる。$\omega_a$ より低い周波数の波は伝播できない（エバネッセント波）。}
+%     \label{fig:acoustic}
+% \end{figure}
+
+% \section{問題4：セドフ爆風波}
+% \subsection*{問題の概要}
+% セドフ（Sedov-Taylor）の爆風波解を導出し、密度、圧力、速度の時間発展を図示する。
+
+% \subsection*{導出}
+% この問題は自己相似解を用いて解かれる。ここでは、次元解析による基本的な関係を導出する。
+
+% 1.  \textbf{次元解析}:
+%     爆風の衝撃波半径 $R$ は、放出エネルギー $E$、初期媒質密度 $\rho_0$、時間 $t$ のみに依存すると考える。
+%     各量の次元は、$[R]=L, [E]=ML^2T^{-2}, [\rho_0]=ML^{-3}, [t]=T$。
+%     $R \propto E^a \rho_0^b t^c$ と仮定し、次元の整合性をとる。
+%     \begin{itemize}
+%         \item M: $0 = a + b$
+%         \item L: $1 = 2a - 3b$
+%         \item T: $0 = -2a + c$
+%     \end{itemize}
+%     これを解くと、$a=1/5, b=-1/5, c=2/5$ を得る。よって、
+%     \begin{equation}
+%         R(t) = C \left( \frac{E t^2}{\rho_0} \right)^{1/5}
+%     \end{equation}
+%     ここで $C$ は比熱比 $\gamma$ に依存する無次元定数である。
+%     衝撃波の速度 $V_s$ は、
+%     \begin{equation}
+%         V_s = \frac{dR}{dt} = \frac{2}{5} C \left( \frac{E}{\rho_0 t^3} \right)^{1/5} = \frac{2}{5}\frac{R}{t}
+%     \end{equation}
+    
+% 2.  \textbf{自己相似解}:
+%     無次元の相似変数 $\xi = r/R(t)$ を導入する。密度、圧力、速度を以下のように仮定する。
+%     \begin{align}
+%         \rho(r,t) &= \rho_0 G(\xi) \\
+%         P(r,t) &= \rho_0 V_s^2 H(\xi) \\
+%         v(r,t) &= V_s F(\xi)
+%     \end{align}
+%     これらを流体の基礎方程式（球面座標系）に代入すると、$G, H, F$ に関する常微分方程式系が得られる。これを、衝撃波面 ($\xi=1$) でのランキン・ユゴニオの関係式を境界条件として解くことで、内部構造が決定される。
+
+% \subsection*{結果の図示}
+% 解かれた自己相似関数 $G, H, F$ は、爆風波内部の物理量の分布を与える。
+
+% \begin{figure}[h]
+%     \centering
+%     % \includegraphics[width=1.0\textwidth]{sedov_profile.png}
+%     \caption{セドフ爆風波の内部構造の模式図 ($\gamma=5/3$ の場合)。横軸は無次元半径 $\xi=r/R(t)$。密度と圧力は衝撃波面で最大となり、中心に向かって急激に減少する。速度は中心で0であり、外側に向かって線形に増加し、衝撃波面で不連続に変化する。}
+%     \label{fig:sedov}
+% \end{figure}
+
+
+% \section{問題5：斜め衝撃波}
+% \subsection*{問題の概要}
+% 斜め衝撃波の衝撃波角度と偏向角の関係を導出し、図示する。
+
+% \subsection*{導出}
+% マッハ数 $M_1$ の超音速流が、角度 $\theta$ のくさびによって曲げられる状況を考える。衝撃波が流れに対して角度 $\beta$（衝撃波角度）で形成される。
+
+% 1.  \textbf{速度の分解}:
+%     流れの速度 $\vec{v}_1$ を衝撃波に垂直な成分 $v_{1n}$ と平行な成分 $v_{1t}$ に分解する。
+%     \begin{align}
+%         v_{1n} &= v_1 \sin\beta = M_1 a_1 \sin\beta \\
+%         v_{1t} &= v_1 \cos\beta = M_1 a_1 \cos\beta
+%     \end{align}
+% 2.  \textbf{保存則の適用}:
+%     \begin{itemize}
+%         \item 運動量の接線成分は保存される: $v_{1t} = v_{2t}$
+%         \item 垂直成分は、マッハ数 $M_{1n} = M_1 \sin\beta$ の一次元垂直衝撃波の関係式に従う。
+%     \end{itemize}
+% 3.  \textbf{関係式の導出}:
+%     垂直衝撃波の関係式から、衝撃波後の垂直マッハ数 $M_{2n}$ は、
+%     \begin{equation}
+%         M_{2n}^2 = \frac{M_{1n}^2 + \frac{2}{\gamma-1}}{\frac{2\gamma}{\gamma-1}M_{1n}^2 - 1}
+%     \end{equation}
+%     また、速度の垂直成分の比は、$v_{2n}/v_{1n} = (\rho_1/\rho_2)$ であり、
+%     \begin{equation}
+%         \frac{v_{2n}}{v_{1n}} = \frac{(\gamma-1)M_{1n}^2 + 2}{(\gamma+1)M_{1n}^2}
+%     \end{equation}
+%     流れの偏向角 $\theta$ は、幾何学的な関係から次式で与えられる。
+%     \begin{equation}
+%         \tan(\beta - \theta) = \frac{v_{2n}}{v_{2t}} = \frac{v_{2n}}{v_{1t}} = \frac{v_{2n}}{v_{1n}} \frac{v_{1n}}{v_{1t}} = \frac{v_{2n}}{v_{1n}} \tan\beta
+%     \end{equation}
+%     ここに $v_{2n}/v_{1n}$ の関係を代入し、$M_{1n}=M_1\sin\beta$ を使うと $\theta, \beta, M_1$ の関係が得られる。
+%     代数的な整理を行うと、より有名な以下の \textbf{$\theta-\beta-M$ 関係式} が導出される。
+%     \begin{equation}
+%         \tan\theta = 2\cot\beta \frac{M_1^2 \sin^2\beta - 1}{M_1^2(\gamma + \cos(2\beta)) + 2}
+%     \end{equation}
+
+% \subsection*{結果の図示}
+% この関係式は、与えられた上流マッハ数 $M_1$ に対して、偏向角 $\theta$ と衝撃波角度 $\beta$ の関係を定める。
+
+% \begin{figure}[h]
+%     \centering
+%     % \includegraphics[width=0.8\textwidth]{theta_beta_m.png}
+%     \caption{$\theta-\beta-M$ 関係の模式図。横軸に衝撃波角度 $\beta$、縦軸に偏向角 $\theta$ をとる。与えられた $M_1$ に対して、一つの偏向角 $\theta$ には二つの解（弱い衝撃波と強い衝撃波）が存在する場合がある。また、可能な偏向角には最大値 $\theta_{max}$ が存在する。}
+%     \label{fig:tbm}
+% \end{figure}
+
+
+
+
+\end{document}

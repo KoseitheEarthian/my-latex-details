@@ -1,0 +1,424 @@
+ \documentclass[a4paper,11pt]{ltjsarticle}
+ 
+ 
+ % 数式
+ \usepackage{amsmath,amsfonts}
+ \usepackage{bm}
+ % 画像
+ \usepackage{graphics}
+ \usepackage{graphicx}
+ \usepackage{here} %画像の表示位置調整用
+ \usepackage{type1cm}
+ 
+ %A4: 21.0 x 29.7cm
+ 
+ 
+ \begin{document}
+ 
+ \title{レーザー光による回折実験}
+ \author{}
+ \date{\today}
+ \maketitle
+ \section{実験目的}
+電子線やX線を結晶に入射すると、結晶と観測点との距離が結晶の格子周期や波長に
+比べて十分に大きなところでフラウンホーファー回折が起きる。電子線やX線より
+波長の長い可視光では、目視できる大きさの物体に対してフラウンホーファー回折が起きる。
+本実験では、可視光のレーザー光を用いてフラウンホーファー回折現象を体験し、
+電子顕微鏡やX線回折によってなぜ物体の構造が解明できるのかについて学ぶ。
+ 
+\section{実験原理}
+\subsection{回折強度}
+微小領域$\mathrm{\Delta S=\Delta x\Delta y}$
+からの球面波を考えると、単位面積当たりの光源の振幅をg,角振動数を$\mathrm{\omega}$
+とすると、微小領域$\mathrm{\Delta S}$からrだけ離れた位置における波$\mathrm{\psi}$
+は以下で与えられる。
+\begin{equation}
+  \mathrm{\Delta \psi(r,t)=\frac{g}{r}exp(i(kr-\omega t))\Delta S}
+\end{equation}
+となる。波数kは、
+\begin{equation}
+  \mathrm{k=\frac{2\pi}{\lambda}}
+\end{equation}
+(1)式を絞りの領域(スリットの幅)において積分し、回折強度Iが波の変位の二乗に比例することを用いると、
+実験1で行う辺の長さが2a,2bである1つの長方形孔による回折強度は
+\begin{equation}
+ \mathrm{I=\psi \psi^{*}=16a^2b^2|C|^2
+ [\frac{sin(ka\alpha)}{ka\alpha}]^2[\frac{sin(kb\beta)}{kb\beta}]^2} 
+\end{equation}
+となる。ここで$\mathrm{\alpha \approx \frac{X}{R},\beta \approx \frac{Y}{R}}$
+を用いた。同様に、実験2,3では同じ大きさの孔がN個空いており、
+大きさ2a$\mathrm{\times}$2b孔がx軸上に等間隔$\mathrm{d_x}$,y軸上に等間隔$\mathrm{d_y}$で並んでいる
+場合の回折強度Iは
+\begin{equation}
+  \mathrm{I = J[\frac{sin(kN_xd_x\alpha/2)}{sin(kd_x\alpha/2)}^2][\frac{sin(kN_yd_y\beta/2)}{sin(kd_y\beta/2)}^2]}
+\end{equation}
+\begin{equation}
+ \mathrm{ J = 16a^2b^2|C|^2[\frac{sin(ka\alpha)}{ka\alpha}]^2[\frac{sin(kb\beta)}{kb\beta}]^2}
+\end{equation}
+となる。
+
+\section{実験方法}
+ 本実験では波長$\mathrm{\lambda=633nm}$の単色光を１個の長方形孔スリット、複数の長方形孔スリット
+ に入射して得られるスクリーン上での回折画像からソフトウェアを用いて
+ 回折強度のグラフを作成する。
+ \begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.6,width=.8\linewidth,height=6cm ]{プレゼン2.jpg}
+  \caption{実験装置概要図}
+  \label{figure2}
+\end{figure}
+ 
+ ここで得られた回折強度のグラフから
+ 実験１では1つの長方形孔を用いて得られた回折画像のx軸方向を考え、
+ 強度Iがゼロになる条件が
+(3)式から
+ \begin{equation}
+  \mathrm{ka\alpha=n\pi}
+ \end{equation}
+として得られ、画像上のx軸方向の位置をs[pixel]とすると
+$\alpha_n\approx \frac{s_n}{R}$となるので
+画像上での$\mathrm{s_n}$は
+ \begin{equation}
+  \mathrm{s_n=\frac{\lambda R}{2a}n}
+ \end{equation}
+となる。実験1ではこの$s_n$からRを求める。
+%実験二日目
+実験2では複数の長方形孔の回折画像のx軸方向の
+(4)式から強度が主極大となる条件を考え
+分母がゼロとなるのは
+\begin{equation}
+ \mathrm{kd_x\alpha_m/2=m\pi} 
+\end{equation}
+となり、回折強度が主極大をとる画像上の$\mathrm{s_m}$は、
+\begin{equation}
+  \mathrm{s_m=\frac{\lambda R}{d_x}m}
+\end{equation}
+と得られる。実験2,3では(9)式から実験1で求めたRを用いてスリット間の間隔を求める。
+さらに、これらと同様な実験をスリットの間隔が異なる
+複スリット、単スリット、回折格子を用いて行う。この場合の実験では
+複スリット、単スリットを用いる場合では
+スリット間隔が既知であるとしてスリット-スクリーン間の距離を求める。
+また、回折格子での場合は(4)式の分母がゼロになるときに主極大をとることは
+複スリットでの場合と同じであり、2つの主極大の間に含まれる主極小が
+N-1個となることを確認する。
+\section{実験結果}
+\subsection{実験1日目}
+1日目での1つの長方形スリットを用いた場合のスクリーン上での回折画像を以下に示す。
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{0.5-day1.jpg}
+\end{center}
+\caption{2a=0.5mmのスリットでの回折画像}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{0.4-day1.jpg}
+\end{center}
+\caption{2a＝0.4mmのスリットでの回折画像}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+さらに図2,3から得られた横軸s[pixel],縦軸I(回折強度)のグラフを以下に示す。
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{回折強度0.5.jpg}
+\end{center}
+\caption{0.5mmスリットでのs-回折強度グラフ}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{回折強度0.4.jpg}
+\end{center}
+\caption{0.4mmスリットでのs-回折強度グラフ}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+これらの図から得られた強度がゼロになるカメラでの位置$\mathrm{s_n}$と(7)式、
+スリットの幅2a,$\mathrm{\lambda=633\times 10^{-9}}$より
+0.5mmスリットでは$\mathrm{\frac{\lambda R}{2a}=77.78}$,
+0.4mmスリットでは$\mathrm{\frac{\lambda R}{2a}=103.33}$が得られ、
+Rがそれぞれ、$\mathrm{R=6.14\times 10^4,R=6.50\times 10^4}$と求められる。
+ここでのRの単位は[pixel]である。
+
+\subsection{実験2日目}
+2日目におけるN=6(等間隔に6個配置された)複数スリットを用いた際の
+スクリーン上の回折画像は以下のようになった。
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{0.5-day2-1.JPG}
+\end{center}
+\caption{2a=0.5,N=6スリットでの回折画像}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{0.4-day2.JPG}
+\end{center}
+\caption{2a=0.4,N=6スリットでの回折画像}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+また、1日目と同様にs-Iグラフは
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{回折強度0.5-day2.jpg}
+\end{center}
+\caption{0.5mm,複数スリットでのs-回折強度グラフ}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{回折強度0.4-day2.jpg}
+\end{center}
+\caption{0.4mm、複数スリットでのs-回折強度グラフ}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+これらの結果からそれぞれの強度が主極大となる位置での$\mathrm{s_m}$と(9)式、
+波長、1日目の実験から求めたR(以下では$\mathrm{R=6.14\times 10^4}$)を用いて
+0.5mmスリットでは$\mathrm{\frac{\lambda R}{d_x}=30.69}$、0.4mmスリットでは
+$\mathrm{\frac{\lambda R}{d_x}=36.30}$が得られ、スリット間隔として
+$\mathrm{d_x=1.27\times 10^{-3}}$,
+$\mathrm{d_x=1.07\times 10^{-3}}$が得られた。
+
+\subsection{実験3日目}
+実験3で用いた2次元正方格子上のに並んだ長方形スリットの回折画像は、x方向,y方向それぞれについて
+図10,11が得られた。また、同様にs-回折強度のグラフは図12,13である。
+s-回折強度グラフから得られた主極大の間隔から同様に(9)式における$\mathrm{\frac{\lambda R}{d_i}m}$は以下で与えられる
+x軸方向で$\mathrm{\frac{\lambda R}{d_x}m=70.417}$,y軸方向では$\mathrm{\frac{\lambda R}{d_y}m=82.775}$となり、
+$\mathrm{d_x=5.52\times 10^{-4},d_y=4.70\times 10^{-4}}$が得られた。
+
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{day3-x.JPG}
+\end{center}
+\caption{正方格子スリットのx軸方向での回折画像}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{day3-y.JPG}
+\end{center}
+\caption{正方格子スリットのy軸方向での回折画像}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{正方格子x.jpg}
+\end{center}
+\caption{正方格子スリットのx軸方向におけるs-回折強度グラフ}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{正方格子ｙ.jpg}
+\end{center}
+\caption{正方格子スリットのy軸方向におけるs-回折強度グラフ}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+
+
+\subsection{その他のスリットを用いた実験}
+本実験では、上で行ってきたスリット以外にも
+回折格子、単スリット、複スリットでの回折実験を行った。ここで、スリットからスクリーン
+までの距離はスリットの設置の問題で図1の$\mathrm{R'}$としている。
+実験結果はスリット間の間隔が$\mathrm{d=0.4,0.2,0.1mm}$のスリットでのスクリーン上での回折画像は
+%横に3枚の画像(jpg/png)表示-三種類の複スリット
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.33\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{複スリット0.4.JPG}
+\end{center}
+\caption{d=0.4mm 複スリットの回折画像}
+\label{}
+\end{minipage}
+\begin{minipage}{0.33\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{複スリット02-画.JPG}
+\end{center}
+\caption{d=0.2mm 複スリットの回折画像}
+\label{}
+\end{minipage}
+\begin{minipage}{0.33\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{複スリット0.1-画.JPG}
+\end{center}
+\caption{d=0.1mm 複スリットの回折画像}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+
+さらにこれらから得られた回折強度に関するグラフは
+%横に3枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.33\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{複スリット0.4mm.jpg}
+\end{center}
+\caption{d=0.4mm,\\s-回折強度グラフ}
+\label{}
+\end{minipage}
+\begin{minipage}{0.33\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{複スリット0.2.jpg}
+\end{center}
+\caption{d=0.2mm,\\s-回折強度グラフ}
+\label{}
+\end{minipage}
+\begin{minipage}{0.33\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{複スリット0.1mm.jpg}
+\end{center}
+\caption{d=0.1mm,\\s-回折強度グラフ}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+これらの回折強度のグラフから上と同様にx軸方向のスリット間隔を$\mathrm{d_x}$
+と、これが0.4,0.2,0.1に対応しているので(9)式の$\mathrm{\frac{\lambda R'}{d_x}}$が
+67.62,132.89,260.17と得られるので、スリット-スクリーン間のR’はそれぞれ
+$\mathrm{R'=4.27\times 10^4, 4.23\times 10^4, 4.11\times 10^4}$となる。
+
+また次に示すのは単スリットにおける回折画像と回折強度のグラフである。
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{単スリット-画.JPG}
+\end{center}
+\caption{単スリットでの回折画像}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{単スリット.jpg}
+\end{center}
+\caption{単スリットでのs-回折強度グラフ}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+単スリットを用いた実験では
+干渉の幅が広く図20,21のように主極大が3点しか得られなったが、
+この3点から(7)式を主極大をとる点の条件に置き換えると
+\begin{equation}
+  \mathrm{s_n=\frac{\lambda R'}{4a}n}\tag*{(7')}
+\end{equation}
+となり、$\mathrm{\frac{\lambda R'}{4a}=659.73}$→$\mathrm{R'=4.17\times 10^4}$が得られる。
+
+最後に示すのが回折格子を用いた際の実験結果である。今回用いた回折格子が
+20個のスリット、つまり(4)式のNが20のものを用いた。
+図23から2点の主極大間に含まれる主極小の数は19であることが分かる。
+
+%横に2枚の画像(jpg/png)表示
+\begin{figure}[H]
+\begin{center}
+\begin{tabular}{c}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{回折格子-画.JPG}
+\end{center}
+\caption{回折格子での回折画像}
+\label{}
+\end{minipage}
+\begin{minipage}{0.5\hsize}
+\begin{center}
+\includegraphics[width=.8\linewidth]{回折格子.jpg}
+\end{center}
+\caption{回折格子でのs-回折強度グラフ}
+\label{}
+\end{minipage}
+\end{tabular}
+\end{center}
+\end{figure}
+
+
+
+
+\section{考察}
+ 今回の実験で得られた結果から、実験1で行ったスリット幅0.5mm,0.4mmを用いた際の
+ 求められたスリット-スクリーン間距離は$\mathrm{6.0\times 10^4pixel}$付近の値となり
+求められた値に大きな違いはなく有効な値だと考えれられる。また、スリット幅が0.3mmのものも
+用いたが、この場合観測できる精度の干渉を捉えることができなかった。
+実験2,3でのスリット間隔dを求める実験では資料に記載されているスリットの間隔は0.5mmスリット、0.4mmスリット
+のどちらでも1mmであり、得られたデータは$\mathrm{1.27\times 10^{-3},1.07\times 10^{-3}}$
+であり、0.5mmスリットでの得られた値は少し大きく0.4mmスリットではとても近しい値となった。
+実験2でも0.3mmのスリットでは精度の良い干渉が得られなかった。
+実験3でのx,y方向のスリット間隔に関しては実際のスリットの間隔の記載はなく、ノギスなどで
+測定を試みたが目視での測定は不可能であったので比較を行えなかった。
+その他のスリットを用いた実験4では、3種類の異なるスリット幅を持つスリット、単スリットを用いた際の
+スリット-スクリーン間の距離が$\mathrm{R'=4.0\times 10^4}$付近の値であり、
+実験概要図からも$\mathrm{R>R'}$であることは自明であり、ここで求められたR'は有効な値だと考えられる。
+さらに、スリットの幅について0.3mmスリットを使用した際に精度のよい干渉が得られなかったことに対し、
+スリット幅が小さいほど干渉が起こりにくいと考えたが、その他のスリットを用いた実験でのスリットの幅は
+すべて0.02mmであり、干渉のしやすさはスリット幅以外の要因にも依存していると考えられる。
+よって今回0.3mmスリットでの干渉がうまく得られなかったのは
+スリットの不正確な位置、フィルムカメラの光度の設定、スリットの劣化、実験環境での外部からの光の影響なども
+要因ではないかと考えられる。
+
+
+
+
+
+\section{まとめ}
+レーザー光による回折実験を行って、フランホーファー回折現象を体験し、
+スリット間隔を求めることができ、これらが電子顕微鏡やX線回折の際に
+応用されていることが学べた。
+
+\begin{thebibliography}{9}
+  \bibitem{1} 物理学実験B　講義資料
+\end{thebibliography}
+ 
+ 
+ \end{document}

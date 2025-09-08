@@ -1,0 +1,69 @@
+\documentclass[a4paper,11pt,titlepage]{ltjsarticle}
+
+
+% 数式
+\usepackage{amsmath,amsfonts}
+\usepackage{bm}
+% 画像
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{here} %画像の表示位置調整用
+\usepackage{type1cm}
+
+%A4: 21.0 x 29.7cm
+
+
+\begin{document}
+
+\title{相対性理論}
+\author{宇佐美昂成}
+\date{R5,6.19}
+\maketitle
+\section{問題}
+慣性系$\mathrm{S(ct,x,y,z)}$から慣性系$\mathrm{S'(ct',x',y',z')}$
+へのローレンツ変換は
+\begin{eqnarray}
+  x' &=& \frac{x-Vt}{\sqrt{1-(\frac{V}{c})^2}} \nonumber\\
+  y' &=& y\nonumber\\
+  z' &=& z\nonumber\\
+  t' &=& \frac{t-\frac{Vx}{c^2}}{\sqrt{1-(\frac{V}{c})^2}}\nonumber
+\end{eqnarray}
+となる。
+\subsection{問題1}
+上記の変換を$\mathrm{ct,x,y,z}$について解いて慣性系S'からSへのローレンツ
+変換を求める。\\
+解）上記の変換を$\mathrm{ct,x,y,z}$について解くと、
+上記式からx,tに関して
+\begin{equation}
+  t=t'\sqrt{1-(\frac{V}{c})^2}+\frac{Vx}{c^2},\quad
+  x=x'\sqrt{1-(\frac{V}{c})^2}+Vt\nonumber
+\end{equation}
+と変形できるのでこれらを連立して解くと
+\begin{equation}
+  x=\frac{x'+Vt'}{\sqrt{1-(\frac{V}{c})^2}},\quad
+  t=\frac{t'+\frac{V}{c^2}x'}{\sqrt{1-(\frac{V}{c})^2}}\nonumber
+\end{equation}
+が得られる。また$y=y',z=z'$の関係がわかるので、
+慣性系S'からSへのローレンツ変換は
+\begin{eqnarray}
+  x&=&\frac{x'+Vt'}{\sqrt{1-(\frac{V}{c})^2}}\nonumber\\
+  y&=&y'\nonumber\\
+  z&=&z'\nonumber\\
+  t&=&\frac{t'+\frac{V}{c^2}x'}{\sqrt{1-(\frac{V}{c})^2}}\nonumber
+\end{eqnarray}
+となる。
+\subsection{問題2}
+ローレンツ変換の成り立ちを思い出すと慣性系S'からSへのローレンツ変換
+は上記式（SからS'へのローレンツ変換）において$\mathrm{ct,x,y,z}$と
+$\mathrm{ct',x',y',z'}$を交換してさらにVを-Vにすればよいはずであり、
+問題1の答えがそうなっていることを確認する。\\
+解）上記式において$\mathrm{ct,x,y,z}$と$\mathrm{ct',x',y',z'}$を
+交換してさらにVを-Vにすれば
+\begin{eqnarray}
+  x'=x &=& \frac{x'+Vt'}{\sqrt{1+(\frac{V}{c})^2}} \nonumber\\
+  y'=y&=& y'\nonumber\\
+  z'=z &=& z'\nonumber\\
+  t'=t &=& \frac{t'+\frac{Vx'}{c^2}}{\sqrt{1-(\frac{V}{c})^2}}\nonumber
+\end{eqnarray}
+となり、問題1の答えと一致することがわかる。
+\end{document}
